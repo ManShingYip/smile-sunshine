@@ -177,25 +177,33 @@ end
 skinparam shadowing false
 skinparam defaultFontName "Microsoft JhengHei", "PingFang TC", sans-serif
 
-[*] --> pending-review : 顧客提交訂製\nCUSyyyymmdd###
-pending-review --> approved : 售貨員批准\n（可同時調整價格）
-pending-review --> need-modification : 要求修改
-pending-review --> rejected : 拒絕（必填原因）
-need-modification --> approved : 顧客／售貨員確認修改後
-need-modification --> rejected : 仍然不可行
-approved --> processing : 開始生產
-processing --> shipped : 出貨
-shipped --> delivered : 送達
-rejected --> [*]
-delivered --> [*]
+state "pending-review" as PendingReview
+state "need-modification" as NeedModification
+state "approved" as Approved
+state "rejected" as Rejected
+state "processing" as Processing
+state "shipped" as Shipped
+state "delivered" as Delivered
 
-note right of pending-review
+[*] --> PendingReview : 顧客提交訂製\nCUSyyyymmdd###
+PendingReview --> Approved : 售貨員批准\n（可同時調整價格）
+PendingReview --> NeedModification : 要求修改
+PendingReview --> Rejected : 拒絕（必填原因）
+NeedModification --> Approved : 顧客／售貨員確認修改後
+NeedModification --> Rejected : 仍然不可行
+Approved --> Processing : 開始生產
+Processing --> Shipped : 出貨
+Shipped --> Delivered : 送達
+Rejected --> [*]
+Delivered --> [*]
+
+note right of PendingReview
   這一階段沒有任何庫存動作：
   訂製用的是底款 + 材料，
   不對應 catalogue 的 toyId。
 end note
 
-note bottom of rejected
+note bottom of Rejected
   rejectionReason 會顯示在
   顧客的訂單詳情頁。
 end note
@@ -328,7 +336,7 @@ skinparam shadowing false
 skinparam defaultFontName "Microsoft JhengHei", "PingFang TC", sans-serif
 left to right direction
 
-rectangle "普通訂單" {
+rectangle "普通訂單" as normal {
   (pending) --> (processing) : 收款
   (pending) --> (cancelled) : 取消 + 回補
   (processing) --> (shipped) : 出貨
@@ -336,7 +344,7 @@ rectangle "普通訂單" {
   (shipped) --> (delivered) : 簽收
 }
 
-rectangle "訂製訂單" {
+rectangle "訂製訂單" as custom {
   (pending-review) --> (approved) : 批准
   (pending-review) --> (need-modification) : 要求修改
   (pending-review) --> (rejected) : 拒絕
@@ -345,10 +353,10 @@ rectangle "訂製訂單" {
   (producing) --> (delivered) : 出貨送達
 }
 
-note bottom of "普通訂單"
+note bottom of normal
   庫存：建立時扣、取消時回補
 end note
-note bottom of "訂製訂單"
+note bottom of custom
   庫存：完全不涉及
 end note
 
