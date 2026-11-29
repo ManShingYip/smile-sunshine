@@ -76,6 +76,7 @@ function bindFormEvents() {
     // Custom name content change
     $('#customName').on('input', function() {
         updatePreview();
+        calculatePrice();
     });
     
     // Custom color enable/disable
@@ -92,6 +93,7 @@ function bindFormEvents() {
     // Color selection change
     $('input[name="color"]').on('change', function() {
         updatePreview();
+        calculatePrice();
     });
     
     // Special request enable/disable
@@ -108,6 +110,7 @@ function bindFormEvents() {
     // Special request content change
     $('#specialRequest').on('input', function() {
         updatePreview();
+        calculatePrice();
     });
     
     // Form submit
@@ -196,7 +199,7 @@ function calculatePrice() {
     
     // Custom name
     if ($('#enableCustomName').is(':checked') && $('#customName').val()) {
-        $('#price-name-row').show();
+        $('#price-name-row').show().find('span:last').text('$' + (50 * quantity));
         totalPrice += 50 * quantity;
     } else {
         $('#price-name-row').hide();
@@ -204,7 +207,7 @@ function calculatePrice() {
     
     // Color
     if ($('#enableCustomColor').is(':checked') && $('input[name="color"]:checked').val() !== 'default') {
-        $('#price-color-row').show();
+        $('#price-color-row').show().find('span:last').text('$' + (30 * quantity));
         totalPrice += 30 * quantity;
     } else {
         $('#price-color-row').hide();
@@ -212,7 +215,7 @@ function calculatePrice() {
     
     // Special design
     if ($('#enableSpecialRequest').is(':checked') && $('#specialRequest').val()) {
-        $('#price-special-row').show();
+        $('#price-special-row').show().find('span:last').text('$' + (100 * quantity));
         totalPrice += 100 * quantity;
     } else {
         $('#price-special-row').hide();
@@ -228,13 +231,13 @@ function calculatePrice() {
 function submitCustomOrder() {
     // Validate required fields
     if (!$('#toyType').val()) {
-        alert(' Please select a toy type');
+        showToast('Please select a toy type', 'warning');
         return;
     }
-    
-    if (!$('#contactName').val() || !$('#contactPhone').val() || 
+
+    if (!$('#contactName').val() || !$('#contactPhone').val() ||
         !$('#contactEmail').val() || !$('#deliveryAddress').val()) {
-        alert(' Please fill in complete contact information');
+        showToast('Please fill in complete contact information', 'warning');
         return;
     }
     
@@ -290,9 +293,12 @@ function submitCustomOrder() {
     console.log(' Custom order submitted:', customOrder);
     console.log(' Saved to smileSunshine_orders, total', allOrders.length, 'orders');
     
-    // Show success message
-    alert(` Custom order submitted successfully!\n\nOrder ID: ${customOrder.id}\nTotal amount: $${customOrder.totalPrice}\n\nOur sales staff will contact you within 1-2 working days to confirm details.\nYou can view this order status in "My Orders".`);
-    
+    // Show success feedback, then send the customer to their orders.
+    // (This used to be a blocking alert with the whole receipt inside it.)
+    showToast('Custom order submitted successfully', 'success');
+
     // Redirect to orders page
-    window.location.href = '../orders.html';
+    setTimeout(function () {
+        window.location.href = '../orders.html';
+    }, 1200);
 }

@@ -5,17 +5,13 @@
   "Continue Shopping": "繼續購物",
   "Estimated delivery within 3-5 working days.": "預計 3-5 個工作天內送達。",
   "HK$": "HK$",
-  "My Orders": "我的訂單",
   "Order Date:": "訂單日期：",
   "Order Information": "訂單資料",
-  "Order Number:": "訂單編號：",
   "Order Status:": "訂單狀態：",
   "Order Success -Smile & Sunshine": "訂單提交成功 -Smile & Sunshine",
   "Order Total:": "訂單總計：",
   "Order submitted successfully!": "訂單提交成功！",
   "Payment Method:": "付款方式：",
-  "Processing": "處理中",
-  "Recipient:": "收件人：",
   "Shipping Address:": "送貨地址：",
   "Smile & Sunshine Logo": "Smile & Sunshine 標誌",
   "Thank you for your purchase! We have received your order and will process it as soon as possible.": "感謝你的購買！我們已收到你的訂單，並會盡快處理。",
@@ -25,6 +21,5 @@
   "You can check the order status anytime in \"My Orders\".": "你可隨時在「我的訂單」中查看訂單狀態。",
   "You will be redirected to the order list in": "系統將於",
   "loading...": "載入中...",
-  "seconds...": "秒後自動跳轉至訂單列表。",
-  "© 2026 Smile & Sunshine Toy Store. All rights reserved.": "© 2026 Smile & Sunshine 玩具店。版權所有。"
+  "seconds...": "秒後自動跳轉至訂單列表。"
 }

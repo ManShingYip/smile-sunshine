@@ -22,6 +22,8 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -120,6 +122,19 @@ def main() -> int:
     pages = sorted(p for p in ROOT.rglob("*.html") if "docs" not in p.parts)
     OUT_DIR.mkdir(exist_ok=True)
 
+    # Keys already covered by a shared table must not be duplicated per page:
+    # they would sit there empty and fail the completeness check forever.
+    shared = set()
+    for table in OUT_DIR.glob(f"_*.{LANG}.json"):
+        shared.update(json.loads(table.read_text(encoding="utf-8")))
+    # build_lang_pack moves these into the shared table, so a page file must
+    # not carry its own empty copy.
+    try:
+        from build_lang_pack import COMMON  # same directory
+        shared.update(COMMON)
+    except ImportError:
+        pass
+
     total_keys = 0
     total_missing = 0
     report = []
@@ -133,7 +148,7 @@ def main() -> int:
         if target.exists():
             existing = json.loads(target.read_text(encoding="utf-8"))
 
-        keys = extract(page)
+        keys = [key for key in extract(page) if key not in shared]
         merged = {key: existing.get(key, "") for key in keys}
 
         missing = [key for key in keys if not merged[key]]

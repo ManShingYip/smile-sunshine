@@ -3,167 +3,717 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Design your own personalised plush toy at Smile & Sunshine.">
+    <meta name="description" content="Design your own plush toy: pick a base toy, choose a size, add engraving, colours and special requests. Made to order in 7-14 working days.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Smile & Sunshine">
     <meta property="og:title" content="Toy Customization - Smile & Sunshine">
-    <meta property="og:description" content="Design your own personalised plush toy at Smile & Sunshine.">
+    <meta property="og:description" content="Design your own plush toy: pick a base toy, choose a size, add engraving, colours and special requests.">
     <meta property="og:image" content="../image/logo/logo.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Toy Customization - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/theme.css">
-    <style>
- .customize-hero {
- background: linear-gradient(135deg, #f093fb 0%, #e11d48 100%);
- color: white;
- padding: 4rem 2rem;
- text-align: center;
- }
- 
- .customize-hero h1 {
- font-size: 3rem;
- margin-bottom: 1rem;
- }
- 
- .customize-container {
- max-width: 1400px;
- margin: 0 auto;
- padding: 2rem;
- }
- 
- .customize-grid {
- display: grid;
- grid-template-columns: 1fr 450px;
- gap: 2rem;
- }
- 
- @media (max-width: 1024px) {
- .customize-grid {
- grid-template-columns: 1fr;
- }
- }
- 
- .form-section {
- background: white;
- border-radius: 12px;
- padding: 2rem;
- margin-bottom: 1.5rem;
- box-shadow: 0 2px 8px rgba(0,0,0,0.1);
- }
- 
- .form-section h3 {
- color: #e11d48;
- font-size: 1.5rem;
- margin-bottom: 1.5rem;
- display: flex;
- align-items: center;
- gap: 0.5rem;
- }
- 
- .color-options {
- display: grid;
- grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
- gap: 1rem;
- }
- 
- .color-option {
- position: relative;
- cursor: pointer;
- }
- 
- .color-option input[type="radio"] {
- position: absolute;
- opacity: 0;
- }
- 
- .color-option label {
- display: flex;
- flex-direction: column;
- align-items: center;
- gap: 0.5rem;
- padding: 1rem;
- border: 3px solid transparent;
- border-radius: 12px;
- transition: all 0.3s;
- cursor: pointer;
- }
- 
- .color-option input[type="radio"]:checked + label {
- border-color: #e11d48;
- background: #f8f9ff;
- }
- 
- .color-swatch {
- width: 60px;
- height: 60px;
- border-radius: 50%;
- border: 2px solid #ddd;
- }
- 
- .preview-area {
- background: white;
- border-radius: 12px;
- padding: 2rem;
- box-shadow: 0 2px 8px rgba(0,0,0,0.1);
- position: sticky;
- top: 20px;
- }
- 
- .preview-details {
- background: #f8f9fa;
- border-radius: 8px;
- padding: 1.5rem;
- margin-bottom: 1.5rem;
- }
- 
- .preview-row {
- display: flex;
- justify-content: space-between;
- margin-bottom: 1rem;
- padding-bottom: 1rem;
- border-bottom: 1px solid #e0e0e0;
- }
- 
- .preview-row:last-child {
- border-bottom: none;
- margin-bottom: 0;
- }
- 
- .price-summary {
- background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
- color: white;
- border-radius: 12px;
- padding: 1.5rem;
- margin-bottom: 1.5rem;
- }
- 
- .price-row {
- display: flex;
- justify-content: space-between;
- margin-bottom: 0.5rem;
- }
- 
- .price-row.total {
- font-size: 1.5rem;
- font-weight: bold;
- padding-top: 1rem;
- border-top: 2px solid rgba(255,255,255,0.3);
- }
- 
- .info-alert {
- background: #fff3cd;
- border-left: 4px solid #d97706;
- padding: 1rem;
- border-radius: 8px;
- margin-bottom: 2rem;
- }
- </style>
     <!-- Design layer: fonts + theme (must load after other stylesheets) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        /* ============================================================
+           Toy customization studio
+           Page-scoped layer. Uses the theme tokens (stone / rose) so the
+           page matches the rest of the site without pulling in Tailwind.
+           ============================================================ */
+
+        .cz-page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 3rem;
+        }
+
+        /* ---------- Header ---------- */
+        .cz-hero {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.75rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cz-crumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--muted-soft);
+            margin-bottom: 0.85rem;
+        }
+
+        .cz-crumbs a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .cz-crumbs a:hover {
+            color: var(--brand-hover);
+        }
+
+        .cz-hero h1 {
+            margin: 0 0 0.4rem;
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            line-height: 1.2;
+            color: var(--ink);
+        }
+
+        .cz-hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .cz-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.75rem;
+            list-style: none;
+            margin: 1.5rem 0 0;
+            padding: 0;
+            counter-reset: cz-step;
+        }
+
+        .cz-steps li {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+            color: var(--muted-soft);
+        }
+
+        .cz-step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 999px;
+            background: var(--admin-tint);
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .cz-steps li.is-active {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .cz-steps li.is-active .cz-step-num {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        /* ---------- Service notes ---------- */
+        .cz-notes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cz-note {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+        }
+
+        .cz-note .icon {
+            color: var(--brand);
+            flex: 0 0 auto;
+            margin-top: 0.15rem;
+        }
+
+        .cz-note strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--ink);
+            margin-bottom: 0.15rem;
+        }
+
+        .cz-note span {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* ---------- Layout ---------- */
+        .cz-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .cz-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .cz-card > h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 0 1.1rem;
+            font-size: 1.05rem;
+            color: var(--ink);
+        }
+
+        .cz-card > h2 .icon {
+            color: var(--brand);
+        }
+
+        .cz-field {
+            margin-bottom: 1.4rem;
+        }
+
+        .cz-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .cz-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.6rem;
+        }
+
+        /* ---------- Toy radio cards ---------- */
+        .cz-toys {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .cz-toy {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0.75rem 0.85rem;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            text-align: center;
+        }
+
+        .cz-toy:hover {
+            border-color: var(--muted-soft);
+        }
+
+        .cz-toy input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cz-toy-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 999px;
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .cz-toy-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .cz-toy-price {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--admin-tint);
+            border-radius: 999px;
+            padding: 0.1rem 0.5rem;
+        }
+
+        .cz-toy-check {
+            position: absolute;
+            top: 0.45rem;
+            right: 0.45rem;
+            display: none;
+            color: var(--brand);
+        }
+
+        .cz-toy input:checked ~ .cz-toy-check {
+            display: block;
+        }
+
+        .cz-toy input:checked ~ .cz-toy-icon {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .cz-toy:has(input:checked) {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.15);
+        }
+
+        .cz-toy:focus-within {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Size pills ---------- */
+        .cz-pills {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        .cz-pill {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .cz-pill input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cz-pill-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .cz-pill-price {
+            font-size: 0.78rem;
+            color: var(--muted-soft);
+        }
+
+        .cz-pill:has(input:checked) {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+        }
+
+        .cz-pill:has(input:checked) .cz-pill-name {
+            color: var(--brand-hover);
+        }
+
+        .cz-pill:focus-within {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Quantity counter ---------- */
+        .cz-counter {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--surface);
+        }
+
+        .cz-counter button {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .cz-counter button:hover {
+            background: var(--admin-tint);
+            color: var(--ink);
+        }
+
+        .cz-counter input {
+            width: 3.5rem;
+            height: 2.5rem;
+            border: none;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            text-align: center;
+            font: inherit;
+            font-weight: 600;
+            color: var(--ink);
+            background: transparent;
+            -moz-appearance: textfield;
+        }
+
+        .cz-counter input::-webkit-outer-spin-button,
+        .cz-counter input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* ---------- Toggle rows ---------- */
+        .cz-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.75rem 0;
+        }
+
+        .cz-toggle-row + .cz-toggle-row {
+            border-top: 1px solid var(--line);
+        }
+
+        .cz-toggle-copy strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--ink);
+        }
+
+        .cz-toggle-copy span {
+            font-size: 0.8rem;
+            color: var(--muted-soft);
+        }
+
+        /* The real checkbox, restyled. appearance:none keeps the element (and
+           its id) so customize.js keeps reading :checked unchanged. */
+        .cz-switch {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 0 0 auto;
+            width: 2.75rem;
+            height: 1.5rem;
+            border-radius: 999px;
+            background: var(--line-strong);
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin: 0;
+        }
+
+        .cz-switch::after {
+            content: "";
+            position: absolute;
+            top: 0.2rem;
+            left: 0.2rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .cz-switch:checked {
+            background: var(--brand);
+        }
+
+        .cz-switch:checked::after {
+            transform: translateX(1.25rem);
+        }
+
+        .cz-switch:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        .cz-panel {
+            margin-top: 0.4rem;
+        }
+
+        .cz-hint {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted-soft);
+            margin-top: 0.35rem;
+        }
+
+        /* ---------- Inputs ---------- */
+        .cz-input {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: #fafaf9;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            padding: 0 0.75rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cz-input:focus-within {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+        }
+
+        .cz-input .icon {
+            color: var(--muted-soft);
+            flex: 0 0 auto;
+        }
+
+        .cz-input input,
+        .cz-input textarea {
+            flex: 1 1 auto;
+            border: none;
+            outline: none;
+            background: transparent;
+            font: inherit;
+            font-size: 0.92rem;
+            color: var(--ink);
+            padding: 0.7rem 0;
+            width: 100%;
+        }
+
+        .cz-input textarea {
+            resize: vertical;
+            min-height: 4.5rem;
+        }
+
+        .cz-input.is-textarea {
+            align-items: flex-start;
+            padding-top: 0.55rem;
+        }
+
+        .cz-input.is-textarea .icon {
+            margin-top: 0.5rem;
+        }
+
+        /* ---------- Colour swatches ---------- */
+        .cz-colors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.35rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .cz-color {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .cz-color input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cz-color label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--muted);
+            transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cz-dot {
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(28, 25, 23, 0.12);
+        }
+
+        .cz-color input:checked + label {
+            border-color: var(--brand);
+            color: var(--brand-hover);
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.15);
+        }
+
+        .cz-color input:focus-visible + label {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Summary ---------- */
+        .cz-summary {
+            position: sticky;
+            top: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+        }
+
+        .cz-summary h2 {
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .cz-live {
+            background: linear-gradient(160deg, #fff, #fafaf9);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .cz-live-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 999px;
+            background: var(--brand-tint);
+            color: var(--brand);
+            margin-bottom: 0.5rem;
+        }
+
+        .cz-live-name {
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+
+        .cz-live-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.35rem;
+            margin-top: 0.5rem;
+        }
+
+        .cz-chip {
+            font-size: 0.72rem;
+            color: var(--muted);
+            background: var(--admin-tint);
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
+        }
+
+        .cz-plate {
+            display: none;
+            margin-top: 0.6rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            background: #fff;
+            border: 1px dashed var(--line-strong);
+            border-radius: 0.4rem;
+            padding: 0.35rem 0.6rem;
+        }
+
+        .cz-receipt {
+            background: #fafaf9;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+        }
+
+        .cz-receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            padding: 0.28rem 0;
+        }
+
+        .cz-receipt-row.is-total {
+            margin-top: 0.45rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid var(--line-strong);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .cz-receipt-row.is-total span:last-child {
+            color: var(--brand-hover);
+        }
+
+        .cz-submit {
+            width: 100%;
+            margin-top: 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--brand);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.15s ease;
+        }
+
+        .cz-submit:hover {
+            background: var(--brand-hover);
+        }
+
+        .cz-fineprint {
+            margin: 0.75rem 0 0;
+            font-size: 0.78rem;
+            color: var(--muted-soft);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .cz-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .cz-summary {
+                position: static;
+            }
+
+            .cz-notes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .cz-pills {
+                grid-template-columns: 1fr;
+            }
+
+            .cz-page {
+                padding: 1.25rem 1rem 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navbar -->
@@ -173,45 +723,114 @@
                 <img src="../image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo" style="height: 40px; margin-right: 10px;">
                 <span>Smile & Sunshine</span>
             </div>
-            
+
             <button class="hamburger-menu" id="hamburgerBtn">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            
+
             <ul class="navbar-menu" id="navbarMenu">
                 <!-- JavaScript will dynamically generate the menu -->
             </ul>
         </div>
     </nav>
 
-    <!-- Hero section -->
-    <section class="customize-hero">
-        <h1><i data-lucide="sparkles" class="icon"></i> Toy Customization Service</h1>
-        <p style="font-size: 1.2rem; opacity: 0.95;">Create a one-of-a-kind toy and bring your ideas to life!</p>
-    </section>
+    <main class="cz-page">
+        <!-- Header: breadcrumb + title + stepper -->
+        <header class="cz-hero">
+            <nav class="cz-crumbs" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a>
+                <i data-lucide="chevron-right" class="icon"></i>
+                <span>Toy Customization</span>
+            </nav>
 
-    <!-- Main content -->
-    <div class="customize-container">
-        <div class="info-alert">
-            <p style="margin: 0.25rem 0;"><strong><i data-lucide="alarm-clock" class="icon"></i> Production time:</strong> Customized toys take 7–14 working days to make</p>
-            <p style="margin: 0.25rem 0;"><strong><i data-lucide="banknote" class="icon"></i> Pricing:</strong> Base price + customization fees (engraving $50, color options $30, special design $100)</p>
-            <p style="margin: 0.25rem 0;"><strong><i data-lucide="package" class="icon"></i> Delivery:</strong> Shipped by courier after completion, shipping fee not included</p>
-        </div>
+            <h1>Toy Customization Service</h1>
+            <p>Create a one-of-a-kind toy and bring your ideas to life.</p>
 
-        <div class="customize-grid">
-            <!-- Form area -->
+            <ol class="cz-steps">
+                <li class="is-active"><span class="cz-step-num">1</span> Choose a base toy</li>
+                <li><span class="cz-step-num">2</span> Personalise it</li>
+                <li><span class="cz-step-num">3</span> Contact details</li>
+            </ol>
+        </header>
+
+        <!-- Service notes -->
+        <section class="cz-notes">
+            <div class="cz-note">
+                <i data-lucide="alarm-clock" class="icon"></i>
+                <div>
+                    <strong>Production time</strong>
+                    <span>Customized toys take 7–14 working days to make.</span>
+                </div>
+            </div>
+            <div class="cz-note">
+                <i data-lucide="banknote" class="icon"></i>
+                <div>
+                    <strong>Transparent pricing</strong>
+                    <span>Base price plus only the add-ons you switch on.</span>
+                </div>
+            </div>
+            <div class="cz-note">
+                <i data-lucide="package" class="icon"></i>
+                <div>
+                    <strong>Courier delivery</strong>
+                    <span>Shipped after completion. Shipping fee not included.</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="cz-grid">
+            <!-- Form -->
             <div>
                 <form id="customizeForm">
-                    <!-- Step 1: Choose base toy -->
-                    <div class="form-section">
-                        <h3><i data-lucide="baby" class="icon"></i> Step 1: Choose a base toy</h3>
-                        
-                        <div class="form-group">
-                            <label for="toyType">Toy type <span style="color: red;">*</span></label>
-                            <select id="toyType" name="toyType" class="form-control" required>
-                                <option value="">Please select a toy type</option>
+                    <!-- Step 1 -->
+                    <section class="cz-card">
+                        <h2><i data-lucide="baby" class="icon"></i> Step 1: Choose a base toy</h2>
+
+                        <div class="cz-field">
+                            <span class="cz-label">Toy type</span>
+                            <div class="cz-toys">
+                                <label class="cz-toy">
+                                    <input type="radio" name="toyCard" value="bear" data-price="200">
+                                    <span class="cz-toy-icon"><i data-lucide="paw-print" class="icon"></i></span>
+                                    <span class="cz-toy-name">Teddy Bear</span>
+                                    <span class="cz-toy-price">$200</span>
+                                    <i data-lucide="circle-check" class="icon cz-toy-check"></i>
+                                </label>
+                                <label class="cz-toy">
+                                    <input type="radio" name="toyCard" value="rabbit" data-price="180">
+                                    <span class="cz-toy-icon"><i data-lucide="rabbit" class="icon"></i></span>
+                                    <span class="cz-toy-name">Rabbit Plush</span>
+                                    <span class="cz-toy-price">$180</span>
+                                    <i data-lucide="circle-check" class="icon cz-toy-check"></i>
+                                </label>
+                                <label class="cz-toy">
+                                    <input type="radio" name="toyCard" value="dog" data-price="220">
+                                    <span class="cz-toy-icon"><i data-lucide="dog" class="icon"></i></span>
+                                    <span class="cz-toy-name">Puppy Plush</span>
+                                    <span class="cz-toy-price">$220</span>
+                                    <i data-lucide="circle-check" class="icon cz-toy-check"></i>
+                                </label>
+                                <label class="cz-toy">
+                                    <input type="radio" name="toyCard" value="cat" data-price="210">
+                                    <span class="cz-toy-icon"><i data-lucide="cat" class="icon"></i></span>
+                                    <span class="cz-toy-name">Kitten Plush</span>
+                                    <span class="cz-toy-price">$210</span>
+                                    <i data-lucide="circle-check" class="icon cz-toy-check"></i>
+                                </label>
+                                <label class="cz-toy">
+                                    <input type="radio" name="toyCard" value="dinosaur" data-price="250">
+                                    <span class="cz-toy-icon"><i data-lucide="turtle" class="icon"></i></span>
+                                    <span class="cz-toy-name">Dinosaur Plush</span>
+                                    <span class="cz-toy-price">$250</span>
+                                    <i data-lucide="circle-check" class="icon cz-toy-check"></i>
+                                </label>
+                            </div>
+
+                            <!-- Kept for customize.js: reads the selected option -->
+                            <select id="toyType" name="toyType" class="cz-hidden" tabindex="-1" aria-hidden="true">
+                                <option value="" data-price="0"></option>
                                 <option value="bear" data-price="200">Teddy Bear - $200</option>
                                 <option value="rabbit" data-price="180">Rabbit Plush - $180</option>
                                 <option value="dog" data-price="220">Puppy Plush - $220</option>
@@ -219,187 +838,221 @@
                                 <option value="dinosaur" data-price="250">Dinosaur Plush - $250</option>
                             </select>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="size">Size</label>
-                            <select id="size" name="size" class="form-control">
-                                <option value="small" data-price="0">Small (20cm)</option>
-                                <option value="medium" data-price="50" selected>Medium (35cm) + $50</option>
+
+                        <div class="cz-field">
+                            <span class="cz-label">Size</span>
+                            <div class="cz-pills">
+                                <label class="cz-pill">
+                                    <input type="radio" name="sizePill" value="small" checked>
+                                    <span class="cz-pill-name">Small</span>
+                                    <span class="cz-pill-price">20cm</span>
+                                </label>
+                                <label class="cz-pill">
+                                    <input type="radio" name="sizePill" value="medium">
+                                    <span class="cz-pill-name">Medium</span>
+                                    <span class="cz-pill-price">35cm · +$50</span>
+                                </label>
+                                <label class="cz-pill">
+                                    <input type="radio" name="sizePill" value="large">
+                                    <span class="cz-pill-name">Large</span>
+                                    <span class="cz-pill-price">50cm · +$100</span>
+                                </label>
+                            </div>
+
+                            <select id="size" name="size" class="cz-hidden" tabindex="-1" aria-hidden="true">
+                                <option value="small" data-price="0" selected>Small (20cm)</option>
+                                <option value="medium" data-price="50">Medium (35cm) + $50</option>
                                 <option value="large" data-price="100">Large (50cm) + $100</option>
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="quantity">Quantity</label>
-                            <input type="number" id="quantity" name="quantity" class="form-control" 
-                                   min="1" max="10" value="1">
+                        <div class="cz-field">
+                            <label class="cz-label" for="quantity">Quantity</label>
+                            <div class="cz-counter">
+                                <button type="button" data-cz-step="-1" aria-label="Decrease quantity">−</button>
+                                <input type="number" id="quantity" name="quantity" min="1" max="10" value="1">
+                                <button type="button" data-cz-step="1" aria-label="Increase quantity">+</button>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <!-- Step 2: Personalization -->
-                    <div class="form-section">
-                        <h3><i data-lucide="palette" class="icon"></i> Step 2: Personalization</h3>
-                        
-                        <div class="form-group">
-                            <label for="customName">
-                                <input type="checkbox" id="enableCustomName" style="margin-right: 0.5rem;">
-                                Engraving text (+ $50)
-                            </label>
-                            <input type="text" id="customName" name="customName" class="form-control" 
-                                placeholder="e.g. your child's name" maxlength="20" disabled>
-                            <small style="color: #666;">Maximum 20 characters</small>
+                    </section>
+
+                    <!-- Step 2 -->
+                    <section class="cz-card">
+                        <h2><i data-lucide="palette" class="icon"></i> Step 2: Personalise it</h2>
+
+                        <div class="cz-toggle-row">
+                            <div class="cz-toggle-copy">
+                                <strong>Engraving text</strong>
+                                <span>+ $50 · up to 20 characters</span>
+                            </div>
+                            <input type="checkbox" id="enableCustomName" class="cz-switch">
                         </div>
-                        
-                        <div class="form-group">
-                            <label>
-                                <input type="checkbox" id="enableCustomColor" style="margin-right: 0.5rem;">
-                                Choose colors (+ $30)
-                            </label>
-                            <div class="color-options" id="colorOptions" style="opacity: 0.5; pointer-events: none;">
-                                <div class="color-option">
+                        <div class="cz-panel">
+                            <div class="cz-input">
+                                <i data-lucide="pen-line" class="icon"></i>
+                                <input type="text" id="customName" name="customName"
+                                       placeholder="e.g. your child's name" maxlength="20" disabled>
+                            </div>
+                            <small class="cz-hint">Maximum 20 characters.</small>
+                        </div>
+
+                        <div class="cz-toggle-row">
+                            <div class="cz-toggle-copy">
+                                <strong>Choose a colour</strong>
+                                <span>+ $30 · five studio colours</span>
+                            </div>
+                            <input type="checkbox" id="enableCustomColor" class="cz-switch">
+                        </div>
+                        <div class="cz-panel">
+                            <div class="cz-colors" id="colorOptions" style="opacity: 0.5; pointer-events: none;">
+                                <div class="cz-color">
                                     <input type="radio" id="color-default" name="color" value="default" checked>
                                     <label for="color-default">
-                                        <div class="color-swatch" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e);"></div>
+                                        <span class="cz-dot" data-color="#fdcb6e" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e);"></span>
                                         <span>Original</span>
                                     </label>
                                 </div>
-                                <div class="color-option">
+                                <div class="cz-color">
                                     <input type="radio" id="color-pink" name="color" value="pink">
                                     <label for="color-pink">
-                                        <div class="color-swatch" style="background: #ff7675;"></div>
+                                        <span class="cz-dot" data-color="#ff7675" style="background: #ff7675;"></span>
                                         <span>Pink</span>
                                     </label>
                                 </div>
-                                <div class="color-option">
+                                <div class="cz-color">
                                     <input type="radio" id="color-blue" name="color" value="blue">
                                     <label for="color-blue">
-                                        <div class="color-swatch" style="background: #74b9ff;"></div>
+                                        <span class="cz-dot" data-color="#74b9ff" style="background: #74b9ff;"></span>
                                         <span>Sky Blue</span>
                                     </label>
                                 </div>
-                                <div class="color-option">
+                                <div class="cz-color">
                                     <input type="radio" id="color-purple" name="color" value="purple">
                                     <label for="color-purple">
-                                        <div class="color-swatch" style="background: #a29bfe;"></div>
+                                        <span class="cz-dot" data-color="#a29bfe" style="background: #a29bfe;"></span>
                                         <span>Purple</span>
                                     </label>
                                 </div>
-                                <div class="color-option">
+                                <div class="cz-color">
                                     <input type="radio" id="color-green" name="color" value="green">
                                     <label for="color-green">
-                                        <div class="color-swatch" style="background: #55efc4;"></div>
+                                        <span class="cz-dot" data-color="#55efc4" style="background: #55efc4;"></span>
                                         <span>Mint Green</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="specialRequest">
-                                <input type="checkbox" id="enableSpecialRequest" style="margin-right: 0.5rem;">
-                                Special request (+ $100)
-                            </label>
-                            <textarea id="specialRequest" name="specialRequest" class="form-control" 
-                                      placeholder="Please describe your special design request..." rows="4" disabled></textarea>
+
+                        <div class="cz-toggle-row">
+                            <div class="cz-toggle-copy">
+                                <strong>Special request</strong>
+                                <span>+ $100 · we will confirm the details with you</span>
+                            </div>
+                            <input type="checkbox" id="enableSpecialRequest" class="cz-switch">
                         </div>
-                    </div>
-                    
-                    <!-- Step 3: Contact information -->
-                    <div class="form-section">
-                        <h3><i data-lucide="notebook-pen" class="icon"></i> Step 3: Contact Information</h3>
-                        
-                        <div class="form-group">
-                            <label for="contactName">Name <span style="color: red;">*</span></label>
-                            <input type="text" id="contactName" name="contactName" class="form-control" required>
+                        <div class="cz-panel">
+                            <div class="cz-input is-textarea">
+                                <i data-lucide="message-square" class="icon"></i>
+                                <textarea id="specialRequest" name="specialRequest" rows="3"
+                                          placeholder="Please describe your special design request..." disabled></textarea>
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="contactPhone">Phone <span style="color: red;">*</span></label>
-                            <input type="tel" id="contactPhone" name="contactPhone" class="form-control" required>
+                    </section>
+
+                    <!-- Step 3 -->
+                    <section class="cz-card">
+                        <h2><i data-lucide="notebook-pen" class="icon"></i> Step 3: Contact details</h2>
+
+                        <div class="cz-field">
+                            <label class="cz-label" for="contactName">Name</label>
+                            <div class="cz-input">
+                                <i data-lucide="user" class="icon"></i>
+                                <input type="text" id="contactName" name="contactName" required>
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="contactEmail">Email <span style="color: red;">*</span></label>
-                            <input type="email" id="contactEmail" name="contactEmail" class="form-control" required>
+
+                        <div class="cz-field">
+                            <label class="cz-label" for="contactPhone">Phone</label>
+                            <div class="cz-input">
+                                <i data-lucide="phone" class="icon"></i>
+                                <input type="tel" id="contactPhone" name="contactPhone" required>
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="deliveryAddress">Delivery Address <span style="color: red;">*</span></label>
-                            <textarea id="deliveryAddress" name="deliveryAddress" class="form-control" 
-                                      rows="3" required></textarea>
+
+                        <div class="cz-field">
+                            <label class="cz-label" for="contactEmail">Email</label>
+                            <div class="cz-input">
+                                <i data-lucide="mail" class="icon"></i>
+                                <input type="email" id="contactEmail" name="contactEmail" required>
+                            </div>
                         </div>
-                    </div>
+
+                        <div class="cz-field">
+                            <label class="cz-label" for="deliveryAddress">Delivery address</label>
+                            <div class="cz-input is-textarea">
+                                <i data-lucide="map-pin" class="icon"></i>
+                                <textarea id="deliveryAddress" name="deliveryAddress" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </section>
                 </form>
             </div>
 
-            <!-- Preview area -->
-            <div class="preview-area">
-                <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">Order Preview</h2>
-                
-                <div class="preview-details">
-                    <div class="preview-row">
-                        <span style="color: #666;">Toy type:</span>
-                        <span id="preview-toy">Not selected</span>
+            <!-- Summary -->
+            <aside class="cz-summary">
+                <h2>Order preview</h2>
+
+                <div class="cz-live">
+                    <span class="cz-live-icon"><i data-lucide="gift" class="icon"></i></span>
+                    <div class="cz-live-name" id="preview-toy">Not selected</div>
+                    <div class="cz-live-meta">
+                        <span class="cz-chip" id="preview-size">Small</span>
+                        <span class="cz-chip">× <span id="preview-quantity">1</span></span>
                     </div>
-                    <div class="preview-row">
-                        <span style="color: #666;">Size:</span>
-                        <span id="preview-size">Medium</span>
+                    <div class="cz-plate" id="preview-name-row">Engraving: <span id="preview-name"></span></div>
+                    <div class="cz-live-meta" id="preview-color-row" style="display: none;">
+                        <span class="cz-chip">Colour: <span id="preview-color"></span></span>
                     </div>
-                    <div class="preview-row">
-                        <span style="color: #666;">Quantity:</span>
-                        <span id="preview-quantity">1</span>
-                    </div>
-                    <div class="preview-row" id="preview-name-row" style="display: none;">
-                        <span style="color: #666;">Engraving:</span>
-                        <span id="preview-name"></span>
-                    </div>
-                    <div class="preview-row" id="preview-color-row" style="display: none;">
-                        <span style="color: #666;">Color:</span>
-                        <span id="preview-color"></span>
-                    </div>
-                    <div class="preview-row" id="preview-special-row" style="display: none;">
-                        <span style="color: #666;">Special request:</span>
-                        <span id="preview-special"></span>
+                    <div class="cz-live-meta" id="preview-special-row" style="display: none;">
+                        <span class="cz-chip">Special: <span id="preview-special"></span></span>
                     </div>
                 </div>
-                
-                <div class="price-summary">
-                    <div class="price-row">
-                        <span>Base price:</span>
+
+                <div class="cz-receipt">
+                    <div class="cz-receipt-row">
+                        <span>Base price</span>
                         <span id="price-base">$0</span>
                     </div>
-                    <div class="price-row">
-                        <span>Size surcharge:</span>
+                    <div class="cz-receipt-row">
+                        <span>Size surcharge</span>
                         <span id="price-size">$0</span>
                     </div>
-                    <div class="price-row" id="price-name-row" style="display: none;">
-                        <span>Engraving:</span>
+                    <div class="cz-receipt-row" id="price-name-row" style="display: none;">
+                        <span>Engraving</span>
                         <span>$50</span>
                     </div>
-                    <div class="price-row" id="price-color-row" style="display: none;">
-                        <span>Color options:</span>
+                    <div class="cz-receipt-row" id="price-color-row" style="display: none;">
+                        <span>Colour options</span>
                         <span>$30</span>
                     </div>
-                    <div class="price-row" id="price-special-row" style="display: none;">
-                        <span>Special design:</span>
+                    <div class="cz-receipt-row" id="price-special-row" style="display: none;">
+                        <span>Special design</span>
                         <span>$100</span>
                     </div>
-                    <div class="price-row total">
-                        <span>Total:</span>
+                    <div class="cz-receipt-row is-total">
+                        <span>Total</span>
                         <span id="price-total">$0</span>
                     </div>
                 </div>
-                
-                <button type="submit" form="customizeForm" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
-                    <i data-lucide="shopping-bag" class="icon"></i> Submit Customization Order
+
+                <button type="submit" form="customizeForm" class="cz-submit">
+                    <i data-lucide="shopping-bag" class="icon"></i> Submit customization order
                 </button>
-                
-                <p style="text-align: center; color: #666; font-size: 0.9rem; margin-top: 1rem;">
-                    After submission, our sales staff will contact you to confirm the details.
-                </p>
-            </div>
+
+                <p class="cz-fineprint">After submission, our sales staff will contact you to confirm the details.</p>
+            </aside>
         </div>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -419,5 +1072,48 @@
     <!-- Icons: Lucide (pinned) -->
     <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
     <script src="../js/icons.js"></script>
+
+    <script>
+        // Drive the hidden <select>s from the new controls, so customize.js
+        // keeps working unchanged: it only ever reads #toyType / #size.
+        $(document).ready(function () {
+            var hidden = document.createElement('style');
+            hidden.textContent = '.cz-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}';
+            document.head.appendChild(hidden);
+
+            $('input[name="toyCard"]').on('change', function () {
+                var $toy = $(this);
+                $('#toyType').val($toy.val()).trigger('change');
+
+                // reflect the choice in the live preview icon
+                var icon = $toy.closest('.cz-toy').find('.cz-toy-icon .icon').attr('data-lucide');
+                if (icon) {
+                    $('.cz-live-icon').html('<i data-lucide="' + icon + '" class="icon"></i>');
+                    if (typeof refreshIcons === 'function') {
+                        refreshIcons();
+                    }
+                }
+            });
+
+            $('input[name="sizePill"]').on('change', function () {
+                $('#size').val($(this).val()).trigger('change');
+            });
+
+            $('[data-cz-step]').on('click', function () {
+                var $input = $('#quantity');
+                var next = (parseInt($input.val(), 10) || 1) + parseInt($(this).data('cz-step'), 10);
+                next = Math.min(Math.max(next, 1), 10);
+                $input.val(next).trigger('change');
+            });
+
+            // Keep the preview colour dot in sync with the chosen swatch
+            $('input[name="color"]').on('change', function () {
+                var colour = $(this).next('label').find('.cz-dot').data('color') || 'transparent';
+                $('#preview-color-row .cz-chip').prepend(
+                    $('<span class="cz-dot" style="display:inline-block;vertical-align:-2px;margin-right:4px;width:0.7rem;height:0.7rem;background:' + colour + '"></span>')
+                );
+            });
+        });
+    </script>
 </body>
 </html>

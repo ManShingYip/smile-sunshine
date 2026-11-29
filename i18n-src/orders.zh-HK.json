@@ -1,17 +1,9 @@
 {
   "All Orders": "所有訂單",
-  "Approved": "已批准",
-  "Cancelled": "已取消",
-  "Delivered": "已送達",
-  "My Orders": "我的訂單",
   "My Orders - Smile & Sunshine": "我的訂單 - Smile & Sunshine",
-  "Pending": "待處理",
-  "Processing": "處理中",
   "Rejected": "已拒絕",
-  "Shipped": "已出貨",
   "Smile & Sunshine Logo": "Smile & Sunshine 標誌",
   "Total": "總計",
   "Under Review": "審核中",
-  "orders": "張訂單",
-  "© 2026 Smile & Sunshine Toy Store. All rights reserved.": "© 2026 Smile & Sunshine 玩具店。版權所有。"
+  "orders": "張訂單"
 }

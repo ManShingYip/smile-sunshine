@@ -1,26 +1,18 @@
 {
   "Add, edit, or delete toy products": "新增、編輯或刪除玩具產品",
   "Go to manage": "前往管理",
-  "Inventory Management": "庫存管理",
-  "Logout": "登出",
   "Low Stock (under 10)": "庫存偏低（少於 10）",
   "Manage Orders": "管理訂單",
   "Manage Toys": "管理玩具",
-  "Menu": "選單",
-  "Order Management": "訂單管理",
   "Pending Orders": "待處理訂單",
   "Recent Orders (Top 5)": "近期訂單（前 5 筆）",
   "SALES (STAFF001)": "銷售人員 (STAFF001)",
-  "Sales Dashboard": "銷售儀表板",
   "Sales Dashboard - Smile & Sunshine": "銷售儀表板 - Smile & Sunshine",
-  "Sales Reports": "銷售報表",
   "Smile & Sunshine Logo": "Smile & Sunshine 標誌",
   "Total Orders": "訂單總數",
   "Total Revenue": "總收入",
   "Total Toys": "玩具總數",
-  "Toy Management": "玩具管理",
   "View and update order status": "查看及更新訂單狀態",
   "View detailed sales analysis": "查看詳細銷售分析",
-  "View reports": "查看報表",
-  "© 2026 Smile & Sunshine Toy Store. All rights reserved.": "© 2026 Smile & Sunshine 玩具店。版權所有。"
+  "View reports": "查看報表"
 }

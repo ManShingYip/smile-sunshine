@@ -81,15 +81,34 @@ PASSTHROUGH_MARKERS = (
 # sentence that merely mentions an amount is still expected to be translated.
 PRICE_LABEL = re.compile(r"^[\w &'’\-]+ - \$\d+$")
 
+# "20cm", "35cm · +$50": measurements, identical in both languages.
+MEASURE = re.compile(r"^\d+cm(\s·.*)?$")
+
+shared_keys = set()
+
 
 def is_passthrough(key: str) -> bool:
     text = key.strip()
-    if text in PASSTHROUGH_EXACT or PRICE_LABEL.match(text):
+    if text in PASSTHROUGH_EXACT or PRICE_LABEL.match(text) or MEASURE.match(text):
         return True
     return any(marker in key for marker in PASSTHROUGH_MARKERS)
 
 
+def collect_shared_keys() -> set:
+    keys = set()
+    for table in SRC.glob(f"_*.{LANG}.json"):
+        keys.update(json.loads(table.read_text(encoding="utf-8")))
+    try:
+        from build_lang_pack import COMMON
+        keys.update(COMMON)
+    except ImportError:
+        pass
+    return keys
+
+
 def main() -> int:
+    global shared_keys
+    shared_keys = collect_shared_keys()
     pages = sorted(p for p in ROOT.rglob("*.html") if "docs" not in p.parts)
     problems = []
     total = 0
@@ -102,10 +121,18 @@ def main() -> int:
             continue
 
         table = json.loads(source.read_text(encoding="utf-8"))
-        expected = extract_strings.extract(page)
+        # Mirror the extractor: keys covered by a shared table or by the
+        # COMMON set are intentionally absent from the per-page file.
+        expected = [key for key in extract_strings.extract(page) if key not in shared_keys]
 
+        expected_set = set(expected)
         missing_keys = [key for key in expected if key not in table]
-        extra_keys = [key for key in table if key not in set(expected)]
+        # A page may still carry a key that has since moved to the shared
+        # table; that is not stale, just redundant.
+        extra_keys = [
+            key for key in table
+            if key not in expected_set and key not in shared_keys
+        ]
 
         for key in missing_keys:
             problems.append((page.stem, key[:60], "key missing from JSON"))

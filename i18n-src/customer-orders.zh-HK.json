@@ -1,20 +1,11 @@
 {
-  "Browse Toys": "瀏覽玩具",
-  "Buy Again": "再次購買",
-  "Cart": "購物車",
   "Classic Teddy Bear": "Classic Teddy Bear",
   "Contact Support": "聯絡客服",
   "Creative Block Set": "Creative Block Set",
-  "Delivered": "已送達",
   "Estimated 2025-12-01": "預計 2025-12-01",
   "Go pick some toys you like!": "去挑選幾件你喜歡的玩具吧！",
   "Here you can see all your order records. Click an order to view details and tracking status.": "這裏可以看到你所有的訂單記錄。點擊訂單即可查看詳情及追蹤狀態。",
-  "Home": "首頁",
-  "Logout": "登出",
-  "Member": "會員",
   "Member Center": "會員中心",
-  "Menu": "選單",
-  "My Orders": "我的訂單",
   "My Orders - Smile & Sunshine": "我的訂單 - Smile & Sunshine",
   "Order Confirmed": "訂單已確認",
   "Order Date: 2025-11-20 10:15": "訂單日期：2025-11-20 10:15",
@@ -24,7 +15,6 @@
   "Order Submitted": "訂單已提交",
   "Order Total:": "訂單總計：",
   "Order Tracking": "訂單追蹤",
-  "Processing": "處理中",
   "Quantity: 1": "數量：1",
   "Quantity: 2": "數量：2",
   "Rate Products": "為產品評分",
@@ -36,7 +26,5 @@
   "To be updated": "待更新",
   "Toy": "玩具",
   "View Order Details": "查看訂單詳情",
-  "Wishlist": "願望清單",
-  "You do not have any orders yet": "你仍未有任何訂單",
-  "© 2026 Smile & Sunshine Toy Store. All rights reserved.": "© 2026 Smile & Sunshine 玩具店。版權所有。"
+  "You do not have any orders yet": "你仍未有任何訂單"
 }
