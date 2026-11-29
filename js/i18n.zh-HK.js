@@ -36,6 +36,7 @@
         "Browse Toys": "瀏覽玩具",
         "Browse toys": "瀏覽玩具",
         "Buy Again": "再次購買",
+        "Cancel Order": "取消訂單",
         "Cancel order": "取消訂單",
         "Cancellation failed": "取消失敗",
         "Cancelled": "已取消",

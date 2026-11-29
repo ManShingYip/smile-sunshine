@@ -340,6 +340,15 @@
  window.location.href = 'orders.html';
  return;
  }
+
+ // 3b. The lookup above searches every order, so without this check any
+ // signed-in customer could read another customer's name, phone and address
+ // by editing the orderId in the URL.
+ const signedIn = StorageManager.getCurrentUser();
+ if (!signedIn || (order.userId && order.userId !== signedIn.id)) {
+ window.location.href = 'orders.html';
+ return;
+ }
  
  // 4. Display order information
  $('#orderIdDisplay').text(order.id || order.orderId);

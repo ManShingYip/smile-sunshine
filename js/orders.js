@@ -23,6 +23,22 @@ const ORDER_STATUS = {
 // Order status display text
 const ORDER_STATUS_TEXT = {'pending': 'Pending','processing': 'Processing','shipped': 'Shipped','delivered': 'Delivered','cancelled': 'Cancelled','pending-review': ' Pending review','approved': ' Approved','rejected': ' Rejected'};
 
+// Legal next statuses. Both the update dialog and updateOrderStatus() read this
+// map, so the menu can never offer a transition that the check will reject.
+// 'need-modification' is not here: it is set by CustomOrderManager, never by an
+// update from this dialog.
+const ORDER_STATUS_FLOW = {
+    'pending': ['processing', 'cancelled'],
+    'processing': ['shipped', 'cancelled'],
+    'shipped': ['delivered'],
+    'delivered': [],
+    'cancelled': [],
+    'pending-review': ['approved', 'rejected'],
+    'approved': ['processing'],
+    'rejected': []
+};
+
+
 // ========== Order ID generation ==========
 
 /**
@@ -356,20 +372,10 @@ function updateOrderStatus(orderId, newStatus) {
         // ended up inside the comment and processing -> shipped -> delivered was
         // rejected. Custom statuses are included because Order Management edits
         // them through the same map.
-        const statusFlow = {
-            pending: ['processing', 'cancelled'],
-            processing: ['shipped', 'cancelled'],
-            shipped: ['delivered'],
-            delivered: [],
-            cancelled: [],
-            'pending-review': ['approved', 'rejected'],
-            'need-modification': ['pending-review'],
-            approved: ['processing'],
-            rejected: []
-        };
+
         
         const currentStatus = order.status;
-        const allowedNextStatuses = statusFlow[currentStatus] || [];
+        const allowedNextStatuses = ORDER_STATUS_FLOW[currentStatus] || [];
         
         if (!allowedNextStatuses.includes(newStatus)) {
             if (currentStatus === 'shipped') {
@@ -477,6 +483,10 @@ function cancelOrder(orderId) {
         }
         
         // 5. Update order status
+        // Record the status we are leaving. This was hard-coded to 'pending',
+        // so a processing order cancelled by the customer produced a timeline
+        // reading Pending -> Cancelled while processingDate stayed on record.
+        const previousStatus = order.status;
         const cancelledAt = new Date().toISOString();
         order.status = ORDER_STATUS.CANCELLED;
         order.cancelledDate = cancelledAt;
@@ -484,7 +494,7 @@ function cancelOrder(orderId) {
 
         if (!Array.isArray(order.statusHistory)) order.statusHistory = [];
         order.statusHistory.push({
-            fromStatus: 'pending',
+            fromStatus: previousStatus,
             toStatus: ORDER_STATUS.CANCELLED,
             timestamp: cancelledAt,
             changedBy: currentUser.id,
@@ -634,47 +644,13 @@ function showUpdateStatusDialog(orderId) {
         return;
     }
     
-    // Decide available statuses based on order type and current status
-    let availableStatuses = [];
-    
-    if (order.type === 'customize') {
-        // Custom order status flow
-        if (order.status === 'approved') {
-            availableStatuses = [
-                {value: 'processing', text: 'Processing - start production'},
-                {value: 'shipped', text: 'Shipped - production finished and shipped'},
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        } else if (order.status === 'processing') {
-            availableStatuses = [
-                {value: 'shipped', text: 'Shipped - production finished and shipped'},
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        } else if (order.status === 'shipped') {
-            availableStatuses = [
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        }
-    } else {
-        // Normal order status flow
-        if (order.status === 'pending') {
-            availableStatuses = [
-                {value: 'processing', text: 'Processing - start processing order'},
-                {value: 'shipped', text: 'Shipped - ship directly'},
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        } else if (order.status === 'processing') {
-            availableStatuses = [
-                {value: 'shipped', text: 'Shipped - order has been shipped'},
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        } else if (order.status === 'shipped') {
-            availableStatuses = [
-                {value: 'delivered', text: 'Delivered - customer has received the order'}
-            ];
-        }
-    }
-    
+    // Derived from the same map updateOrderStatus() checks, so the menu can
+    // never offer a move that the check will then refuse.
+    const availableStatuses = (ORDER_STATUS_FLOW[order.status] || []).map((value) => ({
+        value,
+        text: (ORDER_STATUS_TEXT[value] || value).trim()
+    }));
+
     if (availableStatuses.length === 0) {
         showToast('This order status cannot be updated', 'warning');
         return;
