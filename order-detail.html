@@ -964,8 +964,10 @@
  // Initialize navigation bar
  updateNavbar();
  
- // 1. Customers only: guests go to login, sales staff to their dashboard
- if (!checkPermission('customer')) {
+ // 1. Signed-in only. Sales staff open this page to approve, reject or
+ // re-price a custom order, so requiring 'customer' locked them out and every
+ // sales control below became unreachable. Ownership is checked further down.
+ if (!checkPermission()) {
  return;
  }
  

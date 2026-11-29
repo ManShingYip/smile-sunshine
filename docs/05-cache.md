@@ -7,7 +7,7 @@
 
 | 層 | 是什麼 | 有效期 | 誰控制 |
 |---|---|---|---|
-| **Vercel CDN** | 靜態檔（HTML / JS / CSS / 圖片） | 部署後不變；重新部署即換 hash | Vercel |
+| **Vercel CDN** | 靜態檔（HTML / JS / CSS / 圖片） | 部署後內容固定；檔名固定（無 build、無 hash） | Vercel |
 | **瀏覽器 HTTP cache** | 同上，存在使用者電腦 | 由 response header 決定 | 瀏覽器 |
 | **localStorage** | 業務資料（用戶、訂單、購物車…） | 永久，除非程式或使用者清除 | `StorageManager` |
 
@@ -53,7 +53,8 @@ note right of ls
 end note
 
 note bottom of cdn
-  重新部署 → 檔名／內容變 → 瀏覽器自然拿到新版。
+  沒有 build step，檔名永遠一樣（js/auth.js 就是 js/auth.js）。
+  重新部署只換內容 → 瀏覽器靠 HTTP cache / ETag 重新驗證。
   但 localStorage 的資料不會跟著變，
   要 DEMO_SEED_VERSION 才處理。
 end note

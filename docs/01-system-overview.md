@@ -30,13 +30,13 @@ actor "售貨員\nSales" as sales
 
 rectangle "Vercel 靜態 Hosting（CDN）" as vercel {
   rectangle "25 個 HTML 頁面" as pages
-  rectangle "CSS\nmain.css / review.css" as css
-  rectangle "15 個 JavaScript 模組" as js
+  rectangle "CSS\nmain.css / theme.css\nreview.css / validation-enhanced.css" as css
+  rectangle "18 個 JavaScript 模組" as js
   folder "圖片 image/\n（已壓縮）" as img
 }
 
 rectangle "瀏覽器 Runtime" as browser {
-  rectangle "jQuery 1.11.1\n（CDN）" as jq
+  rectangle "jQuery 1.11.1\n（本機 js/ 檔案）" as jq
   database "localStorage\nJSON 文件" as ls
   rectangle "DOM / 事件" as dom
 }
@@ -68,7 +68,7 @@ end note
 | HTML 頁面 | 版面與表單；每頁用 `<script>` 載入需要的 JS 模組 |
 | `js/*.js` | 真正的「應用程式」：認證、購物車、訂單、庫存、評價、UI |
 | `localStorage` | 持久化資料；重新整理頁面資料仍然在 |
-| jQuery CDN | DOM 操作與 AJAX-free 事件處理 |
+| jQuery（`js/jquery-1.11.1.min.js`） | DOM 操作與 AJAX-free 事件處理 |
 | Vercel | 只負責把靜態檔送到瀏覽器，不執行業務邏輯 |
 
 ---
@@ -187,17 +187,18 @@ page --> user : 可互動頁面
 ```text
 SmileAndSunshine/            ← 部署 root
 ├── *.html                   ← 15 個顧客／公開頁
-├── pages-customer/          ← 5 個舊版顧客頁（保留作對照）
+├── pages-customer/          ← 4 個舊版別名頁 + customer-customize.html
 ├── pages-sales/             ← 5 個售貨員後台頁
 ├── css/
 │   ├── main.css
+│   ├── theme.css
 │   ├── review.css
 │   └── validation-enhanced.css
-├── js/                      ← 15 個模組
+├── js/                      ← 18 個模組
 ├── image/
 │   ├── logo/
 │   └── toys/                ← 20 張已壓縮玩具圖
 └── docs/                    ← 本文件（PlantUML 內嵌）
 ```
 
-> `pages-customer/` 內部分頁面（`customer-home`、`customer-orders`、`customer-wishlist`、`customer-profile`）是舊版流程；現時主要顧客流程使用 root 的 `orders.html`、`wishlist.html`、`order-detail.html`。保留它們是為了展示演進過程，亦避免舊連結 404。
+> `pages-customer/` 內四個頁面（`customer-home`、`customer-orders`、`customer-wishlist`、`customer-profile`）是舊版別名；同目錄的 `customer-customize.html` 是現行訂製頁，navbar 直接連到（`js/ui.js:77`）。現時主要顧客流程使用 root 的 `orders.html`、`wishlist.html`、`order-detail.html`。保留別名是為了展示演進過程，亦避免舊連結 404。

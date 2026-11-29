@@ -44,16 +44,16 @@
 | `about.html` | 公開 | 所有人 | 訪客 navbar About Us；首頁 navbar | 無 |
 | `privacy.html` | 公開 | 所有人 | `register.html` 條款連結；footer | 無 |
 | `terms.html` | 公開 | 所有人 | `register.html` 條款連結；footer | 無 |
-| `pages-customer/customer-home.html` | 別名 | 任何人（即跳） | 無有效入口（只被 `order-confirmation.html:51,190` 連到，而該頁本身無入口） | 無；`24` 即 `replace('../index.html')` |
-| `pages-customer/customer-orders.html` | 別名 | 任何人（即跳） | 無有效入口 | 無；`24` 即 `replace('../orders.html')` |
-| `pages-customer/customer-wishlist.html` | 別名 | 任何人（即跳） | 無有效入口 | 無；`24` 即 `replace('../wishlist.html')` |
+| `pages-customer/customer-home.html` | 別名 | 任何人（即跳） | 無有效入口（只被 `order-confirmation.html:51,190` 連到，而該頁本身無入口） | 無守衛；`customer-home.html:24` 即 `replace('../index.html')` |
+| `pages-customer/customer-orders.html` | 別名 | 任何人（即跳） | 無有效入口 | 無守衛；`customer-orders.html:24` 即 `replace('../orders.html')` |
+| `pages-customer/customer-wishlist.html` | 別名 | 任何人（即跳） | 無有效入口 | 無守衛；`customer-wishlist.html:24` 即 `replace('../wishlist.html')` |
 | `pages-customer/customer-profile.html` | 需登入 | customer | 首頁 Edit Profile／會員 greeting；`js/ui.js:125` | `js/auth.js:568-570`；`customer-profile.html:161-164` |
 | `pages-customer/customer-customize.html` | 需登入 | customer | 首頁 Customize Now；customer navbar | `js/customize.js:30`；`js/auth.js:568-570` |
 | `pages-sales/sales-dashboard.html` | 需登入 | sales | login 成功／Demo Sales；sales navbar | `js/ui.js:538-539`、`js/auth.js:563-565`、`js/sales-dashboard.js:13` |
 | `pages-sales/sales-toys-manage.html` | 需登入 | sales | sales navbar；dashboard card | `js/ui.js:538-539`、`js/auth.js:563-565` |
-| `pages-sales/sales-stock-manage.html` | 需登入 | sales | sales navbar；dashboard 低庫存連結 | 同上 |
-| `pages-sales/sales-orders-manage.html` | 需登入 | sales | sales navbar；dashboard stat cards | 同上 |
-| `pages-sales/sales-reports.html` | 需登入 | sales | sales navbar；dashboard card | 同上 |
+| `pages-sales/sales-stock-manage.html` | 需登入 | sales | sales navbar；dashboard 低庫存連結 | `js/ui.js:538-539`、`js/auth.js:563-565` |
+| `pages-sales/sales-orders-manage.html` | 需登入 | sales | sales navbar；dashboard stat cards | `js/ui.js:538-539`、`js/auth.js:563-565` |
+| `pages-sales/sales-reports.html` | 需登入 | sales | sales navbar；dashboard card | `js/ui.js:538-539`、`js/auth.js:563-565` |
 
 > 三個別名頁都只是 `<script>window.location.replace(...)</script>`，載入即跳，沒有 UI 價值（`customer-home.html:24`、`customer-orders.html:24`、`customer-wishlist.html:24`）。
 
@@ -66,8 +66,8 @@
 | UC | 名稱 | 角色 | 起點 | 步驟（頁面 → 動作 → 頁面） | 預期結果（可檢查） | 程式證據 | 可示範 | 備註 |
 |---|---|---|---|---|---|---|---|---|
 | UC01 | 瀏覽玩具目錄 | 訪客 | `toys.html` | `toys.html` → 輸入 `teddy` → `toys.html` | `#resultCount` = 1，只剩 Teddy bear 卡；清空後 20 張卡 | `toys.html:58-73`、`js/app.js:88-142`、`js/app.js:207-214`、`js/app.js:292-306` | 是 | 分類／價格／排序全部即時重繪（`js/app.js:216-235`） |
-| UC02 | 查看玩具詳情與評價 | 訪客 | `toys.html` | `toys.html` → Details → `toy-detail.html?id=TOY001` | 名稱 Teddy bear、HK$299.00、`In stock (50 available)`、2 條種子評價、平均 4.5 | `js/app.js:459-486`、`js/app.js:561-606`、`toy-detail.html:269-277` | 是 | 庫存 ≤10 會轉「Low stock」（`js/app.js:583-589`） |
-| UC03 | 加入訪客購物車 | 訪客 | `toy-detail.html?id=TOY001` | `toy-detail.html` → 數量 1 → Add to cart → 留在原頁 | toast `Added to cart`；badge = 1；`localStorage.smileSunshine_cart_guest` = `[{toyId:"TOY001",quantity:1}]` | `js/app.js:525-530`、`js/cart.js:27-91`、`js/storage.js:554-562`、`js/ui.js:188-199` | 是 | 庫存不足會擋（`js/cart.js:44-47`）；sales 會被擋（`31-34`） |
+| UC02 | 查看玩具詳情與評價 | 訪客 | `toys.html` | `toys.html` → Details → `toy-detail.html?id=TOY001` | 名稱 Teddy bear、HK$299.00、`In stock (50 available)`、2 條種子評價、平均 4.5 | `js/app.js:459-486`、`js/app.js:561-606`、`toy-detail.html:269-277` | 是 | 詳情頁庫存 ≤5 會轉「Low stock」（`js/app.js:585-586`） |
+| UC03 | 加入訪客購物車 | 訪客 | `toy-detail.html?id=TOY001` | `toy-detail.html` → 數量 1 → Add to cart → 留在原頁 | toast `Added to cart`；badge = 1；`localStorage.smileSunshine_cart_guest` = `[{toyId:"TOY001",quantity:1}]` | `js/app.js:525-530`、`js/cart.js:27-91`、`js/storage.js:554-562`、`js/ui.js:188-199` | 是 | 庫存不足會擋（`js/cart.js:44-47`）；sales 會被擋（`js/cart.js:31-34`） |
 | UC04 | 查看購物車 | 訪客 | `cart.html` | navbar Cart → `cart.html` | 列出項目、數量控制、小計、運費 HK$50、總額；空車顯示 Browse toys | `js/cart.js:488-503`、`js/cart.js:300-369`、`js/cart.js:374-415` | 是 | 運費規則 subtotal ≥ 500 免運（`js/cart.js:232`） |
 | UC05 | 註冊帳號 | 訪客 | `register.html` | `register.html` → 填 customer 欄位 + 勾條款 → Register → 1.5 秒後 `index.html` | `smileSunshine_users` 多一筆、`smileSunshine_currentUser` = 新用戶、redirect `index.html`；**同時**會見到紅字「This email is already registered」 | `register.html:283-394`、`js/auth.js:12-180`、`js/auth.js:155-177` | 部分 | 雙重 handler：`js/auth.js:457-460` 與 `register.html:283` 都綁 `#registerBtn`，第二次呼叫撞 duplicate email（`js/auth.js:63-68`）。sales 註冊需 key `SALES2024`（`js/auth.js:126`） |
 | UC06 | 登入 / 登出 | 訪客／會員／sales | `login.html` | `login.html` → email + 密碼 → Login → `index.html`（customer）或 `pages-sales/sales-dashboard.html`（sales）；navbar Logout → confirm → `index.html` | `smileSunshine_currentUser` 設定／移除；logout 有 `confirm()` + `alert()` | `login.html:75`、`js/auth.js:217-292`、`js/auth.js:298-316`、`js/ui.js:101-104` | 是 | 登入後**不會**返回原本想去的頁（`js/auth.js:281-289`） |
@@ -238,7 +238,7 @@
 11. navbar **Logout** → confirm → 回 `index.html`（badge 消失、Login／Register 出現）。
 12. `login.html` → **Demo Sales** → `sales-dashboard.html`：Total Orders 18（16 種子 + 步驟 6 + 步驟 10）、Pending 5（4 種子 + 步驟 6 新單）、Total Toys 20、Recent Orders 5 張。
 13. navbar **Order Management** → status 選 **Under Review** → 會有 2 張（1 張種子 + 剛才那張），揀最頂最新嗰張按 **Approve order** → confirm → 該卡由 Under Review 名單消失；把 filter 改去 **Approved (Custom)** 就見 status = Approved。
-14. status 選 **Pending** → 會有 2 張 → 任選一張按 **Update status** → 揀 **Processing** → toast 成功；該卡由 Pending 名單消失，改 filter 去 **Processing** 就見。**（唔好揀 Shipped／Delivered：會被狀態機擋，見 R1）**
+14. status 選 **Pending** → 會有 3 張（2 張種子 + 步驟 6 新單）→ 任選一張按 **Update status** → 揀 **Processing** → toast 成功；該卡由 Pending 名單消失，改 filter 去 **Processing** 就見。**（唔好揀 Shipped／Delivered：會被狀態機擋，見 R1）**
 15. navbar **Inventory** → 搵 Teddy bear → **Adjust stock** → 選 Increase、數量 5、原因 → Submit → 再按 **View history** 見到 `+5` 記錄；最後按 navbar **Sales Reports** → All Time，確認收入只計 delivered，再按右上角 **中文** 切換語言。
 
 ---

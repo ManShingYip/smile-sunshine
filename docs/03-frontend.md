@@ -2,10 +2,10 @@
 
 ## 3.1 前端組成
 
-- **25 個 HTML 頁面**：15 個 root 公開／顧客頁、5 個舊版顧客頁、5 個銷售後台頁。
-- **3 個 CSS 檔**：`main.css`（版面、navbar、卡片、按鈕）、`review.css`（評價元件）、`validation-enhanced.css`（表單錯誤樣式）。
-- **15 個 JavaScript 模組**：全部是 global script，沒有 bundler、沒有 import/export。
-- **jQuery 1.11.1**：由 CDN 載入；`wishlist.html` 使用 3.6.0。
+- **25 個 HTML 頁面**：15 個 root 公開／顧客頁、5 個 `pages-customer/`（4 個舊版＋`customer-customize.html`）、5 個銷售後台頁。
+- **4 個 CSS 檔**：`main.css`（版面、navbar、卡片、按鈕）、`theme.css`（設計層與 `ui-` 元件 kit）、`review.css`（評價元件）、`validation-enhanced.css`（表單錯誤樣式）。
+- **18 個 JavaScript 模組**：全部是 global script，沒有 bundler、沒有 import/export。
+- **jQuery 1.11.1**：vendored 於 `js/jquery-1.11.1.min.js`；`wishlist.html` 使用 3.6.0。
 
 沒有 React / Vue / build step，直接開 HTML 就跑到。
 
@@ -108,7 +108,7 @@ package "資料層" {
 }
 
 package "領域邏輯" {
-  [auth.js\nAuthManager / login] as auth
+  [auth.js\nlogin / register / logout] as auth
   [cart.js\nCartManager] as cart
   [wishlist.js\nWishlistManager] as wishlist
   [orders.js\nOrderManager] as orders
@@ -161,20 +161,20 @@ seed --> toys
 |---|---|---|
 | `storage.js` | `StorageManager` | 所有 localStorage 讀寫、庫存、購物車、訂單、匯出／匯入 |
 | `toys-data.js` | `initToysData`, `getAllToys` | 首次寫入 20 個玩具；圖片路徑修正 |
-| `auth.js` | `login`, `logout`, `AuthManager` | 註冊、登入、登出、角色檢查、表單驗證 |
+| `auth.js` | `login`, `logout`, `register` | 註冊、登入、登出、角色檢查、表單驗證 |
 | `cart.js` | `addToCart`, `getCartDetails`, `updateCartQuantity` | 購物車 CRUD、庫存檢查、badge 更新 |
 | `wishlist.js` | `addToWishlist`, `removeFromWishlist` | 願望清單（存在 `user.wishlist[]`） |
 | `orders.js` | `createOrder`, `updateOrderStatus`, `cancelOrder` | 訂單建立、狀態機、取消、庫存扣減／回滾 |
-| `customize.js` | `CustomOrderManager` | 訂製表單計價、建立 `CUSTOM` 訂單 |
-| `custom-order-chat.js` | `CustomOrderManager`（擴充） | 訂製狀態審批、價格調整、雙向訊息 |
+| `customize.js` | `submitCustomOrder`, `calculatePrice` | 訂製表單計價、建立 `CUSTOM` 訂單 |
+| `custom-order-chat.js` | `CustomOrderManager`（定義於此）、`CommentManager` | 訂製狀態審批、價格調整、雙向訊息 |
 | `review.js` | `addReview`, `renderReviews` | 星級、評論、helpful 投票、Verified 標記 |
-| `ui.js` | `updateCartBadge`, `showToast`, `checkPagePermission` | 導航列、角色顯示、提示、頁面權限 |
+| `ui.js` | `updateCartBadge`, `showToast`, `checkPermission`, `enforcePageRole` | 導航列、角色顯示、提示、頁面權限 |
 | `app.js` | 頁面初始化 | 首頁統計、目錄搜尋／篩選／排序、詳情頁渲染 |
-| `validation.js` / `validation-enhanced.js` | `validateEmail`, `validatePhone` 等 | 表單即時驗證與錯誤訊息 |
-| `sales-dashboard.js` | `loadDashboard` | 銷售統計與最近訂單 |
+| `validation.js` / `validation-enhanced.js` | `validateEmail`, `enhancedEmailValidation`, `enhancedPhoneValidation` 等 | 表單即時驗證與錯誤訊息 |
+| `sales-dashboard.js` | `loadStatistics`, `loadRecentOrders`, `loadLowStock` | 銷售統計與最近訂單 |
 | `demo-seed.js` | `DemoSeed` | 展示資料種子、一 click 登入、重設 |
 
-> 注意：`auth.js` 與 `ui.js` 都定義了 `checkPagePermission`，實際生效的是 **後載入的 `ui.js`**（HTML 內 script 次序決定）。文件以此為準。
+> 頁面權限只有一份實作，在 `ui.js`：`checkPermission(requiredRole, loginUrl)` 負責檢查與重定向，`enforcePageRole()` 按 `/pages-customer/`、`/pages-sales/` 路徑代為判斷，重定向 URL 由 `ssUrl()` 依頁面深度組成。`auth.js:510-515` 的註解亦指明檢查已移到 `ui.js`。
 
 ---
 
@@ -323,8 +323,7 @@ end
 
 ## 3.8 已知前端限制
 
-1. `pages-customer/customer-profile.html` 的表單沒有 JS handler，實質只能看不能改。
-2. 部分舊連結仍指向 `customer-orders.html` 等舊頁；已保留檔案避免 404。
-3. jQuery 由 CDN 載入，離線環境會失效。
-4. 所有 JS 都是 global scope，載入次序影響覆寫結果（例如 `checkPagePermission`）。
-5. 沒有前端 router；頁面之間用 `.html` 相對路徑，所以 Vercel 不可開 `cleanUrls`。
+1. 部分舊連結仍指向 `customer-orders.html` 等舊頁；已保留檔案避免 404。
+2. Lucide 圖示（`index.html:171`）與 Google Fonts（`index.html:19`）仍由外部載入，離線或連不到 CDN 時 icon 與字型會失效。
+3. 所有 JS 都是 global scope，載入次序影響初始化與覆寫結果。
+4. 沒有前端 router；頁面之間用 `.html` 相對路徑，所以 Vercel 不可開 `cleanUrls`。

@@ -150,7 +150,7 @@ UC07 ..> UC30 : <<include>>
 | UC13 | 查看訂單詳情 | 已登入、訂單屬於自己 | 按 View Details → `order-detail.html?id=...` | 顯示收件資料、項目、金額、狀態時間線、訊息 |
 | UC14 | 取消待處理訂單 | 訂單狀態為 `pending` 或 `processing` | 在訂單卡按 Cancel Order → 確認 | 狀態轉 `cancelled`、庫存回滾 |
 | UC15 | 撰寫商品評價 | 已登入、未曾評價同一玩具 | 在詳情頁填星級 + 評論 → 提交 | 寫入 `reviews[toyId]`；購買過的顯示 Verified |
-| UC16 | 訂製個人化毛公仔 | 已登入 | 開 `pages-customer/customer-customize.html` → 選底款 / 尺寸 / 顏色 / 刻字 / 特別要求 → 提交 | 建立 `CUSyyyymmdd###` 訂單，狀態 `pending-review` |
+| UC16 | 訂製個人化毛公仔 | 已登入 | 開 `pages-customer/customer-customize.html` → 選底款 / 尺寸 / 顏色 / 刻字 / 特別要求 → 提交 | 建立 `CUSTOM` + `Date.now()` 訂單（demo seed 的訂單則用 `CUSyyyymmdd###`），狀態 `pending-review` |
 | UC17 | 與售貨員對話（訂製） | 已登入、訂單屬於自己 | 在訂單詳情頁的訊息區輸入內容 → Send | 訊息加入 `order.comments[]` |
 
 ---
@@ -277,4 +277,4 @@ stop
 | 所有訂單 / 狀態更新 | ❌ | ❌ | ✅ |
 | 審批訂製訂單 | ❌ | ❌ | ✅ |
 
-> 權限只在瀏覽器檢查（`checkPagePermission` / `AuthManager`），並非真正的安全邊界。
+> 權限只在瀏覽器檢查（`ui.js` 的 `checkPermission(requiredRole, loginUrl)` 與 `enforcePageRole()`），並非真正的安全邊界。

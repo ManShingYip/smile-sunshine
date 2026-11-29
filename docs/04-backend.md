@@ -41,13 +41,13 @@ package "Presentation Layer（頁面 / 表單 / DOM）" {
 }
 
 package "Domain Layer（業務邏輯）" {
-  [auth.js\nAuthManager] as auth
-  [cart.js\nCartManager] as cart
-  [wishlist.js\nWishlistManager] as wishlist
-  [orders.js\nOrderManager] as orders
-  [customize.js\nCustomOrderManager] as customize
-  [custom-order-chat.js\n審批 / 訊息] as chat
-  [review.js\nReviewManager] as review
+  [auth.js\nlogin / register] as auth
+  [cart.js\n購物車函式] as cart
+  [wishlist.js\n收藏函式] as wishlist
+  [orders.js\ncreateOrder / updateOrderStatus] as orders
+  [customize.js\nsubmitCustomOrder] as customize
+  [custom-order-chat.js\nCustomOrderManager\n審批 / 訊息] as chat
+  [review.js\naddReview] as review
   [sales-dashboard.js\nReporting] as reports
 }
 
@@ -86,6 +86,10 @@ storage --> ls
 @enduml
 ```
 
+> 上圖只是分層示意。真正以物件形式存在的只有 `StorageManager`（`js/storage.js:10`）、
+> `CommentManager`（`js/custom-order-chat.js:11`）與 `CustomOrderManager`（`js/custom-order-chat.js:138`）；
+> 其餘都是直接呼叫的全域函式（`login()`、`createOrder()`、`addReview()`…）。
+
 ### 分層責任
 
 | 層 | 負責 | 不負責 |
@@ -119,7 +123,7 @@ auth -> storage : getUsers()
 storage -> ls : 讀 smileSunshine_users
 ls --> storage : User[]
 auth -> auth : 以 email（小寫）比對\npassword 明文比對
-alt 找不到或用戶被停用
+alt 找不到（email 或密碼不符）
   auth --> page : 顯示錯誤
 else 成功
   auth -> storage : setCurrentUser(user)
@@ -143,10 +147,10 @@ skinparam defaultFontName "Microsoft JhengHei", "PingFang TC", sans-serif
 
 start
 :頁面載入;
-:checkPagePermission(requiredRole);
+:checkPermission(requiredRole);
 :getCurrentUser();
 if (有 currentUser?) then (否)
-  :alert / redirect login.html;
+  :toast 提示 + 700ms 後 location.replace(login.html);
   stop
 endif
 if (requiredRole 為 'sales'?) then (是)
@@ -164,8 +168,6 @@ endif
 stop
 @enduml
 ```
-
-> 注意：`auth.js` 與 `ui.js` 各自定義 `checkPagePermission`，因為 `ui.js` 後載入，實際生效的是 `ui.js` 版本。
 
 ### 4.3.3 密碼與安全
 
@@ -185,7 +187,7 @@ stop
 | 登入 | 必須是 customer | 提示先登入 |
 | 購物車 | 至少 1 項 | 「Cart is empty」 |
 | 收件人 | 必填 | alert / toast |
-| 電話 | 必填（8 位數字） | 驗證訊息 |
+| 電話 | 必填（只檢查非空；8 位數字規則只在註冊時用） | 驗證訊息 |
 | 地址 | 必填（COD 也必填） | 驗證訊息 |
 | 付款方式 | `credit` / `paypal` / `cod` | 必選 |
 | 庫存 | 每項 `quantity <= toy.stock` | 列出缺貨項目 |
@@ -415,7 +417,7 @@ end
 |---|---|
 | Total Orders | 所有訂單數量 |
 | Total Revenue | **只計 `status === 'delivered'`** 的 `totalPrice \|\| total` |
-| Pending Orders | `status === 'pending'` |
+| Pending Orders | `status === 'pending'` 或 `'processing'` |
 | Total Toys | `smileSunshine_toys.length` |
 | Top Products | 按 `order.items[].quantity` 加總 |
 | 狀態分佈 | 按 status 分組計數 |
