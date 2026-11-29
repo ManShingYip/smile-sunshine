@@ -96,9 +96,15 @@ const ValidationRules = {
                 return formatResult;
             }
             
-            // Then check if already registered
+            // Then check if already registered. The account we are signed in
+            // as is not a duplicate of itself: registration saves the user and
+            // then the field blur re-validates, which used to report the brand
+            // new account as "already registered" while it was being created.
             const users = StorageManager.getUsers();
-            const exists = users.some(u => u.email.toLowerCase() === email.trim().toLowerCase());
+            const current = StorageManager.getCurrentUser();
+            const address = email.trim().toLowerCase();
+            const isSelf = current && current.email && current.email.toLowerCase() === address;
+            const exists = !isSelf && users.some(u => u.email.toLowerCase() === address);
             if (exists) {
                 return {
                     isValid: false,

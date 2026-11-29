@@ -453,11 +453,12 @@ function initRegisterPage() {
         return;
     }
     
-    // 1. Register button click
-    $('#registerBtn').on('click', function(e) {
-        e.preventDefault();
-        register();
-    });
+    // 1. The Register button is handled by register.html's own click handler,
+    // which runs the enhanced validation and then calls register(). Binding
+    // here as well ran register() twice per click: the first call created the
+    // account, the second saw that email already taken and painted a red
+    // "already registered" error over a successful registration.
+    // (Enter-to-submit still works: the form has no submit handler.)
     
     // 2. Role switch event
     $('input[name="role"]').on('change', function() {

@@ -3,237 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Order confirmation for your Smile & Sunshine purchase.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Smile & Sunshine">
-    <meta property="og:title" content="Order Confirmation -Smile & Sunshine">
-    <meta property="og:description" content="Order confirmation for your Smile & Sunshine purchase.">
-    <meta property="og:image" content="image/logo/logo.png">
-    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Order confirmation has moved to the order success page.">
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>Order Confirmation - Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/theme.css">
-    <style>
- @media print {
- .no-print { display: none !important; }
- body { background: white; }
- .card { box-shadow: none; border: 1px solid #ddd; }
- }
- </style>
     <!-- Design layer: fonts + theme (must load after other stylesheets) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <!-- Navigation bar - not printed -->
-    <nav class="navbar no-print">
-        <div class="navbar-container">
-            <a href="index.html" class="navbar-brand">
-                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
-                <span>Smile & Sunshine</span>
-            </a>
-            
-            <!-- Hamburger menu button (mobile) -->
-            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
-            <ul class="navbar-menu" id="navbarMenu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="toys.html">Browse Toys</a></li>
-                <li><a href="cart.html" class="cart-icon">
-                    <i data-lucide="shopping-bag" class="icon"></i> Cart <span class="cart-badge" id="cartBadge">0</span>
-                </a></li>
-                <li><a href="pages-customer/customer-home.html">Member Center</a></li>
-                <li><a href="pages-customer/customer-orders.html">My Orders</a></li>
-                <li><a href="pages-customer/customer-wishlist.html">Wishlist</a></li>
-                
-                <!-- User info (shown after login) -->
-                <li class="user-only">
-                    <a href="pages-customer/customer-profile.html" id="userGreeting"><i data-lucide="user" class="icon"></i> Member</a>
-                </li>
-                <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
+    <!--
+        legacy-redirect: this page used to render hard-coded sample orders
+        (ORD20251129001 and friends), so anyone arriving from an old link saw
+        fake data. Real confirmations live on order-success.html; forward the
+        order id there and keep the page out of search results.
+    -->
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var id = params.get('orderId') || params.get('id');
+            window.location.replace(
+                'order-success.html' + (id ? '?orderId=' + encodeURIComponent(id) : '')
+            );
+        })();
+    </script>
 
-    <!-- Main Content -->
     <div class="container">
-        <!-- Success message -->
-        <div class="alert alert-success" style="text-align: center;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;"><i data-lucide="circle-check" class="icon"></i> Order Confirmed!</h1>
-            <p style="font-size: 1.2rem;">Thank you for your purchase. We have received your order.</p>
-        </div>
-
-        <!-- Order info card -->
         <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <div>
-                    <h2 class="card-header">Order Confirmation</h2>
-                    <p>Order Number:<strong id="orderNumber">ORD20251129001</strong></p>
-                    <p>Order Date: <strong id="orderDate">2025-11-29</strong></p>
-                </div>
-                <div class="no-print">
-                    <button class="btn btn-primary" onclick="window.print()"><i data-lucide="printer" class="icon"></i> Print Order</button>
-                </div>
-            </div>
-
-            <!-- Order Status -->
-            <div class="alert alert-info">
-                <strong>Order Status:</strong> <span id="orderStatus">Pending</span><br>
-                <strong>Estimated Delivery Date:</strong> <span id="estimatedDelivery">2025-12-01</span>
-            </div>
-
-            <hr>
-
-            <!-- Recipient information -->
-            <div style="margin-bottom: 2rem;">
-                <h3><i data-lucide="mail" class="icon"></i> Recipient Information</h3>
-                <table class="table">
-                    <tbody>
-                        <tr>
-                            <td style="width: 150px;"><strong>Recipient Name:</strong></td>
-                            <td id="recipientName">-</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Contact Phone:</strong></td>
-                            <td id="recipientPhone">-</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Shipping Address:</strong></td>
-                            <td id="recipientAddress">-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <hr>
-
-            <!-- Order items -->
-            <div style="margin-bottom: 2rem;">
-                <h3><i data-lucide="shopping-bag" class="icon"></i> Order Items</h3>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Item</th>
-                            <th style="text-align: center;">Quantity</th>
-                            <th style="text-align: right;">Unit Price</th>
-                            <th style="text-align: right;">Subtotal</th>
-                        </tr>
-                    </thead>
-                    <tbody id="orderItems">
-                        <!-- Order items will be generated dynamically by JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-
-            <hr>
-
-            <!-- Order summary -->
-            <div style="margin-bottom: 2rem;">
-                <h3><i data-lucide="clipboard-list" class="icon"></i> Order Summary</h3>
-                <div class="order-summary">
-                    <div class="summary-row">
-                        <span>Items Subtotal:</span>
-                        <span id="subtotalAmount">$0</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Shipping:</span>
-                        <span id="shippingAmount">$100</span>
-                    </div>
-                    <div class="summary-row" style="font-size: 1.3rem; color: #e11d48;">
-                        <strong>Total:</strong>
-                        <strong id="totalAmount">$100</strong>
-                    </div>
-                </div>
-            </div>
-
-            <hr>
-
-            <!-- Payment information -->
-            <div style="margin-bottom: 2rem;">
-                <h3><i data-lucide="credit-card" class="icon"></i> Payment Information</h3>
-                <p><strong>Payment Method:</strong> <span id="paymentMethod">-</span></p>
-                <p><strong>Payment Status:</strong> <span class="badge" id="paymentStatus">Unpaid</span></p>
-            </div>
-
-            <!-- Notes -->
-            <div id="orderNoteSection" style="display: none; margin-bottom: 2rem;">
-                <h3><i data-lucide="notebook-pen" class="icon"></i> Notes</h3>
-                <p id="orderNote" style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">-</p>
-            </div>
-        </div>
-
-        <!-- Next actions - not printed -->
-        <div class="card no-print">
-            <h3 class="card-header">Next, you can:</h3>
-            <div class="grid grid-3">
-                <div class="card">
-                    <h4><i data-lucide="map-pin" class="icon"></i> Track Your Order</h4>
-                    <p>View the latest status and delivery progress of your order</p>
-                    <a href="pages-customer/customer-orders.html" class="btn btn-primary">Go to Orders Page</a>
-                </div>
-                <div class="card">
-                    <h4><i data-lucide="shopping-bag" class="icon"></i> Continue Shopping</h4>
-                    <p>Browse more selected toy products</p>
-                    <a href="toys.html" class="btn btn-primary">Continue Shopping</a>
-                </div>
-                <div class="card">
-                    <h4><i data-lucide="house" class="icon"></i> Member Center</h4>
-                    <p>Manage your account and personal information</p>
-                    <a href="pages-customer/customer-home.html" class="btn btn-primary">Go to Member Center</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Info -->
-        <div class="card">
-            <h3 class="card-header"><i data-lucide="message-circle" class="icon"></i> Need Help?</h3>
-            <p>If you have any questions about your order, please contact our customer service team:</p>
-            <ul>
-                <li><strong>Phone:</strong> +852 3411 2200</li>
-                <li><strong>Email:</strong> support@smileandsunshine.com</li>
-                <li><strong>Business Hours:</strong> Monday to Friday 09:00 - 18:00</li>
-            </ul>
-        </div>
-
-        <!-- Thank you message -->
-        <div style="text-align: center; margin: 3rem 0;">
-            <h2 style="color: #e11d48;">Thank you for choosing Smile & Sunshine!</h2>
-            <p style="font-size: 1.1rem; color: #666;">
-                We will process your order as soon as possible and notify you when it is shipped.<br>
-                We look forward to bringing joy to you and your child! <i data-lucide="party-popper" class="icon"></i> 
-            </p>
+            <p>Taking you to your order…</p>
+            <p><a href="orders.html" class="btn btn-primary">My Orders</a></p>
         </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="js/jquery-1.11.1.min.js"></script>
-    <!-- Bilingual UI: load first so t() is available -->
-    <script src="js/i18n.js"></script>
-    <script src="js/i18n.zh-HK.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/toys-data.js"></script>
-    <script src="js/cart.js"></script>
-    <script src="js/wishlist.js"></script>
-    <script src="js/orders.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/demo-seed.js"></script>
-    <!-- Icons: Lucide (pinned) -->
-    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
-    <script src="js/icons.js"></script>
 </body>
 </html>
