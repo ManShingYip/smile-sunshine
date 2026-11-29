@@ -1,10 +1,16 @@
 {
   "Customize": "訂製",
+  "Free shipping": "免運費",
   "Inventory": "庫存",
   "Inventory Management": "庫存管理",
   "Order Management": "訂單管理",
   "Profile": "個人檔案",
+  "Quantity:": "數量：",
   "Sales Dashboard": "銷售儀表板",
   "Sales Reports": "銷售報表",
+  "Shipping:": "運費：",
+  "Stock:": "庫存：",
+  "Subtotal:": "小計：",
+  "Total:": "總計：",
   "Toy Management": "玩具管理"
 }

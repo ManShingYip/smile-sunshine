@@ -313,6 +313,10 @@ function renderCartList(containerId = 'cartItemsList') {
                 <p>Go pick your favorite toys now!</p>
                 <a href="toys.html" class="btn btn-primary">Browse toys</a>
             </div>`);
+
+        if (window.SS_I18N) {
+            SS_I18N.apply();
+        }
         return;
     }
     
@@ -339,7 +343,7 @@ function renderCartList(containerId = 'cartItemsList') {
                         <input type="number" class="quantity-input"value="${item.quantity}"min="1"max="${toy.stock}"data-toy-id="${item.toyId}">
                         <button class="btn btn-sm increase-qty" data-toy-id="${item.toyId}">+</button>
                     </div>
-                    <small>Stock: ${toy.stock}</small>
+                    <small><span>Stock:</span> ${toy.stock}</small>
                 </div>
                 <div class="cart-item-subtotal">
                     <strong>${formatPrice(item.subtotal)}</strong>
@@ -354,9 +358,14 @@ function renderCartList(containerId = 'cartItemsList') {
     
     html += '</div>';
     $container.html(html);
-    
+
     // Bind events
     bindCartEvents();
+
+    // The list is injected after i18n's first pass, so translate the new nodes
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 /**
@@ -391,12 +400,17 @@ function updateCartSummary() {
             if (total.subtotal > 0 && total.subtotal < 500) {
                 const remaining = 500 - total.subtotal;
                 html += `<div style="margin-top: 1rem; padding: 0.5rem; background: #fff3cd; border-radius: 8px;">
-                    <small> Spend ${formatPrice(remaining)} more to get free shipping!</small>
+                    <small><span>Spend</span> ${formatPrice(remaining)} <span>more to get free shipping!</span></small>
                 </div>`;
             }
         }
         
         $summary.html(html);
+
+        // Summary rows are rebuilt on every quantity change
+        if (window.SS_I18N) {
+            SS_I18N.apply();
+        }
     }
 }
 

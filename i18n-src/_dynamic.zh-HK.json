@@ -54,10 +54,12 @@
   "Shipping address:": "送貨地址：",
   "Size fee:": "尺寸費用：",
   "Special request fee:": "特別要求費用：",
+  "Spend": "再買",
   "Success!": "成功！",
   "Update order status": "更新訂單狀態",
   "Update status": "更新狀態",
   "View all orders": "查看所有訂單",
   "View details": "查看詳情",
-  "You've qualified for free shipping!": "你已符合免運費資格！"
+  "You've qualified for free shipping!": "你已符合免運費資格！",
+  "more to get free shipping!": "即可享免運費！"
 }

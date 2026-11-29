@@ -639,9 +639,106 @@ body.logged-in .user-only {
 
 /* ---------- Cart ---------- */
 
+/* The list needs more room than the summary beside it. */
+.cart-layout {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+}
+
 .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     border-bottom: 1px solid var(--line);
     padding: 1rem 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+/* renderCartList() emits this wrapper; without flex it stayed a plain block
+   and the title/price never took the free space next to the thumbnail. */
+.cart-item-details {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.cart-item-details h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+.cart-item-details p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.cart-item-quantity {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+}
+
+.cart-item-quantity label {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.quantity-controls .btn {
+    min-width: 32px;
+    padding: 0.2rem 0.45rem;
+}
+
+.cart-item-subtotal {
+    flex: 0 0 6rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cart-item-actions {
+    flex: 0 0 auto;
+}
+
+/* These two wrappers had no rules at all, so Clear Cart / Continue Shopping /
+   Go to Checkout sat flush against the block above them. */
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.checkout-section {
+    margin-top: 1.25rem;
+}
+
+.checkout-section #checkoutBtn {
+    width: 100%;
+}
+
+@media (max-width: 860px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .cart-item-subtotal {
+        flex: 1 1 100%;
+        text-align: left;
+    }
 }
 
 .cart-item-image {

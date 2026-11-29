@@ -205,6 +205,22 @@ function updateCartBadge() {
  * Responsive design: show hamburger menu on mobile
  */
 function initHamburgerMenu() {
+    // Nine pages ship an empty navbar that JavaScript fills in, and they never
+    // had a hamburger button — so on a phone the menu could not be opened at
+    // all. Create it here, before the click handler is bound.
+    if (!$('#hamburgerBtn').length) {
+        const button = $(
+            '<button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">' +
+            '<span></span><span></span><span></span></button>'
+        );
+        const $menu = $('#navbarMenu');
+        if ($menu.length) {
+            $menu.before(button);
+        } else if ($('.navbar-container').length) {
+            $('.navbar-container').append(button);
+        }
+    }
+
     $('#hamburgerBtn').on('click', function() {
         // Toggle button animation state
         $(this).toggleClass('active');
