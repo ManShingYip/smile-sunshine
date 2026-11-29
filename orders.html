@@ -513,6 +513,19 @@
  renderOrders();
  
  // 3. Bind filter tabs
+ 
+ // Cancel button is rendered per card and re-created on every
+ // render, so the handler is delegated.
+ $(document).off('click', '.cancel-order-btn')
+  .on('click', '.cancel-order-btn', function (event) {
+ event.stopPropagation();
+ const orderId = $(this).data('order-id');
+ if (!orderId) return;
+ if (!confirm('Cancel this order?')) return;
+ if (typeof cancelOrder === 'function' && cancelOrder(orderId)) {
+ renderOrders();
+ }
+ });
  $('.filter-tab').on('click', function() {
  $('.filter-tab').removeClass('active');
  $(this).addClass('active');
@@ -707,7 +720,12 @@
  Buy Again
  </button>` 
  : ''}
- </div>
+ 
+  ${order.type !== 'customize' && (order.status === 'pending' || order.status === 'processing') ? `
+  <button class="btn btn-danger cancel-order-btn" data-order-id="${order.id || order.orderId}">
+  Cancel Order
+  </button>
+  ` : ''}</div>
  </div>
  </div>
  </div>

@@ -352,7 +352,20 @@ function updateOrderStatus(orderId, newStatus) {
         }
         
         // 4. Check status flow constraints
-        const statusFlow = {'pending': ['processing', 'cancelled'],           // Pending → Processing or Cancelled'processing': ['shipped', 'cancelled'],           // Processing → Shipped or Cancelled'shipped': ['delivered'],                         // Shipped → Delivered (final)'delivered': [],                                  // Delivered (final)'cancelled': []                                   // Cancelled (final)
+        // Every entry used to be concatenated after a `//`, so all but the first
+        // ended up inside the comment and processing -> shipped -> delivered was
+        // rejected. Custom statuses are included because Order Management edits
+        // them through the same map.
+        const statusFlow = {
+            pending: ['processing', 'cancelled'],
+            processing: ['shipped', 'cancelled'],
+            shipped: ['delivered'],
+            delivered: [],
+            cancelled: [],
+            'pending-review': ['approved', 'rejected'],
+            'need-modification': ['pending-review'],
+            approved: ['processing'],
+            rejected: []
         };
         
         const currentStatus = order.status;
