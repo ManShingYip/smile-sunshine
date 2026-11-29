@@ -205,6 +205,11 @@ function updateCartBadge() {
  * Responsive design: show hamburger menu on mobile
  */
 function initHamburgerMenu() {
+    // generateNavbar() accepts either id, but this function used to hard-code
+    // #navbarMenu. On the seven pages that mark their list as #mainNav
+    // (cart, checkout, orders, toy-detail, wishlist, …) the button did nothing.
+    const $menu = $('#navbarMenu').length ? $('#navbarMenu') : $('#mainNav');
+
     // Nine pages ship an empty navbar that JavaScript fills in, and they never
     // had a hamburger button — so on a phone the menu could not be opened at
     // all. Create it here, before the click handler is bound.
@@ -213,7 +218,6 @@ function initHamburgerMenu() {
             '<button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">' +
             '<span></span><span></span><span></span></button>'
         );
-        const $menu = $('#navbarMenu');
         if ($menu.length) {
             $menu.before(button);
         } else if ($('.navbar-container').length) {
@@ -224,32 +228,33 @@ function initHamburgerMenu() {
     $('#hamburgerBtn').on('click', function() {
         // Toggle button animation state
         $(this).toggleClass('active');
-        
+
         // Toggle menu visibility
-        $('#navbarMenu').toggleClass('active');
-        
+        $menu.toggleClass('active');
+
         // Toggle body scroll (prevent background from scrolling)
-        if ($('#navbarMenu').hasClass('active')) {
+        if ($menu.hasClass('active')) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
         }
     });
-    
-    // Auto-close menu after clicking item (mobile)
-    $('#navbarMenu a').on('click', function() {
+
+    // Auto-close menu after clicking item (mobile). Delegated, because
+    // generateNavbar() replaces the list contents after this runs.
+    $menu.on('click', 'a', function() {
         if (window.innerWidth <= 768) {
             $('#hamburgerBtn').removeClass('active');
-            $('#navbarMenu').removeClass('active');
+            $menu.removeClass('active');
             $('body').css('overflow', '');
         }
     });
-    
+
     // Reset when window size changes
     $(window).on('resize', function() {
         if (window.innerWidth > 768) {
             $('#hamburgerBtn').removeClass('active');
-            $('#navbarMenu').removeClass('active');
+            $menu.removeClass('active');
             $('body').css('overflow', '');
         }
     });
