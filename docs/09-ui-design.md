@@ -36,8 +36,9 @@ page --> inline
 
 note right of theme
   只覆寫顏色、字體、圓角、陰影、間距。
-  不改 display 規則，因為 JS 依賴
-  .show / .active / body.logged-in
+  唯一動到的 display 是 .guest-only /
+  .user-only 的訪客／會員切換；
+  .show / .active 仍由 JS 控制。
 end note
 
 note bottom of page
@@ -48,7 +49,7 @@ end note
 @enduml
 ```
 
-> 唯一的例外：表格標頭與次要按鈕用了 `!important`，
+> 另外，表格標頭與次要按鈕用了 `!important`，
 > 因為 `orders.html`、`sales-stock-manage.html` 等頁面有自己一套 `.stock-table th`。
 
 ---
@@ -111,7 +112,8 @@ stop
 - HTML：151 個 emoji 換成圖示。
 - `<script>` / `<style>` 內：172 個直接剝除（避免在 JS 字串裡塞標籤）。
 - JS：318 個剝除；Toast 改由 `showToast()` 按 type 選圖示。
-- CSS：`content: '⚠️ '` / `content: '✓ '` 改成 SVG data URI。
+- CSS：`content: '⚠️ '` / `content: '✓ '` 改成 SVG data URI（`css/theme.css:499`、`503`）。
+  例外：`order-success.html:169` 仍是 `content: '✓'`，未轉 data URI。
 
 `js/icons.js` 提供：
 
@@ -137,7 +139,9 @@ MutationObserver 的價值：`app.js`、`orders.js`、`review.js` 都是字串�
 | `#cartBadge` | 購物車數量 |
 | `.navbar-menu.active` | 手機側滑選單 |
 
-theme.css 只改顏色與形狀，**沒有**改上述任何 display 邏輯。
+theme.css 只改顏色與形狀。唯一的 display 例外是 `.guest-only` / `.user-only`
+的訪客／會員切換（`css/theme.css:232-246`）；其餘 `.show` / `.active` /
+`body.logged-in` 等契約都沒有改。
 
 ---
 
@@ -146,8 +150,8 @@ theme.css 只改顏色與形狀，**沒有**改上述任何 display 邏輯。
 | 元件 | 原本 | 現在 |
 |---|---|---|
 | 導覽列 | 紫藍漸層、白字 | 白底毛玻璃、深字、當前頁淡橙底 |
-| 卡片 | 10px 圓角 + 重陰影 | 16px 圓角 + 1px 邊框 + 幾乎無陰影 |
-| 主按鈕 | `#667eea` | `#ea580c`，hover 變深，不再位移 |
+| 卡片 | 10px 圓角 + 重陰影 | `var(--radius)` = 0.9rem（約 14.4px）+ 1px 邊框 + 幾乎無陰影 |
+| 主按鈕 | `#667eea` | `var(--brand)` = `#e11d48`，hover 變 `#be123c`，不再位移 |
 | 商品卡 | 固定 180px 圖 | `aspect-ratio: 4/3`，hover 圖片微放大 |
 | 庫存標籤 | 三種綠／黃／紅 | emerald / amber / rose 三色 pill |
 | 訂單列表 | 每張卡橙色漸層 header | 淺灰 header + 彩色狀態 pill |
@@ -160,7 +164,7 @@ theme.css 只改顏色與形狀，**沒有**改上述任何 display 邏輯。
 
 ## 9.7 已知限制
 
-- 25 個頁面仍有各自的 `<style>` 區塊（合計約 1,900 行），theme.css 只覆寫大部分；
+- 7 個頁面仍有各自的 `<style>` 區塊（合計約 1,900 行），theme.css 只覆寫大部分；
   少數頁面局部顏色仍由頁面樣式決定。
 - 頁面若用 inline `style="color: ..."`，CSS 無法覆寫；已把 45 處紫色 inline 改成品牌色。
 - Lucide 由 CDN 載入，離線時圖示不會顯示（但版面不會壞）。
@@ -179,7 +183,7 @@ theme.css 只改顏色與形狀，**沒有**改上述任何 display 邏輯。
 | `css/review.css` | 評價樣式（保留） |
 | `css/validation-enhanced.css` | 表單驗證（保留） |
 | 25 個 HTML | 加入字體、theme.css、lucide、icons.js；emoji 轉圖示 |
-| 15 個 JS | 移除 emoji；`showToast` 改用圖示 |
+| 20 個 JS | 移除 emoji；`showToast` 改用圖示 |
 | `orders.html` | 訂製訂單改讀 flat 欄位（修正「Not specified」） |
 
 ---

@@ -7,7 +7,7 @@
 
 | 層 | 是什麼 | 有效期 | 誰控制 |
 |---|---|---|---|
-| **Vercel CDN** | 靜態檔（HTML / JS / CSS / 圖片） | 部署後內容固定；檔名固定（無 build、無 hash） | Vercel |
+| **Vercel CDN** | 靜態檔（HTML / JS / CSS / 圖片） | 檔名固定（無 build、無 hash）；內容隨部署更新 | Vercel |
 | **瀏覽器 HTTP cache** | 同上，存在使用者電腦 | 由 response header 決定 | 瀏覽器 |
 | **localStorage** | 業務資料（用戶、訂單、購物車…） | 永久，除非程式或使用者清除 | `StorageManager` |
 
@@ -53,8 +53,8 @@ note right of ls
 end note
 
 note bottom of cdn
-  沒有 build step，檔名永遠一樣（js/auth.js 就是 js/auth.js）。
-  重新部署只換內容 → 瀏覽器靠 HTTP cache / ETag 重新驗證。
+  沒有 build step，檔名不會變（js/auth.js 永遠是 js/auth.js）。
+  重新部署只換內容，瀏覽器靠 HTTP cache / ETag 重新驗證。
   但 localStorage 的資料不會跟著變，
   要 DEMO_SEED_VERSION 才處理。
 end note
@@ -84,8 +84,10 @@ end note
 | `reviews` | 評價，以 toyId 分組的物件 | `review.js` | Reset demo data |
 | `smileSunshine_demoSeedVersion` | 種子資料版本號 | `demo-seed.js` | 版本 bump 時覆寫 |
 | `rememberedEmail` | 「記住我」的 email | `auth.js` | 取消勾選時移除 |
+| `ss_lang` | 介面語言（`en` / `zh-HK`） | `i18n.js` | 使用者切換語言時覆寫 |
 
-> `reviews` 是唯一沒有 `smileSunshine_` 前綴的 key（歷史遺留）。文件與程式都以 `reviews` 為準。
+> 沒有 `smileSunshine_` 前綴的 key 有三個：`reviews`（歷史遺留）、`rememberedEmail`、`ss_lang`。
+> 文件與程式都以實際 key 名為準。
 
 ---
 
@@ -255,7 +257,9 @@ page -> page : location.reload()
 @enduml
 ```
 
-> 只會清 `USER_DEMO_*` 的帳號；你自行註冊的帳號與其訂單會保留。
+> 帳號只會清 `USER_DEMO_*`，自行註冊的帳號會保留；但**所有訂單都會被刪除**——
+> `resetDemoData()` 直接 `removeItem('smileSunshine_orders')`（`js/demo-seed.js:609`），
+> 自註冊帳號的訂單也一併消失；評價同樣整個 key 清掉（`:610`）。
 
 ---
 
@@ -264,9 +268,9 @@ page -> page : location.reload()
 | 項目 | 數值 |
 |---|---|
 | 瀏覽器 localStorage 上限 | 約 5 MB（各瀏覽器略有差異） |
-| 本專案目前用量 | 約 60–120 KB（16 張訂單 + 20 個玩具 + 評價） |
-| 圖片 | **不存** localStorage，只存路徑字串 |
-| 訂單項目圖片 | 存的是 `image/toys/xxx.jpg` 路徑，不是 base64 |
+| 本專案目前用量 | 約 60–120 KB（**估算值**；只計內建圖片路徑，未計上傳的 base64，上傳後會大很多） |
+| 圖片 | 內建圖只存路徑；管理員上傳的圖以 base64 存進 `toy.image`（`imageType: 'uploaded'`） |
+| 訂單項目圖片 | 快照 `item.toyImage`；若該玩具是上傳圖，快照的就是 base64 |
 
 `StorageManager.getStorageInfo()` 會回傳每個 key 的 KB 數與估算剩餘：
 
@@ -277,9 +281,14 @@ StorageManager.getStorageInfo();
 
 ### 什麼會撐爆 5 MB
 
-- 把圖片以 base64 存入訂單或評價（`review.images` 目前是空陣列，若真的存 base64 會立刻爆）。
+- 管理員上傳圖片：`sales-toys-manage.html` 接受 5 MB 以下的檔案，轉成 base64 後約 6.7 MB，**一張就足以超過配額**。
+- 訂單快照 base64 圖：`createOrder()` 把 `toy.image` 整段複製到 `item.toyImage`，同一張圖會隨每張訂單重複儲存。
+- 把圖片以 base64 存入評價（`review.images` 目前是空陣列，若真的存 base64 會立刻爆）。
 - 長期不清的 `stockHistory`（已限制每個玩具 100 筆）。
 - 訂單數量無限增長（沒有歸檔機制）。
+
+> 上面「約 60–120 KB」只在全部用內建圖片路徑時成立；一旦用了上傳圖，
+> 容量會以 MB 計，`set()` 很快便回傳 `false`。
 
 ---
 

@@ -5,7 +5,7 @@
 | 類型 | 起點 | 誰推進 | 狀態數 |
 |---|---|---|---|
 | **普通訂單**（買現貨） | 結帳 | 售貨員更新狀態、顧客可取消 | 5 |
-| **訂製訂單**（個人化毛公仔） | 訂製表單 | 售貨員審批 → 生產 → 出貨 | 6 |
+| **訂製訂單**（個人化毛公仔） | 訂製表單 | 售貨員審批 → 生產 → 出貨 | 7 |
 
 兩者在資料上是同一個 `smileSunshine_orders` 陣列，用 `type` 區分，
 但狀態機、庫存行為、UI 都不同。
@@ -95,17 +95,13 @@ if (有任何一項不足?) then (是)
 endif
 :generateOrderId()\nORD + yyyymmdd + 序號;
 :status = pending, type = 'normal';
-fork
-  :逐項 deductStock(qty);
-  :寫 stockHistory（-qty）;
-fork again
-  :addOrder(order);
-end fork
+:逐項 deductStock(qty)\n每項即寫 stockHistory（-qty）;
 if (任何扣庫存失敗?) then (是)
   :alert「Failed to deduct stock」;
   note right: 已扣的項目不會自動回滾\n（已知限制）
   stop
 endif
+:addOrder(order);
 :clearCart();
 :跳 order-success.html?orderId=…;
 stop
@@ -114,7 +110,9 @@ stop
 
 ### 注意：扣庫存不是 transaction
 
-`deductStock()` 逐項執行，任何一項失敗就 `return null`，但**前面已扣的項目不會回補**。
+`deductStock()` 逐項執行，每項回傳 `{ success, message, newStock }`（`js/storage.js:296-330`）；
+`createOrder()` 收集失敗項目，任何一項失敗就 `return null`（`js/orders.js:214-219`），
+但**前面已扣的項目不會回補**。
 demo 中因為下單前已 `validateCart()` 檢查過，實際上很難觸發；
 真實系統必須用交易或補償邏輯。
 
@@ -134,8 +132,8 @@ participant "orders.js\ncancelOrder()" as cancel
 participant "storage.js" as sm
 database "localStorage" as ls
 
-user -> page : 按 Cancel Order
-page -> user : confirm 對話框
+user -> page : 按 Cancel Order（pending / processing 才有）
+page -> user : confirm「Cancel this order?」
 user --> page : 確定
 page -> cancel : cancelOrder(orderId)
 cancel -> sm : getOrderById()
@@ -159,6 +157,20 @@ else 可以取消
 end
 @enduml
 ```
+
+### 按鈕從哪裡來
+
+`orders.html` 自己渲染訂單卡（不是 `orders.js` 的 `renderOrdersList()`），
+Cancel Order 的顯示條件寫在模板裡（`orders.html:724-728`）：
+
+```js
+order.type !== 'customize' && (order.status === 'pending' || order.status === 'processing')
+```
+
+所以**訂製訂單永遠不會有取消按鈕**；`cancelOrder()` 本身也要求 status 是
+`pending` 或 `processing`（`js/orders.js:458`），兩層都把關。
+按鈕每次重新渲染都會重建，所以 handler 用 delegation 綁在 `document` 上
+（`orders.html:519-528`），確認字句只有一句 `Cancel this order?`。
 
 ### 為什麼取消一定要回補
 
@@ -185,11 +197,11 @@ state "processing" as Processing
 state "shipped" as Shipped
 state "delivered" as Delivered
 
-[*] --> PendingReview : 顧客提交訂製\nCUSyyyymmdd###
-PendingReview --> Approved : 售貨員批准\n（可同時調整價格）
+[*] --> PendingReview : 顧客提交訂製\nCUSTOM + timestamp（表單）\nCUSyyyymmdd###（種子）
+PendingReview --> Approved : 售貨員批准\n（可填備註）
 PendingReview --> NeedModification : 要求修改
 PendingReview --> Rejected : 拒絕（必填原因）
-NeedModification --> Approved : 顧客／售貨員確認修改後
+NeedModification --> Approved : 售貨員批准（顧客只能留言）
 NeedModification --> Rejected : 仍然不可行
 Approved --> Processing : 開始生產
 Processing --> Shipped : 出貨
@@ -215,11 +227,11 @@ end note
 
 | From | To | 誰 | 備註 |
 |---|---|---|---|
-| — | `pending-review` | 顧客 | 建立時自動寫入 statusHistory |
-| `pending-review` | `approved` | 售貨員 | 可同時改 `totalPrice` + 記錄原因 |
+| — | `pending-review` | 顧客 | 表單提交時**不**寫 `statusHistory`（只有種子資料有） |
+| `pending-review` | `approved` | 售貨員 | 記錄原因；不改價 |
 | `pending-review` | `need-modification` | 售貨員 | 需填修改建議 |
 | `pending-review` | `rejected` | 售貨員 | 必填 `rejectionReason` |
-| `need-modification` | `approved` | 售貨員 | |
+| `need-modification` | `approved` | 售貨員 | 改價在 Request Modification 時一併輸入 |
 | `need-modification` | `rejected` | 售貨員 | |
 | `approved` | `processing` | 售貨員 | 開始生產 |
 | `processing` | `shipped` | 售貨員 | |
@@ -227,6 +239,15 @@ end note
 | `rejected` / `delivered` | — | — | 終點 |
 
 > 訂製訂單**沒有** `cancelled` 狀態。顧客不能自行取消，只能透過訊息與售貨員協商。
+>
+> 完整狀態共 **7 個**（`js/custom-order-chat.js:143`）：`pending-review`、`need-modification`、
+> `approved`、`rejected`、`processing`、`shipped`、`delivered`。`js/orders.js:18-20` 的
+> `ORDER_STATUS` 只列了 `pending-review` / `approved` / `rejected` 三個，其餘靠字串比對。
+>
+> 售貨員在 Order Management 改狀態走 `updateOrderStatus()` 的另一張表（`js/orders.js:359-369`）。
+> `approved → processing` 已接通（舊版這條規則被行尾註解吞掉，批准後卡死）；
+> `approved` 只准去 `processing`——狀態選單雖然仍列出 `shipped` / `delivered`，
+> 但 `updateOrderStatus()` 會拒絕。
 
 ---
 
@@ -242,18 +263,15 @@ start
 :售貨員打開訂製訂單;
 :看設計、特別要求、報價;
 if (可行?) then (可行)
-  :按 Approve;
-  if (需要改價?) then (是)
-    :輸入新價格 + 原因;
-  endif
+  :按 Approve（只填備註）;
   :status = approved;
   :寫 statusHistory（含 note）;
-  :（如有）更新 totalPrice / total;
   :顧客在訂單詳情看到新狀態;
 else (不可行)
   if (可以改?) then (是)
-    :Request Modification;
+    :Request Modification\n（可一併輸入新價格 + 原因）;
     :status = need-modification;
+    :（如有）更新 totalPrice;
   else (否)
     :Reject + 必填原因;
     :status = rejected;
@@ -272,8 +290,10 @@ totalPrice =
 ```
 
 - `basePrice`：底款（熊 200 / 兔 180 / 狗 220 / 貓 210 / 恐龍 250）。
-- 加價項由表單的 `data-price` 決定。
-- 售貨員改價後，`totalPrice`、`total`、`totalAmount` 三個欄位要一起更新（舊頁面讀不同欄位）。
+- 底款與尺寸由 `<select>` 的 `data-price` 決定（`pages-customer/customer-customize.html:140-143`、`168-170`）；
+  刻名 $50、顏色 $30、特別要求 $100 則寫死在 `js/customize.js:277-279`。
+- 售貨員改價只寫 `totalPrice`（`js/custom-order-chat.js:216`），`total` / `totalAmount` 不會同步；
+  舊頁面讀不同欄位，所以三個值可能不一致。
 
 ---
 
@@ -349,8 +369,9 @@ rectangle "訂製訂單" as custom {
   (pending-review) --> (need-modification) : 要求修改
   (pending-review) --> (rejected) : 拒絕
   (need-modification) --> (approved)
-  (approved) --> (producing) : 生產
-  (producing) --> (delivered) : 出貨送達
+  (approved) --> (processing) : 生產
+  (processing) --> (shipped) : 出貨
+  (shipped) --> (delivered) : 送達
 }
 
 note bottom of normal

@@ -10,7 +10,7 @@
 | 框架 | 無（純靜態，`vercel` 判定為 Other） |
 | Build command | 無 |
 | Output directory | 專案根目錄 |
-| 內容大小 | 約 2.6 MB（圖片已壓縮至 1.84 MB） |
+| 內容大小 | 約 3.0 MB（圖片已壓縮至 1.84 MB） |
 
 ---
 
@@ -91,7 +91,8 @@ Error: Failed to connect ManShingYip/smile-sunshine to project.
 ### 為什麼 repo root 是 `SmileAndSunshine/` 而不是上層
 
 - Vercel 直接以 repo root 作為網站 root，不需要 `Root Directory` 設定。
-- 上層的 `colab/`、`AGENTS.md`、`.cursorrules`、`4506_2C_G4.docx` 不會被部署。
+- 上層的 `AGENTS.md`、`.cursorrules`、`4506_2C_G4.docx` 不會被部署
+  （Colab 工具已搬到 `~/.colab-agent/`，不在 repo 內）。
 - 少一層路徑 → 所有 `.html` 相對連結保持原樣（`css/main.css`、`js/app.js`）。
 
 ---
@@ -112,7 +113,7 @@ vercel --prod --yes      # 若未授權 GitHub App，仍需要這一步
 
 ```js
 // js/demo-seed.js
-const DEMO_SEED_VERSION = 'demo-2026-11-29.2';   // ← 改這裡
+const DEMO_SEED_VERSION = 'demo-2026-11-29.1';   // ← 改這裡
 ```
 
 否則已開過網站的瀏覽器不會重新種子（詳見 05-cache）。
@@ -141,8 +142,11 @@ const DEMO_SEED_VERSION = 'demo-2026-11-29.2';   // ← 改這裡
 
 | 按鈕 | 帳號 | 密碼 | 進入 |
 |---|---|---|---|
-| 👤 Demo Customer | `customer@demo.com` | `demo123` | 首頁（顧客視角） |
-| 🧑‍💼 Demo Sales | `sales@demo.com` | `demo123` | 銷售儀表板 |
+| Demo Customer（Lucide `user` 圖示） | `customer@demo.com` | `demo123` | 首頁（顧客視角） |
+| Demo Sales（Lucide `user` + `briefcase` 圖示） | `sales@demo.com` | `demo123` | 銷售儀表板 |
+
+圖示是 `<i data-lucide="user">` / `<i data-lucide="briefcase">`（`login.html:89-90`），
+不是 emoji。
 
 兩個帳號都有預置資料：
 
@@ -164,7 +168,7 @@ skinparam defaultFontName "Microsoft JhengHei", "PingFang TC", sans-serif
 
 start
 :開 https://smile-sunshine.vercel.app;
-note right: 首頁已載入 20 個玩具
+note right: 首頁已載入 6 個精選商品
 :按 Login → 「Demo Customer」;
 :My Orders;
 note right: 看到 9 張不同狀態訂單
@@ -186,7 +190,7 @@ stop
 
 | 步驟 | 看什麼 | 展示的能力 |
 |---|---|---|
-| 1. 首頁 | 20 個玩具、分類、搜尋 | 資料驅動的列表 |
+| 1. 首頁 | 6 個精選商品（卡上有分類標籤）；搜尋與分類篩選在 `toys.html` | 資料驅動的列表 |
 | 2. Demo 登入 | 一 click 進入角色 | demo 體驗設計 |
 | 3. 我的訂單 | 8 種狀態都有 | 狀態機、篩選 |
 | 4. 訂單詳情 | 時間線 + 狀態歷史 | 資料關聯 |
@@ -231,7 +235,7 @@ stop
 | 沒有伺服器 | 不能多人同時協作、不能真收款 | 「付款只是模擬」 |
 | 沒有 build step | 沒有 minify / tree-shaking | 「刻意保持可直接開檔」 |
 | GitHub 自動部署未授權 | `git push` 不會自動上線 | 「用 `vercel --prod` 部署」 |
-| 舊版顧客頁仍在 | `pages-customer/` 有重複頁 | 「保留作流程對照」 |
+| 舊版顧客頁仍在 | `pages-customer/customer-{home,orders,wishlist}.html` 已改成 redirect stub（`customer-orders.html:24`），只剩 `customer-customize.html`、`customer-profile.html` 是完整頁 | 「舊連結會自動跳去新頁」 |
 | 部分 console.log | DevTools 會有噪音 | 「demo 用，未清理」 |
 
 ---
@@ -241,7 +245,7 @@ stop
 | 項目 | 用量 | 費用 |
 |---|---|---|
 | Vercel Hobby | 靜態 hosting、100 GB/月 bandwidth | $0 |
-| GitHub public repo | 76 個檔案，約 2.6 MB | $0 |
+| GitHub public repo | 117 個檔案（`git ls-files`），約 3.0 MB | $0 |
 | 網域 | 用 `*.vercel.app` 子網域 | $0 |
 | Colab（寫 code 時才開） | 另計，見 `~/.colab-agent/README.md` | 按 GPU 時間 |
 

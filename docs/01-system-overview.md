@@ -30,7 +30,7 @@ actor "售貨員\nSales" as sales
 
 rectangle "Vercel 靜態 Hosting（CDN）" as vercel {
   rectangle "25 個 HTML 頁面" as pages
-  rectangle "CSS\nmain.css / theme.css\nreview.css / validation-enhanced.css" as css
+  rectangle "CSS\nmain.css + theme.css\n（部分頁另載 review.css /\nvalidation-enhanced.css）" as css
   rectangle "18 個 JavaScript 模組" as js
   folder "圖片 image/\n（已壓縮）" as img
 }

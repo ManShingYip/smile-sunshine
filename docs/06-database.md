@@ -34,9 +34,10 @@ sm --> cart
 sm --> current
 
 note bottom of sm
-  所有讀寫都經這裡。
-  頁面與領域模組不直接呼叫 localStorage
-  （少數例外：demo-seed 直接讀寫版本號）。
+  絕大部分讀寫都經這裡。
+  直接呼叫 localStorage 的例外只有幾處：
+  auth.js（rememberedEmail）、i18n.js（ss_lang）、
+  demo-seed.js（seed 版本號、reset 時移除 orders / reviews / guest cart）。
 end note
 @enduml
 ```
@@ -81,7 +82,7 @@ entity "Toy" as toy {
 }
 
 entity "Order" as order {
-  * id : string <<PK>>  （ORD/CUS + yyyymmdd + ###）
+  * id : string <<PK>>  （ORD / CUS + yyyymmdd + ###，或 CUSTOM + timestamp）
   --
   userId : string <<FK>>
   status : string
@@ -192,22 +193,23 @@ end note
 | `category` | string | Plush toy / Educational toy / Blocks / … |
 | `price` | number | HKD |
 | `stock` | number | 庫存；下單扣、取消回補 |
-| `image` | string | `image/toys/toy_0xx.jpg` |
+| `image` | string | 內建圖是 `image/toys/toy_0xx.jpg`；上傳圖則是 base64 data URL |
+| `imageType` | `builtin` \| `uploaded` \| `url` | 決定 `image` 怎樣解讀；缺省＝`builtin`（`toys-data.js` `getToyImage()`） |
 | `description` | string | 商品描述 |
-| `status` | `active` \| `inactive` | inactive 不在前台顯示 |
+| `status` | `active` \| `inactive` | 缺省＝active（`getActiveToys()` 把沒有 status 視為 active）；只有 `inactive` 才不在前台顯示 |
 
 ### Order（普通）
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `id` | string | `ORD` + `yyyymmdd` + 3 位序號 |
+| `id` | string | `ORD` + `yyyymmdd` + 3 位序號（`createOrder()`）；seed 的訂製單用 `CUS` + `yyyymmdd` + 3 位序號；`customize.js` 建立時用 `CUSTOM` + `Date.now()` |
 | `type` | `normal` | 普通訂單（舊資料可能冇這個欄位） |
 | `userId` / `userName` / `userEmail` | string | 下單者快照 |
 | `status` | 見 07 | `pending` / `processing` / `shipped` / `delivered` / `cancelled` |
 | `items` | OrderItem[] | 至少 1 項 |
 | `shippingAddress` | object | `{name, phone, address}` |
 | `contact` | object | 舊欄位，與 shippingAddress 同值 |
-| `receiverName` / `receiverPhone` | string | 收件人（可與下單者不同） |
+| `receiverName` / `receiverPhone` | string | 只有 seed 訂單才有；`createOrder()` 只寫入 `shippingAddress`，沒有這兩個頂層欄位 |
 | `paymentMethod` | `credit` \| `paypal` \| `cod` | 付款方式 |
 | `subtotal` / `shipping` / `total` | number | 金額 |
 | `totalAmount` / `totalPrice` | number | 與 total 同值（為兼容舊頁面） |
@@ -245,7 +247,7 @@ end note
 |---|---|---|
 | `id` | string | `comment_<timestamp>` |
 | `userId` / `userName` | string | 發言者 |
-| `role` | `customer` \| `sales` | 決定樣式 |
+| `role` | `customer` \| `sales` \| `system` | 決定樣式；`system` 是狀態更新時自動寫入的系統訊息 |
 | `content` | string | 內容 |
 | `timestamp` | ISO string | |
 | `isRead` | boolean | 未讀提示用 |
@@ -254,7 +256,7 @@ end note
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `id` | string | `REV_...` |
+| `id` | string | seed：`REV_DEMO_<toyId>_<n>`；使用者新增：`review-<timestamp>-<rand>` |
 | `toyId` / `userId` / `userName` | string | |
 | `rating` | 1–5 | 星級 |
 | `comment` | string | 內容 |
