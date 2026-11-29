@@ -25,17 +25,9 @@ $(document).ready(function() {
  * Check login status
  */
 function checkLoginStatus() {
-    const currentUser = StorageManager.getCurrentUser();
-    
-    if (!currentUser) {
-        alert(' Please log in before using the customization service');
-        window.location.href = '../login.html';
-        return;
-    }
-    
-    if (currentUser.role === 'sales') {
-        alert(' Sales staff cannot use the customization service');
-        window.location.href = '../index.html';
+    // Customers only: guests go to login, sales staff to their dashboard.
+    // checkPermission resolves the right URL for this page's depth.
+    if (!checkPermission('customer')) {
         return;
     }
 }

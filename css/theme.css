@@ -171,6 +171,36 @@ a:hover {
     color: var(--brand-hover);
 }
 
+/* Language switcher (injected by i18n.js, so every page gets it for free) */
+.navbar-menu .lang-switch {
+    display: flex;
+    align-items: center;
+}
+
+.lang-toggle {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--brand-hover);
+    background-color: var(--brand-tint);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-toggle:hover {
+    background-color: var(--brand);
+    color: #ffffff;
+}
+
+.lang-toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
 .logout-btn {
     color: var(--danger) !important;
     font-weight: 600;

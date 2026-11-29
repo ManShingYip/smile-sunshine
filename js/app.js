@@ -73,6 +73,11 @@ function loadFeaturedToys() {
     
     html += '</div>';
     $container.html(html);
+
+    // Cards are injected after i18n's first pass; ask it to translate them.
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 // ========== Toys browsing page ==========
@@ -383,9 +388,14 @@ function renderToysGrid(toys) {
     });
     
     $container.html(html);
-    
+
     // Bind events
     bindToysGridEvents();
+
+    // Filtering re-renders the grid, so newly injected labels need a pass too
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 /**
@@ -399,14 +409,8 @@ function bindToysGridEvents() {
         e.preventDefault();
         e.stopPropagation();
         
-        //  Check if user is logged in
-        const currentUser = StorageManager.getCurrentUser();
-        if (!currentUser) {
-            alert(' Please log in before adding items to the cart!');
-            window.location.href = 'login.html';
-            return;
-        }
-        
+        // Guests keep browsing and build a guest cart; sign-in is only required
+        // at checkout, where the cart is merged into the account.
         const toyId = $(this).data('toy-id');
         console.log(' Click add to cart:', toyId);
         
@@ -430,7 +434,12 @@ function bindToysGridEvents() {
         
         const toyId = $(this).data('toy-id');
         console.log(' Click wishlist:', toyId);
-        
+
+        // A wishlist belongs to an account, so guests are asked to sign in first
+        if (!checkPermission('customer')) {
+            return;
+        }
+
         if (typeof toggleWishlist === 'function') {
             const isAdded = toggleWishlist(toyId);
             $(this).toggleClass('active', isAdded);
@@ -520,8 +529,11 @@ function initToyDetailPage() {
         }
     });
     
-    // Bind wishlist
+    // Bind wishlist (a wishlist belongs to an account, so guests are asked to sign in)
     $('#addToWishlistBtn').on('click', function() {
+        if (!checkPermission('customer')) {
+            return;
+        }
         if (typeof toggleWishlist === 'function') {
             const isAdded = toggleWishlist(toy.id);
             $(this).text(isAdded ? ' Added to wishlist' : ' Add to wishlist');
@@ -603,11 +615,26 @@ function renderActionButtons(toy) {
     let html = '';
     
     if (!currentUser) {
-        // Guest: show login prompt
-        html = `<div class="alert alert-info">
-                <p> Please log in before purchasing products</p>
-                <a href="login.html" class="btn btn-primary" style="margin-top: 0.5rem;">Go to login</a>
-            </div>`;
+        // Guest: browsable and addable, exactly like a signed-in customer.
+        // Sign-in is deferred to checkout so nobody has to register to explore.
+        const disabled = toy.stock === 0 ? 'disabled' : '';
+        const btnText = toy.stock === 0 ? 'Out of stock' : 'Add to cart';
+
+        html = `<div class="alert alert-info" style="margin-bottom: 1rem;">
+                <small>Browsing as a guest. Your cart is saved on this device and will
+                follow you after you sign in.</small>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <button class="btn btn-primary" id="addToCartBtn" ${disabled} style="flex: 2;">
+                    ${btnText}
+                </button>
+                <button class="btn btn-secondary" id="addToWishlistBtn" style="flex: 1;">
+                    Wishlist
+                </button>
+            </div>
+            <button class="btn btn-secondary" onclick="window.location.href='toys.html'" style="width: 100%;">
+                Back to product list
+            </button>`;
     } else if (currentUser.role === 'customer') {
         // Customer: show purchase buttons
         const disabled = toy.stock === 0 ? 'disabled' : '';
@@ -1105,7 +1132,7 @@ function initApp() {
         case 'cart':
             initCartPageApp();
             break;
-        case 'customer-checkout':
+        case 'checkout':
             initCheckoutPage();
             break;
         case 'order-confirmation':

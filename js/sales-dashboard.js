@@ -8,11 +8,9 @@
 $(document).ready(function() {
     console.log(' Sales dashboard loaded');
     
-    // Check if current user is sales staff
-    const currentUser = StorageManager.getCurrentUser();
-    if (!currentUser || currentUser.role !== 'sales') {
-        alert(' Please log in as sales staff first');
-        window.location.href = '../login.html';
+    // Check if current user is sales staff (checkPermission handles the
+    // redirect from any page depth and never blocks with an alert)
+    if (!checkPermission('sales')) {
         return;
     }
     

@@ -1,0 +1,7 @@
+# Build-time sources, not site content.
+# docs/ is deliberately NOT excluded: it is part of the deliverable.
+tools/
+i18n-src/
+
+# Vercel's own local metadata
+.vercel/

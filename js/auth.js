@@ -504,57 +504,23 @@ function initRegisterPage() {
 // ========== Permission Control ==========
 
 /**
- * Check page access permission
- * Prevents unauthorized users from accessing protected pages by copying URLs
- * @param {string} requiredRole - Required role ('customer' or 'sales')
- * @param {string} redirectUrl - Redirect URL if permission denied
- */
-function checkPagePermission(requiredRole, redirectUrl = '../login.html') {
-    const currentUser = StorageManager.getCurrentUser();
-    
-    // Not logged in - redirect to login page
-    if (!currentUser) {
-        console.warn(' Access denied: User not logged in');
-        alert(' Please login first to access this page');
-        window.location.href = redirectUrl;
-        return false;
-    }
-    
-    // Role mismatch - redirect to appropriate page
-    if (currentUser.role !== requiredRole) {
-        console.warn(` Access denied: User role is ${currentUser.role}, required ${requiredRole}`);
-        
-        if (requiredRole === 'sales') {
-            // Non-sales user trying to access sales pages
-            alert(' This is a sales staff only area. You will be redirected to the customer homepage.');
-            window.location.href = '../index.html';
-        } else if (requiredRole === 'customer') {
-            // Non-customer user trying to access customer pages
-            alert(' This is a customer only area. You will be redirected to the sales dashboard.');
-            window.location.href = '../pages-sales/sales-dashboard.html';
-        }
-        return false;
-    }
-    
-    // Permission verified
-    console.log(` Permission verified: ${currentUser.role} accessing ${requiredRole} page`);
-    return true;
-}
-
-/**
  * Initialize Sales page permission check
  * Call this function at the beginning of all pages-sales/*.html
+ *
+ * The check itself lives in ui.js (checkPermission), which derives the correct
+ * login/home URL from the current depth. There used to be a second copy here
+ * that silently overrode it and hard-coded '../login.html'.
  */
 function initSalesPageProtection() {
-    const isPermitted = checkPagePermission('sales', '../login.html');
-    
-    if (isPermitted) {
-        const currentUser = StorageManager.getCurrentUser();
-        console.log(` Sales page loaded: ${currentUser.name} (${currentUser.staffNumber})`);
-        
-        // Update user info display
-        updateSalesUserDisplay(currentUser);
+    if (!checkPermission('sales')) {
+        return;
     }
+
+    const currentUser = StorageManager.getCurrentUser();
+    console.log(` Sales page loaded: ${currentUser.name} (${currentUser.staffNumber})`);
+
+    // Update user info display
+    updateSalesUserDisplay(currentUser);
 }
 
 /**
@@ -562,12 +528,12 @@ function initSalesPageProtection() {
  * Call this function at the beginning of all pages-customer/*.html
  */
 function initCustomerPageProtection() {
-    const isPermitted = checkPagePermission('customer', '../login.html');
-    
-    if (isPermitted) {
-        const currentUser = StorageManager.getCurrentUser();
-        console.log(` Customer page loaded: ${currentUser.name}`);
+    if (!checkPermission('customer')) {
+        return;
     }
+
+    const currentUser = StorageManager.getCurrentUser();
+    console.log(` Customer page loaded: ${currentUser.name}`);
 }
 
 /**

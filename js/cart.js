@@ -479,7 +479,7 @@ function initCartPage() {
     if (currentUser && currentUser.role === 'sales') {
         showToast('Sales staff cannot use cart functionality', 'warning');
         setTimeout(() => {
-            window.location.href = 'pages-sales/sales-dashboard.html';
+            window.location.href = ssUrl('pages-sales/sales-dashboard.html');
         }, 2000);
         return;
     }
@@ -499,19 +499,10 @@ function initCartPage() {
         });
     }
     
-    // Continue shopping button
+    // Continue shopping button - guests are welcome to keep browsing
     if ($('#continueShopping').length) {
         $('#continueShopping').on('click', function() {
-            // Check if logged in
-            const currentUser = StorageManager.getCurrentUser();
-            if (!currentUser) {
-                alert(' Please log in before shopping!');
-                window.location.href = 'login.html';
-                return;
-            }
-            
-            // Logged in, go back to toys page
-            window.location.href = 'toys.html';
+            window.location.href = ssUrl('toys.html');
         });
     }
     

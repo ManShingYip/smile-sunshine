@@ -174,6 +174,12 @@ function updateNavbar() {
         $('body').removeClass('logged-in');
         $('#cartBadge').text('0').hide();
     }
+
+    // The navbar may have just been regenerated from English templates, which
+    // also drops the language switcher. Put both back.
+    if (window.SS_I18N) {
+        SS_I18N.refresh();
+    }
 }
 
 /**
@@ -290,6 +296,12 @@ function hideLoading() {
  * @param {number} duration - Display duration (ms)
  */
 function showToast(message, type = 'info', duration = 3000) {
+    // Toasts are produced in JS, so the HTML extractor never sees them. Route
+    // the text through the dictionary; unknown strings fall back to English.
+    if (window.SS_I18N) {
+        message = SS_I18N.t(message);
+    }
+
     // Type configuration: colour + Lucide icon name
     const colors = {
         'success': { bg: '#059669', icon: 'circle-check' },
@@ -423,77 +435,89 @@ function showConfirm(message, onConfirm, onCancel) {
 // ========== Permission check ==========
 
 /**
- * Check user permission
- * @param {string} requiredRole - Required role ('customer' or 'sales')
- * @returns {boolean} Whether the user has permission
+ * Path prefix that walks back to the site root from the current page.
+ * Root pages return ''; pages-customer/ and pages-sales/ return '../'.
+ * Every redirect goes through this, which is what stops a sub-directory page
+ * from sending the browser to /pages-sales/index.html (a guaranteed 404).
+ * @returns {string}
  */
-function checkPermission(requiredRole) {
+function ssBasePath() {
+    return /\/pages-(customer|sales)\//.test(window.location.pathname) ? '../' : '';
+}
+
+/**
+ * Build a site-root-relative URL that works from any page depth.
+ * @param {string} target - e.g. 'login.html' or 'pages-sales/sales-dashboard.html'
+ * @returns {string}
+ */
+function ssUrl(target) {
+    return ssBasePath() + target;
+}
+
+/**
+ * Show a warning without blocking the page with alert().
+ * @param {string} message
+ * @param {string} [type] - toast type
+ */
+function ssWarn(message, type) {
+    if (typeof showToast === 'function') {
+        showToast(message, type || 'warning');
+    }
+}
+
+/**
+ * Check user permission and redirect somewhere that actually exists.
+ *
+ * At most one redirect is scheduled per page load: ui.js and auth.js both
+ * guard the pages-customer and pages-sales trees, and two guards racing used
+ * to send the browser to whichever relative path happened to resolve first.
+ *
+ * @param {string} [requiredRole] - Required role ('customer' or 'sales')
+ * @param {string} [loginUrl] - Explicit login URL, already depth-correct
+ * @returns {boolean} Whether the user may stay on this page
+ */
+function checkPermission(requiredRole, loginUrl) {
     const currentUser = StorageManager.getCurrentUser();
-    
+
     if (!currentUser) {
-        showToast('Please login first', 'warning');
-        setTimeout(() => {
-            const currentPath = window.location.pathname;
-            if (currentPath.includes('/pages-')) {
-                window.location.href = '../login.html';
-            } else {
-                window.location.href = 'login.html';
-            }
-        }, 1500);
+        ssWarn('Please sign in to continue', 'warning');
+        const target = loginUrl || ssUrl('login.html');
+        if (!window.__ssRedirecting) {
+            window.__ssRedirecting = true;
+            setTimeout(function () { window.location.replace(target); }, 700);
+        }
         return false;
     }
-    
+
     if (requiredRole && currentUser.role !== requiredRole) {
-        showToast('You do not have permission to access this page', 'error');
-        setTimeout(() => {
-            if (currentUser.role === 'customer') {
-                window.location.href = 'index.html';
-            } else {
-                window.location.href = 'sales-dashboard.html';
-            }
-        }, 1500);
+        ssWarn('You do not have permission to access this page', 'error');
+        const target = requiredRole === 'sales'
+            ? ssUrl('index.html')
+            : ssUrl('pages-sales/sales-dashboard.html');
+        if (!window.__ssRedirecting) {
+            window.__ssRedirecting = true;
+            setTimeout(function () { window.location.replace(target); }, 700);
+        }
         return false;
     }
-    
+
     return true;
 }
 
 /**
- * Check page permission
- * Automatically determine required role based on page path
+ * Guard the /pages-customer/ and /pages-sales/ trees by path.
+ * @returns {boolean}
  */
-function checkPagePermission() {
+function enforcePageRole() {
     const currentPath = window.location.pathname;
-    const currentUser = StorageManager.getCurrentUser();
-    
-    // Customer-only pages
-    if (currentPath.includes('/pages-customer/')) {
-        if (!currentUser) {
-            alert('Please login first');
-            window.location.href = '../login.html';
-            return false;
-        }
-        if (currentUser.role !== 'customer') {
-            alert('This page is for customers only');
-            window.location.href = '../pages-sales/sales-dashboard.html';
-            return false;
-        }
-    }
-    
-    // Sales-only pages
+
     if (currentPath.includes('/pages-sales/')) {
-        if (!currentUser) {
-            alert('Please login first');
-            window.location.href = '../login.html';
-            return false;
-        }
-        if (currentUser.role !== 'sales') {
-            alert('This page is for sales staff only');
-            window.location.href = '../index.html';
-            return false;
-        }
+        return checkPermission('sales');
     }
-    
+    if (currentPath.includes('/pages-customer/')) {
+        return checkPermission('customer');
+    }
+
     return true;
 }
 
@@ -566,7 +590,7 @@ function initUI() {
     updateNavbar();
     
     // 3. Check page permission
-    checkPagePermission();
+    enforcePageRole();
     
     console.log(' UI.js initialized');
 }
