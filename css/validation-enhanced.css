@@ -18,7 +18,7 @@
 .form-input.valid,
 input.valid,
 textarea.valid {
-    border-color: #27ae60 !important;
+    border-color: #047857 !important;
     background-color: #f0fdf4;
 }
 
@@ -32,7 +32,7 @@ textarea.valid:focus {
 .form-input.invalid,
 input.invalid,
 textarea.invalid {
-    border-color: #e74c3c !important;
+    border-color: #e11d48 !important;
     background-color: #fef2f2;
 }
 
@@ -72,12 +72,12 @@ textarea.invalid:focus {
 }
 
 .validation-icon.success {
-    color: #27ae60;
+    color: #047857;
     animation: iconBounce 0.5s;
 }
 
 .validation-icon.error {
-    color: #e74c3c;
+    color: #e11d48;
     animation: iconShake 0.5s;
 }
 
@@ -110,19 +110,19 @@ textarea.invalid:focus {
 }
 
 .validation-message.success {
-    color: #27ae60;
+    color: #047857;
 }
 
 .validation-message.error {
-    color: #e74c3c;
+    color: #e11d48;
 }
 
 .validation-message.warning {
-    color: #f39c12;
+    color: #d97706;
 }
 
 .validation-message.info {
-    color: #3498db;
+    color: #0f766e;
 }
 
 /* Validation message icon */
@@ -136,7 +136,7 @@ textarea.invalid:focus {
     display: block;
     margin-top: 0.5rem;
     font-size: 0.85rem;
-    color: #7f8c8d;
+    color: #57534e;
     line-height: 1.4;
 }
 
@@ -158,15 +158,15 @@ textarea.invalid:focus {
 }
 
 .strength-text.weak {
-    color: #e74c3c;
+    color: #e11d48;
 }
 
 .strength-text.medium {
-    color: #f39c12;
+    color: #d97706;
 }
 
 .strength-text.strong {
-    color: #27ae60;
+    color: #047857;
 }
 
 .password-strength-bar {
@@ -184,17 +184,17 @@ textarea.invalid:focus {
 
 .password-strength-fill.weak {
     width: 33%;
-    background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+    background: linear-gradient(90deg, #e11d48 0%, #be123c 100%);
 }
 
 .password-strength-fill.medium {
     width: 66%;
-    background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+    background: linear-gradient(90deg, #d97706 0%, #b45309 100%);
 }
 
 .password-strength-fill.strong {
     width: 100%;
-    background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+    background: linear-gradient(90deg, #047857 0%, #059669 100%);
 }
 
 /* Password requirements list */
@@ -218,7 +218,7 @@ textarea.invalid:focus {
     align-items: center;
     gap: 0.5rem;
     font-size: 0.85rem;
-    color: #7f8c8d;
+    color: #57534e;
     margin-bottom: 0.35rem;
     transition: color 0.3s;
 }
@@ -228,7 +228,7 @@ textarea.invalid:focus {
 }
 
 .requirement-item.met {
-    color: #27ae60;
+    color: #047857;
 }
 
 .requirement-item .icon {
@@ -240,7 +240,7 @@ textarea.invalid:focus {
 }
 
 .requirement-item .icon.checked {
-    color: #27ae60;
+    color: #047857;
     animation: checkPop 0.3s;
 }
 
@@ -259,7 +259,7 @@ textarea.invalid:focus {
     margin-top: 0.5rem;
     padding: 1rem;
     background: white;
-    border: 2px solid #3498db;
+    border: 2px solid #0f766e;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     z-index: 10;
@@ -284,7 +284,7 @@ textarea.invalid:focus {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid #3498db;
+    border-bottom: 8px solid #0f766e;
 }
 
 /* Form submitting state */
@@ -317,7 +317,7 @@ textarea.invalid:focus {
 .form-success-message {
     padding: 1.25rem;
     background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-    border: 2px solid #28a745;
+    border: 2px solid #059669;
     border-radius: 12px;
     color: #155724;
     display: flex;
@@ -352,7 +352,7 @@ textarea.invalid:focus {
 .form-error-summary {
     padding: 1.25rem;
     background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
-    border: 2px solid #dc3545;
+    border: 2px solid #e11d48;
     border-radius: 12px;
     color: #721c24;
     margin-bottom: 1.5rem;

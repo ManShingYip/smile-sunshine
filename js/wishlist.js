@@ -57,12 +57,12 @@ function addToWishlist(toyId) {
         wishlist.push(toyId);
         StorageManager.setWishlist(wishlist);
         
-        showToast('❤️ Added to wishlist', 'success');
-        console.log('✅ Added to wishlist:', toy.name);
+        showToast(' Added to wishlist', 'success');
+        console.log(' Added to wishlist:', toy.name);
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to add to wishlist:', error);
+        console.error(' Failed to add to wishlist:', error);
         showToast('Failed to add', 'error');
         return false;
     }
@@ -93,11 +93,11 @@ function removeFromWishlist(toyId, silent = false) {
         if (!silent) {
             showToast('Item removed', 'success');
         }
-        console.log('✅ Removed from wishlist:', toyId);
+        console.log(' Removed from wishlist:', toyId);
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to remove item:', error);
+        console.error(' Failed to remove item:', error);
         if (!silent) {
             showToast('Failed to remove', 'error');
         }
@@ -113,11 +113,11 @@ function clearWishlist() {
     try {
         StorageManager.setWishlist([]);
         showToast('Wishlist has been cleared', 'success');
-        console.log('✅ Wishlist cleared');
+        console.log(' Wishlist cleared');
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to clear wishlist:', error);
+        console.error(' Failed to clear wishlist:', error);
         showToast('Failed to clear', 'error');
         return false;
     }
@@ -204,13 +204,13 @@ function moveToCart(toyId, quantity = 1) {
                 return true;
             }
         } else {
-            console.error('❌ addToCart function does not exist');
+            console.error(' addToCart function does not exist');
             showToast('Failed to add to cart', 'error');
             return false;
         }
         
     } catch (error) {
-        console.error('❌ Failed to move to cart:', error);
+        console.error(' Failed to move to cart:', error);
         showToast('Operation failed', 'error');
         return false;
     }
@@ -250,20 +250,18 @@ function renderWishlist(containerId = 'wishlistItems') {
     const $container = $(`#${containerId}`);
     
     if (!$container.length) {
-        console.error('❌ Container not found:', containerId);
+        console.error(' Container not found:', containerId);
         return;
     }
     
     const wishlistItems = getWishlistDetails();
     
     if (wishlistItems.length === 0) {
-        $container.html(`
-            <div class="alert alert-info" style="text-align: center; padding: 2rem;">
-                <h3>❤️ Your wishlist is empty</h3>
+        $container.html(`<div class="alert alert-info" style="text-align: center; padding: 2rem;">
+                <h3> Your wishlist is empty</h3>
                 <p>Go pick some toys you like!</p>
                 <a href="toys.html" class="btn btn-primary">Browse toys</a>
-            </div>
-        `);
+            </div>`);
         return;
     }
     
@@ -271,17 +269,13 @@ function renderWishlist(containerId = 'wishlistItems') {
     
     wishlistItems.forEach(toy => {
         const stockStatus = toy.stock > 0 
-            ? `<span class="in-stock">In stock (${toy.stock})</span>` 
-            : '<span class="out-of-stock">Out of stock</span>';
+            ? `<span class="in-stock">In stock (${toy.stock})</span>`: '<span class="out-of-stock">Out of stock</span>';
         
-        html += `
-            <div class="toy-card card" data-toy-id="${toy.id}">
+        html += `<div class="toy-card card" data-toy-id="${toy.id}">
                 <div class="toy-image">
                     <img src="${toy.image}" alt="${toy.name}">
-                        <button class="wishlist-btn active" 
-                            data-toy-id="${toy.id}" 
-                            title="Remove from wishlist">
-                        ❤️
+                        <button class="wishlist-btn active"data-toy-id="${toy.id}"title="Remove from wishlist">
+                        
                     </button>
                 </div>
                 <div class="toy-info">
@@ -293,16 +287,13 @@ function renderWishlist(containerId = 'wishlistItems') {
                         ${toy.stock > 0 
                             ? `<button class="btn btn-primary add-to-cart-btn" data-toy-id="${toy.id}">
                                 Add to cart
-                               </button>` 
-                            : '<button class="btn btn-secondary" disabled>Out of stock</button>'
-                        }
+                               </button>`: '<button class="btn btn-secondary" disabled>Out of stock</button>'}
                         <button class="btn btn-danger remove-wishlist-btn" data-toy-id="${toy.id}">
                             Remove
                         </button>
                     </div>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     html += '</div>';
@@ -419,7 +410,7 @@ function initWishlistPage() {
         }, 500);
     });
     
-    console.log('✅ Wishlist page initialized');
+    console.log(' Wishlist page initialized');
 }
 
 // ========== Auto initialization ==========
@@ -431,5 +422,5 @@ $(document).ready(function() {
         initWishlistPage();
     }
     
-    console.log('❤️ Wishlist.js loaded');
+    console.log(' Wishlist.js loaded');
 });

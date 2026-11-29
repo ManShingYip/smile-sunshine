@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Sales Dashboard - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
     <!-- Navbar - sales version -->
@@ -39,10 +44,10 @@
                 
                 <!-- Sales staff info -->
                 <li class="user-only">
-                    <span style="color: white; padding: 0.5rem 1rem;">👤 SALES (STAFF001)</span>
+                    <span style="color: white; padding: 0.5rem 1rem;"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
                 </li>
                 <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -50,7 +55,7 @@
 
     <!-- Main content -->
     <div class="container">
-        <h1 class="page-title">📊 Sales Dashboard</h1>
+        <h1 class="page-title"><i data-lucide="chart-column" class="icon"></i> Sales Dashboard</h1>
 
         <!-- Statistic cards -->
         <div class="grid grid-4">
@@ -78,19 +83,19 @@
         <!-- Quick actions -->
         <div class="grid grid-3">
             <div class="card">
-                <h3 class="card-header">🧸 Manage Toys</h3>
+                <h3 class="card-header"><i data-lucide="baby" class="icon"></i> Manage Toys</h3>
                 <p>Add, edit, or delete toy products</p>
                 <a href="sales-toys-manage.html" class="btn btn-primary">Go to manage</a>
             </div>
 
             <div class="card">
-                <h3 class="card-header">📦 Manage Orders</h3>
+                <h3 class="card-header"><i data-lucide="package" class="icon"></i> Manage Orders</h3>
                 <p>View and update order status</p>
                 <a href="sales-orders-manage.html" class="btn btn-primary">Go to manage</a>
             </div>
 
             <div class="card">
-                <h3 class="card-header">📈 Sales Reports</h3>
+                <h3 class="card-header"><i data-lucide="trending-up" class="icon"></i> Sales Reports</h3>
                 <p>View detailed sales analysis</p>
                 <a href="sales-reports.html" class="btn btn-primary">View reports</a>
             </div>
@@ -98,7 +103,7 @@
 
         <!-- Recent orders -->
         <div class="card">
-            <h2 class="card-header">📦 Recent Orders (Top 5)</h2>
+            <h2 class="card-header"><i data-lucide="package" class="icon"></i> Recent Orders (Top 5)</h2>
             <div id="recentOrdersTable">
                 <!-- JavaScript will dynamically generate the orders table -->
             </div>
@@ -119,5 +124,8 @@
     <script src="../js/orders.js"></script>
     <script src="../js/sales-dashboard.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

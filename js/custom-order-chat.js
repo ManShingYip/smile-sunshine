@@ -1,6 +1,6 @@
 /**
  * ====================================
- * 💬 Custom Order Communication System
+ *  Custom Order Communication System
  * ====================================
  * Handles comments, status updates and communication for custom orders
  */
@@ -20,12 +20,12 @@ const CommentManager = {
         const currentUser = StorageManager.getCurrentUser();
         
         if (!currentUser) {
-            console.error('❌ You must be logged in to leave a comment');
+            console.error(' You must be logged in to leave a comment');
             return null;
         }
         
         if (!content || content.trim() === '') {
-            console.error('❌ Comment content cannot be empty');
+            console.error(' Comment content cannot be empty');
             return null;
         }
         
@@ -34,13 +34,13 @@ const CommentManager = {
         const order = allOrders.find(o => o.id === orderId);
         
         if (!order) {
-            console.error('❌ Order not found:', orderId);
+            console.error(' Order not found:', orderId);
             return null;
         }
         
         // Permission check: customers can only comment on their own orders; sales can comment on all orders
         if (currentUser.role === 'customer' && order.userId !== currentUser.id) {
-            console.error('❌ You are not allowed to comment on this order');
+            console.error(' You are not allowed to comment on this order');
             return null;
         }
         
@@ -68,7 +68,7 @@ const CommentManager = {
         allOrders[orderIndex] = order;
         StorageManager.setAllOrders(allOrders);
         
-        console.log('✅ Comment added:', comment);
+        console.log(' Comment added:', comment);
         return comment;
     },
     
@@ -82,7 +82,7 @@ const CommentManager = {
         const order = allOrders.find(o => o.id === orderId);
         
         if (!order) {
-            console.error('❌ Order not found:', orderId);
+            console.error(' Order not found:', orderId);
             return [];
         }
         
@@ -140,28 +140,13 @@ const CustomOrderManager = {
     /**
      * Allowed status transition rules
      */
-    STATUS_FLOW: {
-        'pending-review': ['approved', 'need-modification', 'rejected'],
-        'need-modification': ['approved', 'rejected'],
-        'approved': ['processing'],
-        'processing': ['shipped'],
-        'shipped': ['delivered'],
-        'rejected': [], // Final state
-        'delivered': []  // Final state
+    STATUS_FLOW: {'pending-review': ['approved', 'need-modification', 'rejected'],'need-modification': ['approved', 'rejected'],'approved': ['processing'],'processing': ['shipped'],'shipped': ['delivered'],'rejected': [], // Final state'delivered': []  // Final state
     },
     
     /**
      * Status display text
      */
-    STATUS_TEXT: {
-        'pending-review': '⏳ Under review',
-        'need-modification': '📝 Needs modification',
-        'approved': '✅ Approved',
-        'rejected': '❌ Rejected',
-        'processing': '🏭 In production',
-        'shipped': '🚚 Shipped',
-        'delivered': '✅ Delivered'
-    },
+    STATUS_TEXT: {'pending-review': ' Under review','need-modification': ' Needs modification','approved': ' Approved','rejected': ' Rejected','processing': ' In production','shipped': ' Shipped','delivered': ' Delivered'},
     
     /**
      * Update order status
@@ -175,7 +160,7 @@ const CustomOrderManager = {
         
         // Permission check: only sales can update status
         if (!currentUser || currentUser.role !== 'sales') {
-            console.error('❌ Only sales staff can update order status');
+            console.error(' Only sales staff can update order status');
             return false;
         }
         
@@ -184,14 +169,14 @@ const CustomOrderManager = {
         const order = allOrders.find(o => o.id === orderId);
         
         if (!order) {
-            console.error('❌ Order not found:', orderId);
+            console.error(' Order not found:', orderId);
             return false;
         }
         
         // Check if status transition is allowed
         const allowedStatuses = this.STATUS_FLOW[order.status] || [];
         if (!allowedStatuses.includes(newStatus)) {
-            console.error(`❌ Not allowed to change from "${order.status}" to "${newStatus}"`);
+            console.error(` Not allowed to change from "${order.status}" to "${newStatus}"`);
             return false;
         }
         
@@ -214,8 +199,7 @@ const CustomOrderManager = {
             timestamp: new Date().toISOString(),
             changedBy: currentUser.id,
             changedByName: currentUser.name || currentUser.username || 'Sales staff',
-            note: options.note || ''
-        };
+            note: options.note || ''};
         
         order.statusHistory.push(historyEntry);
         
@@ -242,7 +226,7 @@ const CustomOrderManager = {
         allOrders[orderIndex] = order;
         StorageManager.setAllOrders(allOrders);
         
-        console.log(`✅ Order status updated: ${oldStatus} → ${newStatus}`, order);
+        console.log(` Order status updated: ${oldStatus} → ${newStatus}`, order);
         
         // Automatically add system comment
         this.addSystemComment(orderId, newStatus, options.note);
@@ -258,8 +242,7 @@ const CustomOrderManager = {
      */
     approve: function(orderId, note = '') {
         return this.updateStatus(orderId, 'approved', { 
-            note: note || 'Order has been approved and production will start soon' 
-        });
+            note: note || 'Order has been approved and production will start soon'});
     },
     
     /**
@@ -270,7 +253,7 @@ const CustomOrderManager = {
      */
     reject: function(orderId, reason) {
         if (!reason || reason.trim() === '') {
-            console.error('❌ A reason is required to reject an order');
+            console.error(' A reason is required to reject an order');
             return false;
         }
         
@@ -289,7 +272,7 @@ const CustomOrderManager = {
      */
     requestModification: function(orderId, suggestion, adjustedPrice = null, priceReason = '') {
         if (!suggestion || suggestion.trim() === '') {
-            console.error('❌ A suggestion is required to request modification');
+            console.error(' A suggestion is required to request modification');
             return false;
         }
         
@@ -320,7 +303,7 @@ const CustomOrderManager = {
         }
         
         const statusText = this.STATUS_TEXT[newStatus] || newStatus;
-        let content = `📢 System notice: order status has been updated to "${statusText}"`;
+        let content = ` System notice: order status has been updated to "${statusText}"`;
         
         if (note) {
             content += `\n\n${note}`;
@@ -421,8 +404,7 @@ function formatDateTime(isoString) {
         month: '2-digit', 
         day: '2-digit', 
         hour: '2-digit', 
-        minute: '2-digit' 
-    });
+        minute: '2-digit'});
 }
 
-console.log('✅ Custom order communication system loaded');
+console.log(' Custom order communication system loaded');

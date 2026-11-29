@@ -1,12 +1,12 @@
 ﻿/**
  * ====================================
- * ✨ Toy customization JavaScript
+ *  Toy customization JavaScript
  * ====================================
  * Handles creation and submission of customized orders
  */
 
 $(document).ready(function() {
-    console.log('✨ Customize page loaded');
+    console.log(' Customize page loaded');
     
     // Check login status
     checkLoginStatus();
@@ -28,13 +28,13 @@ function checkLoginStatus() {
     const currentUser = StorageManager.getCurrentUser();
     
     if (!currentUser) {
-        alert('⚠️ Please log in before using the customization service');
+        alert(' Please log in before using the customization service');
         window.location.href = '../login.html';
         return;
     }
     
     if (currentUser.role === 'sales') {
-        alert('⚠️ Sales staff cannot use the customization service');
+        alert(' Sales staff cannot use the customization service');
         window.location.href = '../index.html';
         return;
     }
@@ -89,10 +89,7 @@ function bindFormEvents() {
     // Custom color enable/disable
     $('#enableCustomColor').on('change', function() {
         const isEnabled = $(this).is(':checked');
-        $('#colorOptions').css({
-            'opacity': isEnabled ? '1' : '0.5',
-            'pointer-events': isEnabled ? 'auto' : 'none'
-        });
+        $('#colorOptions').css({'opacity': isEnabled ? '1' : '0.5','pointer-events': isEnabled ? 'auto' : 'none'});
         if (!isEnabled) {
             $('#color-default').prop('checked', true);
         }
@@ -239,13 +236,13 @@ function calculatePrice() {
 function submitCustomOrder() {
     // Validate required fields
     if (!$('#toyType').val()) {
-        alert('❌ Please select a toy type');
+        alert(' Please select a toy type');
         return;
     }
     
     if (!$('#contactName').val() || !$('#contactPhone').val() || 
         !$('#contactEmail').val() || !$('#deliveryAddress').val()) {
-        alert('❌ Please fill in complete contact information');
+        alert(' Please fill in complete contact information');
         return;
     }
     
@@ -298,11 +295,11 @@ function submitCustomOrder() {
     allOrders.push(customOrder);
     StorageManager.setAllOrders(allOrders);
     
-    console.log('✅ Custom order submitted:', customOrder);
-    console.log('📦 Saved to smileSunshine_orders, total', allOrders.length, 'orders');
+    console.log(' Custom order submitted:', customOrder);
+    console.log(' Saved to smileSunshine_orders, total', allOrders.length, 'orders');
     
     // Show success message
-    alert(`✅ Custom order submitted successfully!\n\nOrder ID: ${customOrder.id}\nTotal amount: $${customOrder.totalPrice}\n\nOur sales staff will contact you within 1-2 working days to confirm details.\nYou can view this order status in "My Orders".`);
+    alert(` Custom order submitted successfully!\n\nOrder ID: ${customOrder.id}\nTotal amount: $${customOrder.totalPrice}\n\nOur sales staff will contact you within 1-2 working days to confirm details.\nYou can view this order status in "My Orders".`);
     
     // Redirect to orders page
     window.location.href = '../orders.html';

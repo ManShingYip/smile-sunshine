@@ -34,8 +34,7 @@ const DEMO_ACCOUNTS = {
         password: DEMO_PASSWORD,
         role: 'sales',
         staffNumber: 'STAFF001',
-        department: 'Sales'
-    }
+        department: 'Sales'}
 };
 
 /** Extra customers so the sales dashboard / reports look realistic. */
@@ -45,22 +44,19 @@ const DEMO_EXTRA_CUSTOMERS = [
         name: 'Anna Lee',
         email: 'anna.lee@example.com',
         phone: '62345678',
-        address: 'Room 1802, 88 King\'s Road, North Point, Hong Kong'
-    },
+        address: 'Room 1802, 88 King\'s Road, North Point, Hong Kong'},
     {
         id: 'USER_DEMO_MARCO',
         name: 'Marco Chan',
         email: 'marco.chan@example.com',
         phone: '53456789',
-        address: '3/F, 45 Sha Tin Centre Street, Sha Tin, New Territories'
-    },
+        address: '3/F, 45 Sha Tin Centre Street, Sha Tin, New Territories'},
     {
         id: 'USER_DEMO_PRIYA',
         name: 'Priya Shah',
         email: 'priya.shah@example.com',
         phone: '67891234',
-        address: 'Unit B, 21 Johnston Road, Wan Chai, Hong Kong'
-    }
+        address: 'Unit B, 21 Johnston Road, Wan Chai, Hong Kong'}
 ];
 
 /**
@@ -128,15 +124,13 @@ const DEMO_CUSTOM_PLANS = [
         baseToy: 'Rabbit Plush', basePrice: 180, sizeName: 'Large (50cm)', sizePrice: 100,
         colorName: 'Original colour', colorPrice: 0, customName: '', customNamePrice: 0,
         specialRequest: '', specialPrice: 0, quantity: 1,
-        reviewNote: 'Design approved. Estimated production time: 7 working days.'
-    },
+        reviewNote: 'Design approved. Estimated production time: 7 working days.'},
     {
         owner: 'USER_DEMO_CUSTOMER', status: 'rejected', daysAgo: 18,
         baseToy: 'Puppy Plush', basePrice: 220, sizeName: 'Small (20cm)', sizePrice: 0,
         colorName: 'Pink', colorPrice: 30, customName: '', customNamePrice: 0,
         specialRequest: 'Add a real leather collar.', specialPrice: 100, quantity: 2,
-        rejectionReason: 'The requested leather collar is not available for the 20cm size. Please choose another accessory.'
-    }
+        rejectionReason: 'The requested leather collar is not available for the 20cm size. Please choose another accessory.'}
 ];
 
 /** Product reviews (rating + comment), shown on toy-detail pages. */
@@ -254,8 +248,7 @@ function demoStatusHistory(order, plan) {
             timestamp: when,
             changedBy: 'USER_DEMO_SALES',
             changedByName: 'Demo Sales',
-            note: note || ''
-        });
+            note: note || ''});
     };
 
     push(null, 'pending', order.createdAt, 'Order placed by customer.');
@@ -417,8 +410,7 @@ function demoBuildCustomOrder(plan, usersById, sequenceByDate) {
         updatedAt: createdAt,
         statusHistory: [],
         comments: [],
-        rejectionReason: plan.rejectionReason || ''
-    };
+        rejectionReason: plan.rejectionReason || ''};
 
     order.statusHistory.push({
         fromStatus: null,
@@ -426,8 +418,7 @@ function demoBuildCustomOrder(plan, usersById, sequenceByDate) {
         timestamp: createdAt,
         changedBy: owner.id,
         changedByName: owner.name,
-        note: 'Customisation request submitted.'
-    });
+        note: 'Customisation request submitted.'});
 
     if (plan.status === 'approved') {
         order.statusHistory.push({
@@ -436,8 +427,7 @@ function demoBuildCustomOrder(plan, usersById, sequenceByDate) {
             timestamp: demoIsoDaysAgo(Math.max(plan.daysAgo - 2, 0), 11, 15),
             changedBy: 'USER_DEMO_SALES',
             changedByName: 'Demo Sales',
-            note: plan.reviewNote || 'Design approved.'
-        });
+            note: plan.reviewNote || 'Design approved.'});
         order.comments.push({
             id: 'comment_demo_' + order.id + '_1',
             userId: 'USER_DEMO_SALES',
@@ -456,8 +446,7 @@ function demoBuildCustomOrder(plan, usersById, sequenceByDate) {
             timestamp: demoIsoDaysAgo(Math.max(plan.daysAgo - 1, 0), 16, 0),
             changedBy: 'USER_DEMO_SALES',
             changedByName: 'Demo Sales',
-            note: plan.rejectionReason || 'Request rejected.'
-        });
+            note: plan.rejectionReason || 'Request rejected.'});
         order.comments.push({
             id: 'comment_demo_' + order.id + '_1',
             userId: 'USER_DEMO_SALES',

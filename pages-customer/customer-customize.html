@@ -13,152 +13,157 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Toy Customization - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <style>
-        .customize-hero {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-        
-        .customize-hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .customize-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        .customize-grid {
-            display: grid;
-            grid-template-columns: 1fr 450px;
-            gap: 2rem;
-        }
-        
-        @media (max-width: 1024px) {
-            .customize-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .form-section {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        
-        .form-section h3 {
-            color: #667eea;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .color-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 1rem;
-        }
-        
-        .color-option {
-            position: relative;
-            cursor: pointer;
-        }
-        
-        .color-option input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-        }
-        
-        .color-option label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem;
-            border: 3px solid transparent;
-            border-radius: 12px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-        
-        .color-option input[type="radio"]:checked + label {
-            border-color: #667eea;
-            background: #f8f9ff;
-        }
-        
-        .color-swatch {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid #ddd;
-        }
-        
-        .preview-area {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 20px;
-        }
-        
-        .preview-details {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .preview-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        .preview-row:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-        
-        .price-summary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .price-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-        
-        .price-row.total {
-            font-size: 1.5rem;
-            font-weight: bold;
-            padding-top: 1rem;
-            border-top: 2px solid rgba(255,255,255,0.3);
-        }
-        
-        .info-alert {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-        }
-    </style>
+ .customize-hero {
+ background: linear-gradient(135deg, #f093fb 0%, #e11d48 100%);
+ color: white;
+ padding: 4rem 2rem;
+ text-align: center;
+ }
+ 
+ .customize-hero h1 {
+ font-size: 3rem;
+ margin-bottom: 1rem;
+ }
+ 
+ .customize-container {
+ max-width: 1400px;
+ margin: 0 auto;
+ padding: 2rem;
+ }
+ 
+ .customize-grid {
+ display: grid;
+ grid-template-columns: 1fr 450px;
+ gap: 2rem;
+ }
+ 
+ @media (max-width: 1024px) {
+ .customize-grid {
+ grid-template-columns: 1fr;
+ }
+ }
+ 
+ .form-section {
+ background: white;
+ border-radius: 12px;
+ padding: 2rem;
+ margin-bottom: 1.5rem;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+ }
+ 
+ .form-section h3 {
+ color: #ea580c;
+ font-size: 1.5rem;
+ margin-bottom: 1.5rem;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ }
+ 
+ .color-options {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+ gap: 1rem;
+ }
+ 
+ .color-option {
+ position: relative;
+ cursor: pointer;
+ }
+ 
+ .color-option input[type="radio"] {
+ position: absolute;
+ opacity: 0;
+ }
+ 
+ .color-option label {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 1rem;
+ border: 3px solid transparent;
+ border-radius: 12px;
+ transition: all 0.3s;
+ cursor: pointer;
+ }
+ 
+ .color-option input[type="radio"]:checked + label {
+ border-color: #ea580c;
+ background: #f8f9ff;
+ }
+ 
+ .color-swatch {
+ width: 60px;
+ height: 60px;
+ border-radius: 50%;
+ border: 2px solid #ddd;
+ }
+ 
+ .preview-area {
+ background: white;
+ border-radius: 12px;
+ padding: 2rem;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+ position: sticky;
+ top: 20px;
+ }
+ 
+ .preview-details {
+ background: #f8f9fa;
+ border-radius: 8px;
+ padding: 1.5rem;
+ margin-bottom: 1.5rem;
+ }
+ 
+ .preview-row {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 1rem;
+ padding-bottom: 1rem;
+ border-bottom: 1px solid #e0e0e0;
+ }
+ 
+ .preview-row:last-child {
+ border-bottom: none;
+ margin-bottom: 0;
+ }
+ 
+ .price-summary {
+ background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+ color: white;
+ border-radius: 12px;
+ padding: 1.5rem;
+ margin-bottom: 1.5rem;
+ }
+ 
+ .price-row {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 0.5rem;
+ }
+ 
+ .price-row.total {
+ font-size: 1.5rem;
+ font-weight: bold;
+ padding-top: 1rem;
+ border-top: 2px solid rgba(255,255,255,0.3);
+ }
+ 
+ .info-alert {
+ background: #fff3cd;
+ border-left: 4px solid #d97706;
+ padding: 1rem;
+ border-radius: 8px;
+ margin-bottom: 2rem;
+ }
+ </style>
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navbar -->
@@ -183,16 +188,16 @@
 
     <!-- Hero section -->
     <section class="customize-hero">
-        <h1>✨ Toy Customization Service</h1>
+        <h1><i data-lucide="sparkles" class="icon"></i> Toy Customization Service</h1>
         <p style="font-size: 1.2rem; opacity: 0.95;">Create a one-of-a-kind toy and bring your ideas to life!</p>
     </section>
 
     <!-- Main content -->
     <div class="customize-container">
         <div class="info-alert">
-            <p style="margin: 0.25rem 0;"><strong>⏰ Production time:</strong> Customized toys take 7–14 working days to make</p>
-            <p style="margin: 0.25rem 0;"><strong>💰 Pricing:</strong> Base price + customization fees (engraving $50, color options $30, special design $100)</p>
-            <p style="margin: 0.25rem 0;"><strong>📦 Delivery:</strong> Shipped by courier after completion, shipping fee not included</p>
+            <p style="margin: 0.25rem 0;"><strong><i data-lucide="alarm-clock" class="icon"></i> Production time:</strong> Customized toys take 7–14 working days to make</p>
+            <p style="margin: 0.25rem 0;"><strong><i data-lucide="banknote" class="icon"></i> Pricing:</strong> Base price + customization fees (engraving $50, color options $30, special design $100)</p>
+            <p style="margin: 0.25rem 0;"><strong><i data-lucide="package" class="icon"></i> Delivery:</strong> Shipped by courier after completion, shipping fee not included</p>
         </div>
 
         <div class="customize-grid">
@@ -201,7 +206,7 @@
                 <form id="customizeForm">
                     <!-- Step 1: Choose base toy -->
                     <div class="form-section">
-                        <h3>🧸 Step 1: Choose a base toy</h3>
+                        <h3><i data-lucide="baby" class="icon"></i> Step 1: Choose a base toy</h3>
                         
                         <div class="form-group">
                             <label for="toyType">Toy type <span style="color: red;">*</span></label>
@@ -233,7 +238,7 @@
                     
                     <!-- Step 2: Personalization -->
                     <div class="form-section">
-                        <h3>🎨 Step 2: Personalization</h3>
+                        <h3><i data-lucide="palette" class="icon"></i> Step 2: Personalization</h3>
                         
                         <div class="form-group">
                             <label for="customName">
@@ -301,7 +306,7 @@
                     
                     <!-- Step 3: Contact information -->
                     <div class="form-section">
-                        <h3>📝 Step 3: Contact Information</h3>
+                        <h3><i data-lucide="notebook-pen" class="icon"></i> Step 3: Contact Information</h3>
                         
                         <div class="form-group">
                             <label for="contactName">Name <span style="color: red;">*</span></label>
@@ -386,7 +391,7 @@
                 </div>
                 
                 <button type="submit" form="customizeForm" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
-                    🛒 Submit Customization Order
+                    <i data-lucide="shopping-bag" class="icon"></i> Submit Customization Order
                 </button>
                 
                 <p style="text-align: center; color: #666; font-size: 0.9rem; margin-top: 1rem;">
@@ -408,5 +413,8 @@
     <script src="../js/ui.js"></script>
     <script src="../js/customize.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

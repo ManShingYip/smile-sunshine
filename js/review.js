@@ -31,13 +31,13 @@ function addReview(toyId, reviewData) {
     const currentUser = StorageManager.getCurrentUser();
     
     if (!currentUser) {
-        console.error('❌ You must be logged in to post a review');
+        console.error(' You must be logged in to post a review');
         return null;
     }
     
     // Validate review data
     if (!reviewData.rating || !reviewData.comment) {
-        console.error('❌ Review data is incomplete');
+        console.error(' Review data is incomplete');
         return null;
     }
     
@@ -46,7 +46,7 @@ function addReview(toyId, reviewData) {
     const hasReviewed = existingReviews.some(r => r.userId === currentUser.id);
     
     if (hasReviewed) {
-        console.warn('⚠️ You have already reviewed this product');
+        console.warn(' You have already reviewed this product');
         return null;
     }
     
@@ -74,7 +74,7 @@ function addReview(toyId, reviewData) {
     allReviews[toyId].push(review);
     StorageManager.set('reviews', allReviews);
     
-    console.log('✅ Review posted:', review);
+    console.log(' Review posted:', review);
     return review;
 }
 
@@ -88,7 +88,7 @@ function updateReview(reviewId, updateData) {
     const currentUser = StorageManager.getCurrentUser();
     
     if (!currentUser) {
-        console.error('❌ You must be logged in to update a review');
+        console.error(' You must be logged in to update a review');
         return false;
     }
     
@@ -104,7 +104,7 @@ function updateReview(reviewId, updateData) {
             
             // Check permission
             if (review.userId !== currentUser.id) {
-                console.error('❌ You can only update your own reviews');
+                console.error(' You can only update your own reviews');
                 return false;
             }
             
@@ -125,11 +125,11 @@ function updateReview(reviewId, updateData) {
     
     if (found) {
         StorageManager.set('reviews', allReviews);
-        console.log('✅ Review updated:', reviewId);
+        console.log(' Review updated:', reviewId);
         return true;
     }
     
-    console.error('❌ Review not found:', reviewId);
+    console.error(' Review not found:', reviewId);
     return false;
 }
 
@@ -142,7 +142,7 @@ function deleteReview(reviewId) {
     const currentUser = StorageManager.getCurrentUser();
     
     if (!currentUser) {
-        console.error('❌ You must be logged in to delete a review');
+        console.error(' You must be logged in to delete a review');
         return false;
     }
     
@@ -158,7 +158,7 @@ function deleteReview(reviewId) {
             
             // Check permission (only the user themself or sales staff can delete)
             if (review.userId !== currentUser.id && currentUser.role !== 'sales') {
-                console.error('❌ You do not have permission to delete this review');
+                console.error(' You do not have permission to delete this review');
                 return false;
             }
             
@@ -170,11 +170,11 @@ function deleteReview(reviewId) {
     
     if (found) {
         StorageManager.set('reviews', allReviews);
-        console.log('✅ Review deleted:', reviewId);
+        console.log(' Review deleted:', reviewId);
         return true;
     }
     
-    console.error('❌ Review not found:', reviewId);
+    console.error(' Review not found:', reviewId);
     return false;
 }
 
@@ -205,7 +205,7 @@ function markReviewHelpful(reviewId, isHelpful = true) {
     
     if (found) {
         StorageManager.set('reviews', allReviews);
-        console.log('✅ Review feedback recorded');
+        console.log(' Review feedback recorded');
         return true;
     }
     
@@ -274,15 +274,13 @@ function canUserReview(userId, toyId) {
     if (!currentUser) {
         return {
             canReview: false,
-            reason: 'Please log in first'
-        };
+            reason: 'Please log in first'};
     }
     
     if (currentUser.role !== 'customer') {
         return {
             canReview: false,
-            reason: 'Only customers can leave reviews'
-        };
+            reason: 'Only customers can leave reviews'};
     }
     
     const reviews = getReviews(toyId);
@@ -291,14 +289,12 @@ function canUserReview(userId, toyId) {
     if (hasReviewed) {
         return {
             canReview: false,
-            reason: 'You have already reviewed this product'
-        };
+            reason: 'You have already reviewed this product'};
     }
     
     return {
         canReview: true,
-        reason: ''
-    };
+        reason: ''};
 }
 
 /**
@@ -310,7 +306,7 @@ function renderReviews(toyId, containerId = 'reviewsList') {
     const $container = $(`#${containerId}`);
     
     if (!$container.length) {
-        console.error('❌ Container not found:', containerId);
+        console.error(' Container not found:', containerId);
         return;
     }
     
@@ -318,13 +314,11 @@ function renderReviews(toyId, containerId = 'reviewsList') {
     const currentUser = StorageManager.getCurrentUser();
     
     if (reviews.length === 0) {
-        $container.html(`
-            <div class="no-reviews">
+        $container.html(`<div class="no-reviews">
                 <p style="text-align: center; color: #999; padding: 2rem;">
-                    😊 No reviews yet. Be the first to leave one!
+                     No reviews yet. Be the first to leave one!
                 </p>
-            </div>
-        `);
+            </div>`);
         return;
     }
     
@@ -338,11 +332,10 @@ function renderReviews(toyId, containerId = 'reviewsList') {
         const canDelete = isOwner || (currentUser && currentUser.role === 'sales');
         const date = new Date(review.createdAt).toLocaleDateString('en-US');
         
-        html += `
-            <div class="review-item" data-review-id="${review.id}">
+        html += `<div class="review-item" data-review-id="${review.id}">
                 <div class="review-header">
                     <div class="review-user">
-                        <span class="user-avatar">👤</span>
+                        <span class="user-avatar"></span>
                         <div>
                             <strong>${review.userName}</strong>
                             ${review.verified ? '<span class="verified-badge">✓ Verified purchase</span>' : ''}
@@ -359,32 +352,27 @@ function renderReviews(toyId, containerId = 'reviewsList') {
                 <div class="review-footer">
                     <div class="review-helpful">
                         <button class="btn-helpful" data-review-id="${review.id}">
-                            👍 Helpful (${review.helpful || 0})
+                             Helpful (${review.helpful || 0})
                         </button>
                         <button class="btn-unhelpful" data-review-id="${review.id}">
-                            👎 Not helpful (${review.unhelpful || 0})
+                             Not helpful (${review.unhelpful || 0})
                         </button>
                     </div>
                     
-                    ${isOwner ? `
-                        <div class="review-actions">
+                    ${isOwner ? `<div class="review-actions">
                             <button class="btn-edit-review" data-review-id="${review.id}">
-                                ✏️ Edit
+                                 Edit
                             </button>
                             <button class="btn-delete-review" data-review-id="${review.id}">
-                                🗑️ Delete
+                                 Delete
                             </button>
-                        </div>
-                    ` : canDelete ? `
-                        <div class="review-actions">
+                        </div>` : canDelete ? `<div class="review-actions">
                             <button class="btn-delete-review" data-review-id="${review.id}">
-                                🗑️ Delete (sales staff)
+                                 Delete (sales staff)
                             </button>
-                        </div>
-                    ` : ''}
+                        </div>` : ''}
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     html += '</div>';
@@ -421,14 +409,13 @@ function renderRatingSummary(toyId, containerId = 'ratingSummary') {
     const $container = $(`#${containerId}`);
     
     if (!$container.length) {
-        console.error('❌ Container not found:', containerId);
+        console.error(' Container not found:', containerId);
         return;
     }
     
     const ratingData = getAverageRating(toyId);
     
-    const html = `
-        <div class="rating-summary">
+    const html = `<div class="rating-summary">
             <div class="rating-overview">
                 <div class="rating-score">
                     <span class="score">${ratingData.average}</span>
@@ -444,19 +431,16 @@ function renderRatingSummary(toyId, containerId = 'ratingSummary') {
                     const percentage = ratingData.count > 0 
                         ? Math.round((count / ratingData.count) * 100) 
                         : 0;
-                    return `
-                        <div class="rating-bar">
+                    return `<div class="rating-bar">
                             <span class="star-label">${star} ★</span>
                             <div class="bar-container">
                                 <div class="bar-fill" style="width: ${percentage}%"></div>
                             </div>
                             <span class="count">${count}</span>
-                        </div>
-                    `;
+                        </div>`;
                 }).join('')}
             </div>
-        </div>
-    `;
+        </div>`;
     
     $container.html(html);
 }
@@ -470,7 +454,7 @@ function bindReviewEvents() {
         const reviewId = $(this).data('review-id');
         if (markReviewHelpful(reviewId, true)) {
             const count = parseInt($(this).text().match(/\d+/)[0]) + 1;
-            $(this).text(`👍 Helpful (${count})`);
+            $(this).text(` Helpful (${count})`);
         }
     });
     
@@ -479,7 +463,7 @@ function bindReviewEvents() {
         const reviewId = $(this).data('review-id');
         if (markReviewHelpful(reviewId, false)) {
             const count = parseInt($(this).text().match(/\d+/)[0]) + 1;
-            $(this).text(`👎 Not helpful (${count})`);
+            $(this).text(` Not helpful (${count})`);
         }
     });
     
@@ -533,14 +517,14 @@ function openEditReviewModal(reviewId) {
     }
     
     if (!review) {
-        alert('❌ Review not found!');
+        alert(' Review not found!');
         return;
     }
     
     // Check permission
     const currentUser = StorageManager.getCurrentUser();
     if (!currentUser || review.userId !== currentUser.id) {
-        alert('❌ You do not have permission to edit this review!');
+        alert(' You do not have permission to edit this review!');
         return;
     }
     
@@ -597,7 +581,7 @@ function submitEditReview() {
     const toyId = window.currentEditingToyId;
     
     if (!reviewId || !toyId) {
-        alert('❌ System error, please reopen the edit window!');
+        alert(' System error, please reopen the edit window!');
         return;
     }
     
@@ -606,12 +590,12 @@ function submitEditReview() {
     
     // Validate
     if (!rating || rating < 1 || rating > 5) {
-        alert('⚠️ Please select a rating (1-5 stars)');
+        alert(' Please select a rating (1-5 stars)');
         return;
     }
     
     if (!comment) {
-        alert('⚠️ Please enter your review content');
+        alert(' Please enter your review content');
         return;
     }
     
@@ -622,14 +606,14 @@ function submitEditReview() {
     });
     
     if (success) {
-        alert('✅ Review has been updated!');
+        alert(' Review has been updated!');
         closeEditReviewModal();
         
         // Re-render review list
         renderReviews(toyId, 'reviewsList');
         renderRatingSummary(toyId, 'ratingSummary');
     } else {
-        alert('❌ Update failed, please try again later!');
+        alert(' Update failed, please try again later!');
     }
 }
 
@@ -642,4 +626,4 @@ function generateReviewId() {
 }
 
 // Initialization
-console.log('✅ Review Module loaded');
+console.log(' Review Module loaded');

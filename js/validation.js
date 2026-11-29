@@ -1,6 +1,6 @@
 /**
  * ====================================
- * 📋 Form Validation Module
+ *  Form Validation Module
  * ====================================
  * Provides complete front-end form validation features
  */
@@ -18,22 +18,19 @@ const ValidationRules = {
             if (!name || name.trim().length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Name cannot be empty'
-                };
+                    message: ' Name cannot be empty'};
             }
             
             if (name.trim().length < 2) {
                 return {
                     isValid: false,
-                    message: '❌ Name must be at least 2 characters'
-                };
+                    message: ' Name must be at least 2 characters'};
             }
             
             if (name.trim().length > 50) {
                 return {
                     isValid: false,
-                    message: '❌ Name cannot exceed 50 characters'
-                };
+                    message: ' Name cannot exceed 50 characters'};
             }
             
             // Check for invalid characters (only allow Chinese, English, spaces, dot, hyphen)
@@ -41,14 +38,12 @@ const ValidationRules = {
             if (!nameRegex.test(name.trim())) {
                 return {
                     isValid: false,
-                    message: '❌ Name can only contain Chinese/English letters, spaces, dot (.) and hyphen (-)'
-                };
+                    message: ' Name can only contain Chinese/English letters, spaces, dot (.) and hyphen (-)'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Name format is correct'
-            };
+                message: ' Name format is correct'};
         }
     },
     
@@ -63,16 +58,14 @@ const ValidationRules = {
             if (!email || email.trim().length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Email cannot be empty'
-                };
+                    message: ' Email cannot be empty'};
             }
             
             // Check email length (first check length)
             if (email.trim().length > 100) {
                 return {
                     isValid: false,
-                    message: '❌ Email cannot exceed 100 characters'
-                };
+                    message: ' Email cannot exceed 100 characters'};
             }
             
             // Email format check
@@ -80,17 +73,15 @@ const ValidationRules = {
             if (!emailRegex.test(email.trim())) {
                 return {
                     isValid: false,
-                    message: '❌ Invalid Email format (e.g., name@example.com)'
-                };
+                    message: ' Invalid Email format (e.g., name@example.com)'};
             }
             
-            // ✅ Don't check for duplicates here - only validate format
+            //  Don't check for duplicates here - only validate format
             // Duplicate check will be done during final form submission
             
             return {
                 isValid: true,
-                message: '✅ Email format is correct'
-            };
+                message: ' Email format is correct'};
         },
         
         /**
@@ -111,14 +102,12 @@ const ValidationRules = {
             if (exists) {
                 return {
                     isValid: false,
-                    message: '❌ This Email is already registered, please use another Email'
-                };
+                    message: ' This Email is already registered, please use another Email'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Email is available'
-            };
+                message: ' Email is available'};
         }
     },
     
@@ -133,7 +122,7 @@ const ValidationRules = {
             if (!password || password.length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Password cannot be empty',
+                    message: ' Password cannot be empty',
                     strength: 0
                 };
             }
@@ -141,7 +130,7 @@ const ValidationRules = {
             if (password.length < 6) {
                 return {
                     isValid: false,
-                    message: '❌ Password must be at least 6 characters',
+                    message: ' Password must be at least 6 characters',
                     strength: 0
                 };
             }
@@ -149,7 +138,7 @@ const ValidationRules = {
             if (password.length > 50) {
                 return {
                     isValid: false,
-                    message: '❌ Password cannot exceed 50 characters',
+                    message: ' Password cannot exceed 50 characters',
                     strength: 0
                 };
             }
@@ -181,13 +170,13 @@ const ValidationRules = {
             let message = '';
             switch (level) {
                 case 1:
-                    message = '⚠️ Password strength: Weak (add numbers and special characters)';
+                    message = ' Password strength: Weak (add numbers and special characters)';
                     break;
                 case 2:
-                    message = '✅ Password strength: Medium';
+                    message = ' Password strength: Medium';
                     break;
                 case 3:
-                    message = '✅ Password strength: Strong';
+                    message = ' Password strength: Strong';
                     break;
             }
             
@@ -208,21 +197,18 @@ const ValidationRules = {
             if (!confirmPassword || confirmPassword.length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Please enter your password again'
-                };
+                    message: ' Please enter your password again'};
             }
             
             if (password !== confirmPassword) {
                 return {
                     isValid: false,
-                    message: '❌ The two passwords do not match'
-                };
+                    message: ' The two passwords do not match'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Password confirmation is correct'
-            };
+                message: ' Password confirmation is correct'};
         }
     },
     
@@ -237,8 +223,7 @@ const ValidationRules = {
             if (!phone || phone.trim().length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Phone number cannot be empty'
-                };
+                    message: ' Phone number cannot be empty'};
             }
             
             // Remove spaces and hyphens
@@ -249,8 +234,7 @@ const ValidationRules = {
             if (!phoneRegex.test(cleanPhone)) {
                 return {
                     isValid: false,
-                    message: '❌ Please enter an 8-digit Hong Kong phone number'
-                };
+                    message: ' Please enter an 8-digit Hong Kong phone number'};
             }
             
             // Check if starts with a valid digit (2-9)
@@ -258,14 +242,12 @@ const ValidationRules = {
             if (firstDigit < 2) {
                 return {
                     isValid: false,
-                    message: '❌ Hong Kong phone numbers cannot start with 0 or 1'
-                };
+                    message: ' Hong Kong phone numbers cannot start with 0 or 1'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Phone number format is correct'
-            };
+                message: ' Phone number format is correct'};
         }
     },
     
@@ -280,28 +262,24 @@ const ValidationRules = {
             if (!address || address.trim().length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Address cannot be empty'
-                };
+                    message: ' Address cannot be empty'};
             }
             
             if (address.trim().length < 10) {
                 return {
                     isValid: false,
-                    message: '❌ Please enter a full address (at least 10 characters)'
-                };
+                    message: ' Please enter a full address (at least 10 characters)'};
             }
             
             if (address.trim().length > 200) {
                 return {
                     isValid: false,
-                    message: '❌ Address cannot exceed 200 characters'
-                };
+                    message: ' Address cannot exceed 200 characters'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Address format is correct'
-            };
+                message: ' Address format is correct'};
         }
     },
     
@@ -318,21 +296,18 @@ const ValidationRules = {
             if (!key || key.trim().length === 0) {
                 return {
                     isValid: false,
-                    message: '❌ Please enter the sales verification key'
-                };
+                    message: ' Please enter the sales verification key'};
             }
             
             if (key.trim() !== VALID_SALES_KEY) {
                 return {
                     isValid: false,
-                    message: '❌ Invalid sales key, please contact your supervisor for the correct key'
-                };
+                    message: ' Invalid sales key, please contact your supervisor for the correct key'};
             }
             
             return {
                 isValid: true,
-                message: '✅ Sales key verification successful'
-            };
+                message: ' Sales key verification successful'};
         }
     }
 };
@@ -393,15 +368,15 @@ function updatePasswordStrength(strength) {
     switch (strength) {
         case 1:
             $bar.addClass('weak').css('width', '33%');
-            $text.text('Password strength: Weak').css('color', '#e74c3c');
+            $text.text('Password strength: Weak').css('color', '#e11d48');
             break;
         case 2:
             $bar.addClass('medium').css('width', '66%');
-            $text.text('Password strength: Medium').css('color', '#f39c12');
+            $text.text('Password strength: Medium').css('color', '#d97706');
             break;
         case 3:
             $bar.addClass('strong').css('width', '100%');
-            $text.text('Password strength: Strong').css('color', '#27ae60');
+            $text.text('Password strength: Strong').css('color', '#047857');
             break;
         default:
             $bar.css('width', '0%');
@@ -409,4 +384,4 @@ function updatePasswordStrength(strength) {
     }
 }
 
-console.log('✅ Validation.js loaded');
+console.log(' Validation.js loaded');

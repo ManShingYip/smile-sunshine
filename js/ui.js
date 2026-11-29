@@ -24,7 +24,7 @@ function generateNavbar() {
     
     // If both containers are not found, do not generate
     if ($nav.length === 0) {
-        console.log('⚠️ Navbar container not found (#navbarMenu or #mainNav)');
+        console.log(' Navbar container not found (#navbarMenu or #mainNav)');
         return;
     }
     
@@ -32,74 +32,68 @@ function generateNavbar() {
     // In this case, do not regenerate, only update visibility state
     const hasStaticNav = $nav.find('.customer-only, .guest-only, .user-only').length > 0;
     if (hasStaticNav) {
-        console.log('ℹ️ Detected static navbar (index.html), updating visibility state');
+        console.log(' Detected static navbar (index.html), updating visibility state');
         updateStaticNavbar();
         return;
     }
     
     // If navbar already has content but is not static, clear it first
     if ($nav.children().length > 0) {
-        console.log('🔄 Clear existing navbar and regenerate');
+        console.log(' Clear existing navbar and regenerate');
         $nav.empty();
     }
     
-    console.log('🔨 Generate dynamic navbar');
+    console.log(' Generate dynamic navbar');
     
     // Detect current page location (root vs subdirectory)
     const currentPath = window.location.pathname;
     const isInSubdir = currentPath.includes('/pages-customer/') || currentPath.includes('/pages-sales/');
     const pathPrefix = isInSubdir ? '../' : '';
     
-    console.log('📍 Current path:', currentPath);
-    console.log('📂 In subdirectory:', isInSubdir);
-    console.log('🔗 Path prefix:', pathPrefix || '(none)');
+    console.log(' Current path:', currentPath);
+    console.log(' In subdirectory:', isInSubdir);
+    console.log(' Path prefix:', pathPrefix || '(none)');
     
     // Check current user
     const currentUser = StorageManager.getCurrentUser();
     
     if (!currentUser) {
         // Guest navbar
-        const guestNavHtml = `
-            <li><a href="${pathPrefix}index.html">Home</a></li>
+        const guestNavHtml = `<li><a href="${pathPrefix}index.html">Home</a></li>
             <li><a href="${pathPrefix}toys.html">Browse Toys</a></li>
             <li><a href="${pathPrefix}cart.html" class="cart-icon">
-                🛒 Cart
+                 Cart
                 <span class="cart-badge" id="cartBadge">0</span>
             </a></li>
             <li><a href="${pathPrefix}about.html">About Us</a></li>
             <li><a href="${pathPrefix}login.html">Login</a></li>
-            <li><a href="${pathPrefix}register.html">Register</a></li>
-        `;
+            <li><a href="${pathPrefix}register.html">Register</a></li>`;
         $nav.html(guestNavHtml);
         
     } else if (currentUser.role === 'customer') {
         // Customer navbar - do not show "About Us" or profile link
-        const customerNavHtml = `
-            <li><a href="${pathPrefix}index.html">Home</a></li>
+        const customerNavHtml = `<li><a href="${pathPrefix}index.html">Home</a></li>
             <li><a href="${pathPrefix}toys.html">Browse Toys</a></li>
-            <li><a href="${pathPrefix}pages-customer/customer-customize.html">✨ Customize</a></li>
-            <li><a href="${pathPrefix}wishlist.html">❤️ Wishlist</a></li>
+            <li><a href="${pathPrefix}pages-customer/customer-customize.html"> Customize</a></li>
+            <li><a href="${pathPrefix}wishlist.html"> Wishlist</a></li>
             <li><a href="${pathPrefix}cart.html" class="cart-icon">
-                🛒 Cart
+                 Cart
                 <span class="cart-badge" id="cartBadge">0</span>
             </a></li>
-            <li><a href="${pathPrefix}orders.html">📦 My Orders</a></li>
-            <li><a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a></li>
-        `;
+            <li><a href="${pathPrefix}orders.html"> My Orders</a></li>
+            <li><a href="#" id="logoutBtn" class="logout-btn"> Logout</a></li>`;
         $nav.html(customerNavHtml);
         updateCartBadge();
         
     } else if (currentUser.role === 'sales') {
         // Sales staff navbar - do not show home or profile
-        const salesNavHtml = `
-            <li><a href="sales-dashboard.html">Sales Dashboard</a></li>
+        const salesNavHtml = `<li><a href="sales-dashboard.html">Sales Dashboard</a></li>
             <li><a href="sales-toys-manage.html">Toy Management</a></li>
             <li><a href="sales-stock-manage.html">Inventory</a></li>
             <li><a href="sales-orders-manage.html">Order Management</a></li>
             <li><a href="sales-reports.html">Sales Reports</a></li>
-            <li><span style="color: white; padding: 0.5rem 1rem;">👤 ${currentUser.name} (${currentUser.staffNumber})</span></li>
-            <li><a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a></li>
-        `;
+            <li><span style="color: white; padding: 0.5rem 1rem;"> ${currentUser.name} (${currentUser.staffNumber})</span></li>
+            <li><a href="#" id="logoutBtn" class="logout-btn"> Logout</a></li>`;
         $nav.html(salesNavHtml);
     }
     
@@ -126,15 +120,11 @@ function updateStaticNavbar() {
         $('body').addClass('logged-in');
         
         // Update user name and link
-        const displayName = currentUser.role === 'sales' 
-            ? `${currentUser.name} (${currentUser.staffNumber})` 
-            : currentUser.name;
+        const displayName = currentUser.role === 'sales'? `${currentUser.name} (${currentUser.staffNumber})`: currentUser.name;
         
-        const profileUrl = currentUser.role === 'customer' 
-            ? 'pages-customer/customer-profile.html' 
-            : 'pages-sales/sales-profile.html';
+        const profileUrl = currentUser.role === 'customer'? 'pages-customer/customer-profile.html': 'pages-sales/sales-profile.html';
         
-        $('#userGreeting').text('👤 ' + displayName).attr('href', profileUrl);
+        $('#userGreeting').text(' ' + displayName).attr('href', profileUrl);
         
         // Customer-only features
         if (currentUser.role === 'customer') {
@@ -255,50 +245,27 @@ function showLoading(message = 'Loading...') {
     
     // Create loading overlay
     const $overlay = $('<div id="loadingOverlay">')
-        .css({
-            'position': 'fixed',
-            'top': '0',
-            'left': '0',
-            'width': '100%',
-            'height': '100%',
-            'background': 'rgba(0, 0, 0, 0.7)',
-            'z-index': '99999',
-            'display': 'flex',
-            'justify-content': 'center',
-            'align-items': 'center'
-        });
+        .css({'position': 'fixed','top': '0','left': '0','width': '100%','height': '100%','background': 'rgba(0, 0, 0, 0.7)','z-index': '99999','display': 'flex','justify-content': 'center','align-items': 'center'});
     
     // Create loading content
     const $content = $('<div>')
-        .css({
-            'background': 'white',
-            'padding': '30px',
-            'border-radius': '8px',
-            'text-align': 'center',
-            'box-shadow': '0 4px 12px rgba(0,0,0,0.3)'
-        })
-        .html(`
-            <div class="loading-spinner" style="
-                border: 4px solid #f3f3f3;
-                border-top: 4px solid #667eea;
+        .css({'background': 'white','padding': '30px','border-radius': '8px','text-align': 'center','box-shadow': '0 4px 12px rgba(0,0,0,0.3)'})
+        .html(`<div class="loading-spinner" style="border: 4px solid #f3f3f3;
+                border-top: 4px solid #ea580c;
                 border-radius: 50%;
                 width: 40px;
                 height: 40px;
                 animation: spin 1s linear infinite;
-                margin: 0 auto 15px;
-            "></div>
-            <p style="margin: 0; color: #333; font-size: 16px;">${message}</p>
-        `);
+                margin: 0 auto 15px;"></div>
+            <p style="margin: 0; color: #333; font-size: 16px;">${message}</p>`);
     
     // Add CSS animation
     if (!$('#spinnerAnimation').length) {
         $('<style id="spinnerAnimation">')
-            .text(`
-                @keyframes spin {
+            .text(`@keyframes spin {
                     0% { transform: rotate(0deg); }
                     100% { transform: rotate(360deg); }
-                }
-            `)
+                }`)
             .appendTo('head');
     }
     
@@ -323,16 +290,16 @@ function hideLoading() {
  * @param {number} duration - Display duration (ms)
  */
 function showToast(message, type = 'info', duration = 3000) {
-     // Color configuration
+    // Type configuration: colour + Lucide icon name
     const colors = {
-        'success': { bg: '#4caf50', icon: '✅' },
-        'error': { bg: '#f44336', icon: '❌' },
-        'warning': { bg: '#ff9800', icon: '⚠️' },
-        'info': { bg: '#2196f3', icon: 'ℹ️' }
+        'success': { bg: '#059669', icon: 'circle-check' },
+        'error': { bg: '#e11d48', icon: 'circle-x' },
+        'warning': { bg: '#d97706', icon: 'triangle-alert' },
+        'info': { bg: '#0f766e', icon: 'info' }
     };
-    
+
     const config = colors[type] || colors.info;
-    
+
     // Create Toast element
     const $toast = $('<div class="toast-message">')
         .css({
@@ -341,26 +308,31 @@ function showToast(message, type = 'info', duration = 3000) {
             'right': '20px',
             'background': config.bg,
             'color': 'white',
-            'padding': '15px 25px',
-            'border-radius': '4px',
-            'box-shadow': '0 4px 12px rgba(0,0,0,0.3)',
+            'padding': '14px 20px',
+            'border-radius': '0.6rem',
+            'box-shadow': '0 4px 16px rgba(28, 25, 23, 0.18)',
             'z-index': '10000',
             'display': 'flex',
             'align-items': 'center',
-            'gap': '10px',
+            'gap': '0.55rem',
             'max-width': '400px',
+            'font-size': '0.92rem',
+            'font-weight': '500',
             'animation': 'slideInRight 0.3s ease-out'
         })
-        .html(`
-            <span style="font-size: 20px;">${config.icon}</span>
-            <span style="flex: 1;">${message}</span>
-        `);
+        .html(
+            '<i data-lucide="' + config.icon + '" class="icon"></i>' +
+            '<span style="flex: 1;">' + message + '</span>'
+        );
+
+    if (typeof refreshIcons === 'function') {
+        refreshIcons($toast[0]);
+    }
     
     // Add animation
     if (!$('#toastAnimation').length) {
         $('<style id="toastAnimation">')
-            .text(`
-                @keyframes slideInRight {
+            .text(`@keyframes slideInRight {
                     from {
                         transform: translateX(100%);
                         opacity: 0;
@@ -379,8 +351,7 @@ function showToast(message, type = 'info', duration = 3000) {
                         transform: translateX(100%);
                         opacity: 0;
                     }
-                }
-            `)
+                }`)
             .appendTo('head');
     }
     
@@ -414,35 +385,16 @@ function showConfirm(message, onConfirm, onCancel) {
     
     // Create dialog
     const $overlay = $('<div id="confirmDialog">')
-        .css({
-            'position': 'fixed',
-            'top': '0',
-            'left': '0',
-            'width': '100%',
-            'height': '100%',
-            'background': 'rgba(0, 0, 0, 0.5)',
-            'z-index': '99999',
-            'display': 'flex',
-            'justify-content': 'center',
-            'align-items': 'center'
-        });
+        .css({'position': 'fixed','top': '0','left': '0','width': '100%','height': '100%','background': 'rgba(0, 0, 0, 0.5)','z-index': '99999','display': 'flex','justify-content': 'center','align-items': 'center'});
     
     const $dialog = $('<div>')
-        .css({
-            'background': 'white',
-            'padding': '30px',
-            'border-radius': '8px',
-            'max-width': '400px',
-            'box-shadow': '0 4px 20px rgba(0,0,0,0.3)'
-        })
-        .html(`
-            <h3 style="margin: 0 0 20px; color: #333;">Confirm Action</h3>
+        .css({'background': 'white','padding': '30px','border-radius': '8px','max-width': '400px','box-shadow': '0 4px 20px rgba(0,0,0,0.3)'})
+        .html(`<h3 style="margin: 0 0 20px; color: #333;">Confirm Action</h3>
             <p style="margin: 0 0 25px; color: #666; line-height: 1.6;">${message}</p>
             <div style="display: flex; gap: 10px; justify-content: flex-end;">
                 <button id="confirmCancel" class="btn" style="background: #ccc; color: #333;">Cancel</button>
                 <button id="confirmOk" class="btn btn-primary">Confirm</button>
-            </div>
-        `);
+            </div>`);
     
     $overlay.append($dialog);
     
@@ -616,7 +568,7 @@ function initUI() {
     // 3. Check page permission
     checkPagePermission();
     
-    console.log('🎨 UI.js initialized');
+    console.log(' UI.js initialized');
 }
 
 // ========== Auto initialization ==========
@@ -629,7 +581,7 @@ $(document).ready(function() {
     
     // Exclude customer-profile.html - do not initialize navbar
     if (currentPath.includes('customer-profile.html')) {
-        console.log('🚫 customer-profile.html - skip UI initialization');
+        console.log(' customer-profile.html - skip UI initialization');
         return;
     }
     
@@ -638,5 +590,5 @@ $(document).ready(function() {
         initUI();
     }
     
-    console.log('🎨 UI.js loaded');
+    console.log(' UI.js loaded');
 });

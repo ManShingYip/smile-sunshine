@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>Checkout -Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -26,7 +31,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="toys.html">Browse Toys</a></li>
                 <li><a href="cart.html" class="cart-icon">
-                    🛒 Cart
+                    <i data-lucide="shopping-bag" class="icon"></i> Cart
                     <span class="cart-badge">0</span>
                 </a></li>
                 <li id="userMenuArea"></li>
@@ -36,12 +41,12 @@
 
     <!-- Main Content -->
     <div class="container">
-        <h1 class="page-title">💳 Checkout</h1>
+        <h1 class="page-title"><i data-lucide="credit-card" class="icon"></i> Checkout</h1>
 
         <div class="grid grid-2">
             <!-- Left: Shipping Information -->
             <div class="card">
-                <h2 class="card-header">🚚 Shipping Information</h2>
+                <h2 class="card-header"><i data-lucide="truck" class="icon"></i> Shipping Information</h2>
                 
                 <form id="checkoutForm">
                     <div class="form-group">
@@ -79,7 +84,7 @@
 
             <!-- Right: Order Summary -->
             <div class="card">
-                <h2 class="card-header">📋 Order Summary</h2>
+                <h2 class="card-header"><i data-lucide="clipboard-list" class="icon"></i> Order Summary</h2>
                 
                 <!-- Item List -->
                 <div id="checkoutItemsList" style="margin-bottom: 1rem; max-height: 400px; overflow-y: auto;">
@@ -94,7 +99,7 @@
                     </div>
                     <div class="summary-row">
                         <span>Shipping:</span>
-                        <span id="shippingFee" style="color: #27ae60;">Free Shipping</span>
+                        <span id="shippingFee" style="color: #047857;">Free Shipping</span>
                     </div>
                     <div class="summary-row total">
                         <strong>Total:</strong>
@@ -127,220 +132,223 @@
     <script src="js/app.js"></script>
     
     <script>
-    $(document).ready(function() {
-        console.log('💳 Checkout page loaded');
-        
-        // 0. Initialize navbar and cart badge
-        updateNavbar();
-        updateCartBadge();
-        
-        // 1. Check login status
-        const currentUser = StorageManager.getCurrentUser();
-        if (!currentUser) {
-            alert('⚠️ Please login before checkout!');
-            window.location.href = 'login.html';
-            return;
-        }
-        
-        if (currentUser.role !== 'customer') {
-            alert('⚠️ Only customers can place orders!');
-            window.location.href = 'index.html';
-            return;
-        }
-        
-        // 2. Check cart
-        const cart = StorageManager.getCart();
-        if (cart.length === 0) {
-            alert('⚠️ Cart is empty!');
-            window.location.href = 'cart.html';
-            return;
-        }
-        
-        // 3. Auto fill user information
-        $('#receiverName').val(currentUser.name || '');
-        $('#receiverPhone').val(currentUser.phone || '');
-        $('#shippingAddress').val(currentUser.address || '');
-        
-        // 4. Render item list
-        renderCheckoutItems(cart);
-        
-        // 5. Calculate order summary
-        calculateCheckoutSummary(cart);
-        
-        // 6. Bind confirm order button
-        $('#confirmOrderBtn').on('click', function() {
-            submitOrder();
-        });
-    });
-    
-    /**
-     * Render checkout item list
-     */
-    function renderCheckoutItems(cart) {
-        const $container = $('#checkoutItemsList');
-        
-        if (cart.length === 0) {
-            $container.html('<p style="color: #999;">Cart is empty</p>');
-            return;
-        }
-        
-        let html = '';
-        cart.forEach(item => {
-            const toy = getToyById(item.toyId);
-            if (!toy) return;
-            
-            // 🔧 使用 getToyImage 處理圖片路徑
-            const imagePath = getToyImage ? getToyImage(toy) : (toy.image || 'image/placeholder/toy-placeholder.jpg');
-            
-            html += `
-                <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #eee;">
-                    <img src="${imagePath}" alt="${toy.name}" 
-                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;"
-                         onerror="this.src='image/placeholder/toy-placeholder.jpg'">
-                    <div style="flex: 1;">
-                        <div style="font-weight: 600; margin-bottom: 0.25rem;">${toy.name}</div>
-                        <div style="color: #666; font-size: 0.875rem;">
-                            HK$${parseFloat(toy.price).toFixed(2)} × ${item.quantity}
-                        </div>
-                    </div>
-                    <div style="font-weight: 600; color: #667eea;">
-                        HK$${(toy.price * item.quantity).toFixed(2)}
-                    </div>
-                </div>
-            `;
-        });
-        
-        $container.html(html);
-    }
-    
-    /**
-     * Calculate checkout summary
-     */
-    function calculateCheckoutSummary(cart) {
-        let subtotal = 0;
-        
-        cart.forEach(item => {
-            const toy = getToyById(item.toyId);
-            if (toy) {
-                subtotal += toy.price * item.quantity;
-            }
-        });
-        
-        // 🔧 使用統一的運費計算邏輯（與 cart.js 一致）
-        const shipping = subtotal >= 500 ? 0 : 50;
-        const total = subtotal + shipping;
-        
-        $('#subtotalAmount').text('$' + subtotal.toFixed(0));
-        
-        // 🔧 根據運費顯示不同文字
-        if (shipping === 0) {
-            $('#shippingFee').html('<span style="color: #27ae60;">Free Shipping</span>');
-        } else {
-            $('#shippingFee').html('<span style="color: #3498db;">$' + shipping.toFixed(0) + '</span>');
-        }
-        
-        $('#totalAmount').text('$' + total.toFixed(0));
-        
-        // 🔧 添加運費提示（如果還差一點就免運）
-        if (shipping > 0) {
-            const remaining = 500 - subtotal;
-            if (remaining > 0 && remaining <= 200) {
-                $('#checkoutSummary').append(`
-                    <div class="summary-row" style="background: #fff3cd; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem;">
-                        <small style="color: #856404;">💡 Spend $${remaining.toFixed(0)} more to get free shipping!</small>
-                    </div>
-                `);
-            }
-        }
-    }
-    
-    /**
-     * Submit order
-     */
-    function submitOrder() {
-        console.log('📋 Submit order');
-        
-        // 1. Validate form
-        const receiverName = $('#receiverName').val().trim();
-        const receiverPhone = $('#receiverPhone').val().trim();
-        const shippingAddress = $('#shippingAddress').val().trim();
-        const paymentMethod = $('#paymentMethod').val();
-        const orderNotes = $('#orderNotes').val().trim();
-        
-        if (!receiverName || !receiverPhone || !shippingAddress || !paymentMethod) {
-            $('#orderAlert').html('<div class="alert alert-danger">⚠️ Please fill in all required fields</div>');
-            return;
-        }
-        
-        // 2. Check login status
-        const currentUser = StorageManager.getCurrentUser();
-        if (!currentUser || currentUser.role !== 'customer') {
-            $('#orderAlert').html('<div class="alert alert-danger">⚠️ Please login first</div>');
-            return;
-        }
-        
-        // 3. Get cart data and calculate amount
-        const cart = StorageManager.getCart();
-        if (!cart || cart.length === 0) {
-            $('#orderAlert').html('<div class="alert alert-danger">⚠️ Cart is empty</div>');
-            return;
-        }
-        
-        let subtotal = 0;
-        cart.forEach(item => {
-            const toy = getToyById(item.toyId);
-            if (toy) {
-                subtotal += toy.price * item.quantity;
-            }
-        });
-        
-        // 🔧 使用統一的運費計算邏輯
-        const shipping = subtotal >= 500 ? 0 : 50;
-        const total = subtotal + shipping;
-        
-        // 4. Prepare order data
-        const orderData = {
-            receiverName: receiverName,
-            receiverPhone: receiverPhone,
-            shippingAddress: shippingAddress,
-            paymentMethod: paymentMethod,
-            notes: orderNotes,
-            subtotal: subtotal,
-            shipping: shipping,
-            total: total
-        };
-        
-        // 5. Use createOrder function from orders.js to create order
-        // This function will:
-        // - Validate stock
-        // - Deduct stock
-        // - Create order
-        // - Clear cart
-        const order = createOrder(orderData);
-        
-        if (!order) {
-            $('#orderAlert').html('<div class="alert alert-danger">⚠️ Failed to create order, please check stock or try again later</div>');
-            return;
-        }
-        
-        // 6. Show success message
-        $('#orderAlert').html(`
-            <div class="alert alert-success">
-                <h3>✅ Order submitted successfully!</h3>
-                <p>Order Number: <strong>${order.id}</strong></p>
-                <p>We will process your order as soon as possible. Please pay attention to phone notifications.</p>
-            </div>
-        `);
-        
-        // 7. Disable button
-        $('#confirmOrderBtn').prop('disabled', true).text('Order Submitted');
-        
-        // 8. Redirect to order success page after 2 seconds
-        setTimeout(() => {
-            window.location.href = `order-success.html?orderId=${order.id}`;
-        }, 2000);
-    }
-    </script>
+ $(document).ready(function() {
+ console.log(' Checkout page loaded');
+ 
+ // 0. Initialize navbar and cart badge
+ updateNavbar();
+ updateCartBadge();
+ 
+ // 1. Check login status
+ const currentUser = StorageManager.getCurrentUser();
+ if (!currentUser) {
+ alert(' Please login before checkout!');
+ window.location.href = 'login.html';
+ return;
+ }
+ 
+ if (currentUser.role !== 'customer') {
+ alert(' Only customers can place orders!');
+ window.location.href = 'index.html';
+ return;
+ }
+ 
+ // 2. Check cart
+ const cart = StorageManager.getCart();
+ if (cart.length === 0) {
+ alert(' Cart is empty!');
+ window.location.href = 'cart.html';
+ return;
+ }
+ 
+ // 3. Auto fill user information
+ $('#receiverName').val(currentUser.name || '');
+ $('#receiverPhone').val(currentUser.phone || '');
+ $('#shippingAddress').val(currentUser.address || '');
+ 
+ // 4. Render item list
+ renderCheckoutItems(cart);
+ 
+ // 5. Calculate order summary
+ calculateCheckoutSummary(cart);
+ 
+ // 6. Bind confirm order button
+ $('#confirmOrderBtn').on('click', function() {
+ submitOrder();
+ });
+ });
+ 
+ /**
+ * Render checkout item list
+ */
+ function renderCheckoutItems(cart) {
+ const $container = $('#checkoutItemsList');
+ 
+ if (cart.length === 0) {
+ $container.html('<p style="color: #999;">Cart is empty</p>');
+ return;
+ }
+ 
+ let html = '';
+ cart.forEach(item => {
+ const toy = getToyById(item.toyId);
+ if (!toy) return;
+ 
+ // 使用 getToyImage 處理圖片路徑
+ const imagePath = getToyImage ? getToyImage(toy) : (toy.image || 'image/placeholder/toy-placeholder.jpg');
+ 
+ html += `
+ <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #eee;">
+ <img src="${imagePath}" alt="${toy.name}" 
+ style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;"
+ onerror="this.src='image/placeholder/toy-placeholder.jpg'">
+ <div style="flex: 1;">
+ <div style="font-weight: 600; margin-bottom: 0.25rem;">${toy.name}</div>
+ <div style="color: #666; font-size: 0.875rem;">
+ HK$${parseFloat(toy.price).toFixed(2)} × ${item.quantity}
+ </div>
+ </div>
+ <div style="font-weight: 600; color: #ea580c;">
+ HK$${(toy.price * item.quantity).toFixed(2)}
+ </div>
+ </div>
+ `;
+ });
+ 
+ $container.html(html);
+ }
+ 
+ /**
+ * Calculate checkout summary
+ */
+ function calculateCheckoutSummary(cart) {
+ let subtotal = 0;
+ 
+ cart.forEach(item => {
+ const toy = getToyById(item.toyId);
+ if (toy) {
+ subtotal += toy.price * item.quantity;
+ }
+ });
+ 
+ // 使用統一的運費計算邏輯（與 cart.js 一致）
+ const shipping = subtotal >= 500 ? 0 : 50;
+ const total = subtotal + shipping;
+ 
+ $('#subtotalAmount').text('$' + subtotal.toFixed(0));
+ 
+ // 根據運費顯示不同文字
+ if (shipping === 0) {
+ $('#shippingFee').html('<span style="color: #047857;">Free Shipping</span>');
+ } else {
+ $('#shippingFee').html('<span style="color: #0f766e;">$' + shipping.toFixed(0) + '</span>');
+ }
+ 
+ $('#totalAmount').text('$' + total.toFixed(0));
+ 
+ // 添加運費提示（如果還差一點就免運）
+ if (shipping > 0) {
+ const remaining = 500 - subtotal;
+ if (remaining > 0 && remaining <= 200) {
+ $('#checkoutSummary').append(`
+ <div class="summary-row" style="background: #fff3cd; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem;">
+ <small style="color: #856404;"> Spend $${remaining.toFixed(0)} more to get free shipping!</small>
+ </div>
+ `);
+ }
+ }
+ }
+ 
+ /**
+ * Submit order
+ */
+ function submitOrder() {
+ console.log(' Submit order');
+ 
+ // 1. Validate form
+ const receiverName = $('#receiverName').val().trim();
+ const receiverPhone = $('#receiverPhone').val().trim();
+ const shippingAddress = $('#shippingAddress').val().trim();
+ const paymentMethod = $('#paymentMethod').val();
+ const orderNotes = $('#orderNotes').val().trim();
+ 
+ if (!receiverName || !receiverPhone || !shippingAddress || !paymentMethod) {
+ $('#orderAlert').html('<div class="alert alert-danger"> Please fill in all required fields</div>');
+ return;
+ }
+ 
+ // 2. Check login status
+ const currentUser = StorageManager.getCurrentUser();
+ if (!currentUser || currentUser.role !== 'customer') {
+ $('#orderAlert').html('<div class="alert alert-danger"> Please login first</div>');
+ return;
+ }
+ 
+ // 3. Get cart data and calculate amount
+ const cart = StorageManager.getCart();
+ if (!cart || cart.length === 0) {
+ $('#orderAlert').html('<div class="alert alert-danger"> Cart is empty</div>');
+ return;
+ }
+ 
+ let subtotal = 0;
+ cart.forEach(item => {
+ const toy = getToyById(item.toyId);
+ if (toy) {
+ subtotal += toy.price * item.quantity;
+ }
+ });
+ 
+ // 使用統一的運費計算邏輯
+ const shipping = subtotal >= 500 ? 0 : 50;
+ const total = subtotal + shipping;
+ 
+ // 4. Prepare order data
+ const orderData = {
+ receiverName: receiverName,
+ receiverPhone: receiverPhone,
+ shippingAddress: shippingAddress,
+ paymentMethod: paymentMethod,
+ notes: orderNotes,
+ subtotal: subtotal,
+ shipping: shipping,
+ total: total
+ };
+ 
+ // 5. Use createOrder function from orders.js to create order
+ // This function will:
+ // - Validate stock
+ // - Deduct stock
+ // - Create order
+ // - Clear cart
+ const order = createOrder(orderData);
+ 
+ if (!order) {
+ $('#orderAlert').html('<div class="alert alert-danger"> Failed to create order, please check stock or try again later</div>');
+ return;
+ }
+ 
+ // 6. Show success message
+ $('#orderAlert').html(`
+ <div class="alert alert-success">
+ <h3> Order submitted successfully!</h3>
+ <p>Order Number: <strong>${order.id}</strong></p>
+ <p>We will process your order as soon as possible. Please pay attention to phone notifications.</p>
+ </div>
+ `);
+ 
+ // 7. Disable button
+ $('#confirmOrderBtn').prop('disabled', true).text('Order Submitted');
+ 
+ // 8. Redirect to order success page after 2 seconds
+ setTimeout(() => {
+ window.location.href = `order-success.html?orderId=${order.id}`;
+ }, 2000);
+ }
+ </script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

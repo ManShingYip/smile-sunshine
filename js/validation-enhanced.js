@@ -43,17 +43,14 @@ function showValidationMessage($input, message, type = 'error') {
     const icons = {
         success: '✓',
         error: '✕',
-        warning: '⚠',
-        info: 'ℹ'
-    };
+        warning: '',
+        info: ''};
     
     // Create message element
     const $message = $('<div>')
         .addClass(`validation-message ${type}`)
-        .html(`
-            <span class="validation-message-icon">${icons[type]}</span>
-            <span>${message}</span>
-        `);
+        .html(`<span class="validation-message-icon">${icons[type]}</span>
+            <span>${message}</span>`);
     
     $input.after($message);
     
@@ -177,8 +174,7 @@ function renderPasswordStrength($passwordInput) {
     $passwordInput.siblings('.password-strength').remove();
     
     // Create indicator HTML
-    const $strengthIndicator = $(`
-        <div class="password-strength">
+    const $strengthIndicator = $(`<div class="password-strength">
             <div class="password-strength-label">
                 <span>Password strength:</span>
                 <span class="strength-text"></span>
@@ -186,8 +182,7 @@ function renderPasswordStrength($passwordInput) {
             <div class="password-strength-bar">
                 <div class="password-strength-fill"></div>
             </div>
-        </div>
-    `);
+        </div>`);
     
     $passwordInput.after($strengthIndicator);
     
@@ -209,8 +204,7 @@ function renderPasswordStrength($passwordInput) {
         const strengthLabels = {
             weak: 'Weak',
             medium: 'Medium',
-            strong: 'Strong'
-        };
+            strong: 'Strong'};
         
         $strengthIndicator.find('.strength-text')
             .text(strengthLabels[result.strength])
@@ -233,8 +227,7 @@ function renderPasswordRequirements($passwordInput) {
     $passwordInput.siblings('.password-requirements').remove();
     
     // Create requirements list HTML
-    const $requirements = $(`
-        <div class="password-requirements">
+    const $requirements = $(`<div class="password-requirements">
             <div class="password-requirements-title">Password requirements:</div>
             <div class="requirement-item" data-rule="length">
                 <span class="icon unchecked">○</span>
@@ -256,8 +249,7 @@ function renderPasswordRequirements($passwordInput) {
                 <span class="icon unchecked">○</span>
                 <span>Contains special characters (recommended)</span>
             </div>
-        </div>
-    `);
+        </div>`);
     
     $passwordInput.siblings('.password-strength').after($requirements);
     
@@ -411,15 +403,13 @@ function enhanceFormSubmit($form) {
  * @param {string} message - Success message
  */
 function showFormSuccess($form, message) {
-    const $successMessage = $(`
-        <div class="form-success-message fade-in">
+    const $successMessage = $(`<div class="form-success-message fade-in">
             <span class="icon">✓</span>
             <div>
                 <strong>Success!</strong>
                 <p>${message}</p>
             </div>
-        </div>
-    `);
+        </div>`);
     
     $form.prepend($successMessage);
     
@@ -442,8 +432,7 @@ function showFormErrors($form, errors) {
     
     if (!errors || errors.length === 0) return;
     
-    const $errorSummary = $(`
-        <div class="form-error-summary shake">
+    const $errorSummary = $(`<div class="form-error-summary shake">
             <div class="title">
                 <span class="icon">✕</span>
                 <span>Please fix the following errors:</span>
@@ -451,8 +440,7 @@ function showFormErrors($form, errors) {
             <ul>
                 ${errors.map(error => `<li>${error}</li>`).join('')}
             </ul>
-        </div>
-    `);
+        </div>`);
     
     $form.prepend($errorSummary);
     
@@ -493,7 +481,7 @@ function initEnhancedValidation() {
         enhanceFormSubmit($(this));
     });
     
-    console.log('✅ Enhanced validation initialized');
+    console.log(' Enhanced validation initialized');
 }
 
 // Auto initialize when page is loaded
@@ -501,4 +489,4 @@ $(document).ready(function() {
     initEnhancedValidation();
 });
 
-console.log('✅ Enhanced Validation Module loaded');
+console.log(' Enhanced Validation Module loaded');

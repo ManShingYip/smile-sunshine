@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>Cart -Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
     <!-- Navigation bar - dynamically changes based on login status -->
@@ -30,7 +35,7 @@
 
     <!-- Main Content -->
     <div class="container">
-        <h1 class="page-title">🛒 My Cart</h1>
+        <h1 class="page-title"><i data-lucide="shopping-bag" class="icon"></i> My Cart</h1>
 
         <!-- User status notice - displayed dynamically by JavaScript -->
         <div id="userStatusAlert"></div>
@@ -100,5 +105,8 @@
     <script src="js/orders.js"></script>
     <script src="js/app.js"></script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

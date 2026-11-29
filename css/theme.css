@@ -1,0 +1,996 @@
+/* ========================================================
+   theme.css — Smile & Sunshine design layer
+   Loaded AFTER main.css / review.css. Overrides visuals only;
+   never changes layout contracts the JavaScript depends on
+   (.show, .active, body.logged-in, .guest-only, .user-only,
+    .customer-only, .is-valid, .is-invalid, #cartBadge ...).
+   ======================================================== */
+
+:root {
+    /* Canvas */
+    --bg: #fafaf9;          /* stone-50  */
+    --surface: #ffffff;
+    --line: #e7e5e4;        /* stone-200 */
+    --line-strong: #d6d3d1; /* stone-300 */
+
+    /* Brand */
+    --brand: #ea580c;       /* orange-600 */
+    --brand-hover: #c2410c; /* orange-700 */
+    --brand-soft: #f59e0b;  /* amber-500  */
+    --brand-tint: #fff7ed;  /* orange-50  */
+
+    /* Accent */
+    --accent: #0f766e;      /* teal-700 */
+    --accent-tint: #f0fdfa; /* teal-50  */
+
+    /* Ink */
+    --ink: #1c1917;         /* stone-900 */
+    --ink-soft: #292524;    /* stone-800 */
+    --muted: #57534e;       /* stone-600 */
+    --muted-soft: #78716c;  /* stone-500 */
+
+    /* Semantic */
+    --ok: #059669;
+    --ok-tint: #ecfdf5;
+    --ok-line: #a7f3d0;
+    --warn: #d97706;
+    --warn-tint: #fffbeb;
+    --warn-line: #fde68a;
+    --danger: #e11d48;
+    --danger-tint: #fff1f2;
+    --danger-line: #fecdd3;
+
+    /* Shape */
+    --radius: 0.9rem;
+    --radius-sm: 0.6rem;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+    --shadow-md: 0 4px 16px rgba(28, 25, 23, 0.06);
+    --ring: 0 0 0 3px rgba(234, 88, 12, 0.18);
+
+    --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei",
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- Base ---------- */
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink-soft);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--brand);
+}
+
+::selection {
+    background: var(--brand-tint);
+    color: var(--brand-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+/* ---------- Icons (Lucide) ---------- */
+
+.icon {
+    width: 1.05em;
+    height: 1.05em;
+    stroke-width: 1.75;
+    vertical-align: -0.16em;
+    flex-shrink: 0;
+}
+
+.icon-sm {
+    width: 0.95em;
+    height: 0.95em;
+}
+
+.icon-lg {
+    width: 1.4em;
+    height: 1.4em;
+}
+
+.btn .icon,
+.navbar-menu .icon,
+.toy-actions .icon {
+    vertical-align: -0.18em;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    color: var(--ink);
+    padding: 0.6rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.navbar-brand {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand:hover {
+    color: var(--brand);
+}
+
+.navbar-logo {
+    height: 40px;
+    border-radius: 0.5rem;
+}
+
+.navbar-brand:hover .navbar-logo {
+    transform: none;
+}
+
+.navbar-menu a {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.92rem;
+    border-radius: var(--radius-pill);
+    padding: 0.45rem 0.8rem;
+}
+
+.navbar-menu a:hover {
+    background-color: var(--brand-tint);
+    color: var(--brand-hover);
+}
+
+.navbar-menu a.active,
+.navbar-menu li.active > a {
+    background-color: var(--brand-tint);
+    color: var(--brand-hover);
+}
+
+.logout-btn {
+    color: var(--danger) !important;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    color: var(--danger) !important;
+    background-color: var(--danger-tint) !important;
+}
+
+.hamburger-menu span {
+    background: var(--ink);
+    height: 0.18rem;
+}
+
+/* cart badge stays positioned by main.css */
+.cart-badge {
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 0.68rem;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.cart-icon .icon {
+    vertical-align: -0.2em;
+}
+
+/* keep the JS contract, only spacing */
+.guest-only {
+    display: inline-block;
+}
+
+.user-only {
+    display: none;
+}
+
+body.logged-in .guest-only {
+    display: none !important;
+}
+
+body.logged-in .user-only {
+    display: inline-block !important;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+    max-width: 1140px;
+    margin: 2.5rem auto;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 2rem 0 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem;
+}
+
+.card-header {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.62rem 1.15rem;
+    border: 1px solid transparent;
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+        color 0.18s ease, transform 0.18s ease;
+}
+
+.btn:hover {
+    transform: none;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-hover);
+    box-shadow: none;
+    color: #fff;
+}
+
+.btn-success {
+    background-color: var(--ok);
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #047857;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #be123c;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: var(--warn);
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background-color: #b45309;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #f5f5f4;
+    color: var(--ink-soft);
+    border-color: var(--line-strong);
+}
+
+.btn-secondary:hover {
+    background-color: #e7e5e4;
+    color: var(--ink);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn-lg {
+    padding: 0.9rem 1.75rem;
+    font-size: 1.02rem;
+}
+
+/* ---------- Tables ---------- */
+
+.table {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.table thead {
+    background-color: #f5f5f4;
+    color: var(--muted);
+}
+
+/* Page-level <style> blocks load after theme.css on a few pages,
+   so the table header needs to win explicitly. */
+.table thead,
+.table thead th,
+.table thead tr,
+.stock-table th,
+.history-table th,
+.report-table th {
+    background-color: #f5f5f4 !important;
+    color: var(--muted) !important;
+}
+
+.table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.table th,
+.table td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.85rem 1rem;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: #fcfcfb;
+}
+
+/* ---------- Forms ---------- */
+
+.form-label {
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--surface);
+    color: var(--ink-soft);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+    border-color: var(--brand);
+    box-shadow: var(--ring);
+    outline: none;
+}
+
+.form-control.error {
+    border-color: var(--danger);
+}
+
+.form-control.success {
+    border-color: var(--ok);
+}
+
+.error-message,
+.success-message {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    margin-top: 0.5rem;
+}
+
+.error-message.show,
+.success-message.show {
+    display: flex;
+}
+
+.error-message {
+    background: var(--danger-tint);
+    color: #be123c;
+    border: 1px solid var(--danger-line);
+}
+
+.success-message {
+    background: var(--ok-tint);
+    color: #047857;
+    border: 1px solid var(--ok-line);
+}
+
+/* Zero-emoji: replace the old `content: '<i data-lucide="triangle-alert" class="icon"></i> '` / `content: '✓ '` */
+.error-message::before,
+.success-message::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-right: 0;
+}
+
+.error-message::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23be123c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
+}
+
+.success-message::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'/%3E%3Cpolyline points='22 4 12 14.01 9 11.01'/%3E%3C/svg%3E");
+}
+
+/* ---------- Product cards ---------- */
+
+.toy-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.toy-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.toy-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background-color: #f5f5f4;
+}
+
+.toy-image img {
+    transition: transform 0.35s ease;
+}
+
+.toy-card:hover .toy-image img {
+    transform: scale(1.04);
+}
+
+.toy-image .wishlist-btn {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow-sm);
+    color: var(--muted);
+    width: 36px;
+    height: 36px;
+}
+
+.toy-image .wishlist-btn:hover {
+    color: var(--danger);
+    background: #fff;
+}
+
+.toy-image .wishlist-btn.active {
+    color: var(--danger);
+}
+
+.toy-info {
+    padding: 1rem 1rem 1.15rem;
+}
+
+.toy-category {
+    color: var(--accent);
+    background: var(--accent-tint);
+    border-radius: var(--radius-pill);
+    padding: 0.12rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+}
+
+/* feature tiles on the home page */
+.feature-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--brand);
+}
+
+.feature-icon .icon {
+    width: 3rem;
+    height: 3rem;
+    stroke-width: 1.5;
+}
+
+/* wishlist heart: filled when saved */
+.wishlist-btn .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    stroke-width: 1.9;
+}
+
+.wishlist-btn.active .icon,
+.wishlist-btn.active svg {
+    fill: currentColor;
+}
+
+.toy-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.toy-price {
+    color: var(--ink);
+    font-size: 1.22rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.toy-description {
+    color: var(--muted-soft);
+    font-size: 0.82rem;
+}
+
+.toy-stock {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ok);
+    background: var(--ok-tint);
+    border: 1px solid var(--ok-line);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.6rem;
+    align-self: flex-start;
+    width: fit-content;
+}
+
+.toy-stock.low {
+    color: var(--warn);
+    background: var(--warn-tint);
+    border-color: var(--warn-line);
+}
+
+.toy-stock.out {
+    color: var(--danger);
+    background: var(--danger-tint);
+    border-color: var(--danger-line);
+}
+
+/* ---------- Cart ---------- */
+
+.cart-item {
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+}
+
+.cart-item-image {
+    border-radius: var(--radius-sm);
+    background: #f5f5f4;
+}
+
+.quantity-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
+}
+
+.quantity-btn:hover {
+    background: #f5f5f4;
+}
+
+.quantity-input {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+}
+
+.order-summary {
+    background: #fafaf9;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.summary-row {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.summary-row:last-child,
+.summary-row.total {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Dashboard stats ---------- */
+
+.stat-card {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.4rem;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--brand);
+}
+
+.stat-card:nth-child(2n)::after {
+    background: var(--accent);
+}
+
+.stat-card:nth-child(3n)::after {
+    background: var(--brand-soft);
+}
+
+.stat-value {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 1;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ---------- Hero (index) ---------- */
+
+.hero {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1px solid #fed7aa;
+    border-radius: 1.25rem;
+    color: var(--ink);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    background: transparent;
+    color: var(--muted-soft);
+    border-top: 1px solid var(--line);
+    padding: 2rem 1.5rem;
+    font-size: 0.875rem;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert {
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.alert-success {
+    background: var(--ok-tint);
+    color: #047857;
+    border-color: var(--ok-line);
+}
+
+.alert-danger {
+    background: var(--danger-tint);
+    color: #be123c;
+    border-color: var(--danger-line);
+}
+
+.alert-warning {
+    background: var(--warn-tint);
+    color: #b45309;
+    border-color: var(--warn-line);
+}
+
+.alert-info {
+    background: var(--accent-tint);
+    color: #0f766e;
+    border-color: #99f6e4;
+}
+
+/* ---------- Order list / status ---------- */
+
+.order-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.order-header {
+    background: #fafaf9;
+    border-bottom: 1px solid var(--line);
+}
+
+.order-status-badge,
+.status-pending,
+.status-processing,
+.status-shipped,
+.status-delivered,
+.status-cancelled,
+.badge {
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.22rem 0.7rem;
+    border: 1px solid transparent;
+}
+
+.status-pending {
+    background: var(--warn-tint);
+    color: #b45309;
+    border-color: var(--warn-line);
+}
+
+.status-processing {
+    background: var(--accent-tint);
+    color: var(--accent);
+    border-color: #99f6e4;
+}
+
+.status-shipped {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.status-delivered {
+    background: var(--ok-tint);
+    color: #047857;
+    border-color: var(--ok-line);
+}
+
+.status-cancelled {
+    background: var(--danger-tint);
+    color: #be123c;
+    border-color: var(--danger-line);
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline::before {
+    background: var(--line);
+}
+
+.timeline-marker {
+    border-color: var(--line-strong);
+    background: var(--surface);
+    color: var(--muted-soft);
+}
+
+.timeline-item.completed .timeline-marker {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+}
+
+.timeline-item.active .timeline-marker {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.timeline-item.completed .timeline-title {
+    color: var(--ok);
+}
+
+.timeline-item.active .timeline-title {
+    color: var(--brand-hover);
+}
+
+.timeline-time {
+    color: var(--muted-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Modal ---------- */
+
+.modal-overlay {
+    background: rgba(28, 25, 23, 0.45);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+/* one canonical definition, overrides review.css's `margin: 5% auto` */
+.modal-content {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 64px rgba(28, 25, 23, 0.22);
+    padding: 1.75rem;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: min(760px, 92vw);
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+/* ---------- Empty state ---------- */
+
+.empty-state {
+    color: var(--muted);
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state .icon,
+.empty-state svg {
+    color: var(--line-strong);
+}
+
+/* ---------- Toast ---------- */
+
+.toast-message {
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.breadcrumb {
+    color: var(--muted-soft);
+    font-size: 0.85rem;
+}
+
+.breadcrumb a {
+    color: var(--muted);
+}
+
+.breadcrumb a:hover {
+    color: var(--brand);
+}
+
+/* ---------- Radio / checkbox filters ---------- */
+
+.filter-group label {
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.875rem;
+    padding: 0.4rem 0.65rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-group label:hover {
+    border-color: var(--line);
+    background: #f5f5f4;
+    color: var(--ink);
+}
+
+.filter-group input[type="radio"]:checked + span,
+.filter-group label.active {
+    color: var(--brand-hover);
+    border-color: var(--brand);
+    background: var(--brand-tint);
+}
+
+/* secondary row actions inside tables */
+.btn-history,
+.btn-cancel,
+.btn-cancel-history {
+    background: #ffffff !important;
+    color: var(--muted) !important;
+    border: 1px solid var(--line-strong) !important;
+}
+
+.btn-history:hover,
+.btn-cancel:hover,
+.btn-cancel-history:hover {
+    background: #f5f5f4 !important;
+    color: var(--ink) !important;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+    .navbar,
+    .footer,
+    .btn,
+    .hamburger-menu {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .card {
+        border: none;
+        box-shadow: none;
+    }
+}
+
+/* ---------- Motion preference ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

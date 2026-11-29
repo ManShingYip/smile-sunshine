@@ -19,6 +19,7 @@
 | [06-database.md](06-database.md) | 資料實體、ERD、欄位字典、JSON 範例 | ER 圖、資料字典 |
 | [07-order-lifecycle.md](07-order-lifecycle.md) | 普通訂單與訂製訂單的狀態機、取消與庫存回滾 | 狀態圖、活動圖 |
 | [08-deployment-and-demo.md](08-deployment-and-demo.md) | GitHub → Vercel 部署、Demo 帳號、重設方法、限制 | 部署圖、流程圖 |
+| [09-ui-design.md](09-ui-design.md) | 設計 token、零 emoji 策略、Lucide 圖示、與 JS 的相容契約 | 層級圖、流程圖 |
 
 ---
 

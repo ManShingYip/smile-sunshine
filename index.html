@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>Smile & Sunshine Toy Store - Home</title>
     <link rel="stylesheet" href="css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -33,12 +38,12 @@
             <ul class="navbar-menu" id="navbarMenu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="toys.html">Browse Toys</a></li>
-                <li class="customer-only"><a href="wishlist.html">❤️ Wishlist</a></li>
+                <li class="customer-only"><a href="wishlist.html"><i data-lucide="heart" class="icon"></i> Wishlist</a></li>
                 <li><a href="cart.html" class="cart-icon">
-                    🛒 Cart
+                    <i data-lucide="shopping-bag" class="icon"></i> Cart
                     <span class="cart-badge" id="cartBadge">0</span>
                 </a></li>
-                <li class="customer-only"><a href="orders.html">📦 My Orders</a></li>
+                <li class="customer-only"><a href="orders.html"><i data-lucide="package" class="icon"></i> My Orders</a></li>
                 <li><a href="about.html">About Us</a></li>
                 
                 <!-- Guest state - dynamically switched by JavaScript -->
@@ -47,10 +52,10 @@
                 
                 <!-- Logged-in state - hidden by default -->
                 <li class="user-only" style="display: none;">
-                    <a href="pages-customer/customer-profile.html" id="userGreeting">👤 Member</a>
+                    <a href="pages-customer/customer-profile.html" id="userGreeting"><i data-lucide="user" class="icon"></i> Member</a>
                 </li>
                 <li class="user-only" style="display: none;">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -59,13 +64,13 @@
     <!-- Main Content -->
     <div class="container">
         <!-- Welcome Banner -->
-        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 4rem 2rem;">
-            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Welcome to Smile & Sunshine 🎉</h1>
-            <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">
+        <div class="hero">
+            <h1>Welcome to Smile &amp; Sunshine <i data-lucide="party-popper" class="icon"></i></h1>
+            <p>
                 The best toy store to bring joy and smiles to your children!
             </p>
-            <a href="toys.html" class="btn btn-warning" style="font-size: 1.2rem; padding: 1rem 2rem;">
-                🧸 Start Browsing Toys
+            <a href="toys.html" class="btn btn-primary btn-lg">
+                <i data-lucide="baby" class="icon"></i> Start Browsing Toys
             </a>
         </div>
 
@@ -73,8 +78,8 @@
         <h2 class="page-title">Quick Actions</h2>
         <div class="grid grid-4">
             <div class="card" style="text-align: center;">
-                <div style="font-size: 4rem; margin-bottom: 1rem;">🧸</div>
-                <h3 style="color: #667eea; margin-bottom: 1rem;">Browse Toys</h3>
+                <div class="feature-icon"><i data-lucide="baby" class="icon"></i> </div>
+                <h3 style="color: #ea580c; margin-bottom: 1rem;">Browse Toys</h3>
                 <p style="color: #666; margin-bottom: 1.5rem;">
                     Explore our selected toy collections with a wide variety of choices
                 </p>
@@ -82,8 +87,8 @@
             </div>
 
             <div class="card" style="text-align: center;">
-                <div style="font-size: 4rem; margin-bottom: 1rem;">🎨</div>
-                <h3 style="color: #667eea; margin-bottom: 1rem;">Custom Toys</h3>
+                <div class="feature-icon"><i data-lucide="palette" class="icon"></i> </div>
+                <h3 style="color: #ea580c; margin-bottom: 1rem;">Custom Toys</h3>
                 <p style="color: #666; margin-bottom: 1.5rem;">
                     Create unique personalized toys and turn creativity into reality
                 </p>
@@ -94,8 +99,8 @@
             </div>
 
             <div class="card" style="text-align: center;">
-                <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
-                <h3 style="color: #667eea; margin-bottom: 1rem;">Cart</h3>
+                <div class="feature-icon"><i data-lucide="shopping-bag" class="icon"></i> </div>
+                <h3 style="color: #ea580c; margin-bottom: 1rem;">Cart</h3>
                 <p style="color: #666; margin-bottom: 1.5rem;">
                     Check your selected items and adjust quantities anytime
                 </p>
@@ -103,8 +108,8 @@
             </div>
 
             <div class="card" style="text-align: center;">
-                <div style="font-size: 4rem; margin-bottom: 1rem;">👤</div>
-                <h3 style="color: #667eea; margin-bottom: 1rem;">Profile</h3>
+                <div class="feature-icon"><i data-lucide="user" class="icon"></i> </div>
+                <h3 style="color: #ea580c; margin-bottom: 1rem;">Profile</h3>
                 <p style="color: #666; margin-bottom: 1.5rem;">
                     Manage your personal information, address and account settings
                 </p>
@@ -120,19 +125,19 @@
             <h2 class="card-header">About Smile & Sunshine</h2>
             <div class="grid grid-2">
                 <div>
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Our Mission</h3>
+                    <h3 style="color: #ea580c; margin-bottom: 1rem;">Our Mission</h3>
                     <p style="color: #666; line-height: 1.8;">
                         Smile & Sunshine is committed to providing every family with high-quality and safe toys.
                         We believe every child deserves a happy childhood, and toys are important companions as they grow.
                     </p>
                 </div>
                 <div>
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Why Choose Us?</h3>
+                    <h3 style="color: #ea580c; margin-bottom: 1rem;">Why Choose Us?</h3>
                     <ul style="color: #666; line-height: 2;">
-                        <li>✓ Carefully selected quality toy brands</li>
-                        <li>✓ Safety certifications</li>
-                        <li>✓ Fast delivery service</li>
-                        <li>✓ Reliable after-sales support</li>
+                        <li><i data-lucide="circle-check" class="icon"></i> Carefully selected quality toy brands</li>
+                        <li><i data-lucide="circle-check" class="icon"></i> Safety certifications</li>
+                        <li><i data-lucide="circle-check" class="icon"></i> Fast delivery service</li>
+                        <li><i data-lucide="circle-check" class="icon"></i> Reliable after-sales support</li>
                     </ul>
                 </div>
             </div>
@@ -155,5 +160,8 @@
     <script src="js/orders.js"></script>
     <script src="js/app.js"></script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

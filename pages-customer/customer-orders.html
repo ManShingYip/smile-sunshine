@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>My Orders - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
     <!-- Navbar - customer version -->
@@ -34,7 +39,7 @@
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../toys.html">Browse Toys</a></li>
                 <li><a href="../cart.html" class="cart-icon">
-                    🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+                    <i data-lucide="shopping-bag" class="icon"></i> Cart <span class="cart-badge" id="cartBadge">0</span>
                 </a></li>
                 <li><a href="customer-home.html">Member Center</a></li>
                 <li><a href="customer-orders.html" class="active">My Orders</a></li>
@@ -42,10 +47,10 @@
                 
                 <!-- User info (shown after login) -->
                 <li class="user-only">
-                    <a href="customer-profile.html" id="userGreeting">👤 Member</a>
+                    <a href="customer-profile.html" id="userGreeting"><i data-lucide="user" class="icon"></i> Member</a>
                 </li>
                 <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -53,7 +58,7 @@
 
     <!-- Main content -->
     <div class="container">
-        <h1 class="page-title">📦 My Orders</h1>
+        <h1 class="page-title"><i data-lucide="package" class="icon"></i> My Orders</h1>
 
         <div class="alert alert-info">
             Here you can see all your order records. Click an order to view details and tracking status.
@@ -101,38 +106,38 @@
 
                 <!-- Order status timeline -->
                 <div class="order-timeline">
-                    <h4>📍 Order Tracking</h4>
+                    <h4><i data-lucide="map-pin" class="icon"></i> Order Tracking</h4>
                     <div class="timeline">
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✓</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Order Submitted</div>
                                 <div class="timeline-time">2025-11-29 14:30</div>
                             </div>
                         </div>
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Order Confirmed</div>
                                 <div class="timeline-time">2025-11-29 15:00</div>
                             </div>
                         </div>
                         <div class="timeline-item active">
-                            <div class="timeline-marker">⏳</div>
+                            <div class="timeline-marker"><i data-lucide="hourglass" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Processing</div>
                                 <div class="timeline-time">2025-11-29 16:00</div>
                             </div>
                         </div>
                         <div class="timeline-item pending">
-                            <div class="timeline-marker">📦</div>
+                            <div class="timeline-marker"><i data-lucide="package" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Shipping</div>
                                 <div class="timeline-time">To be updated</div>
                             </div>
                         </div>
                         <div class="timeline-item pending">
-                            <div class="timeline-marker">🎁</div>
+                            <div class="timeline-marker"><i data-lucide="gift" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Delivered</div>
                                 <div class="timeline-time">Estimated 2025-12-01</div>
@@ -177,38 +182,38 @@
                 </div>
 
                 <div class="order-timeline">
-                    <h4>📍 Order Tracking</h4>
+                    <h4><i data-lucide="map-pin" class="icon"></i> Order Tracking</h4>
                     <div class="timeline">
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Order Submitted</div>
                                 <div class="timeline-time">2025-11-20 10:15</div>
                             </div>
                         </div>
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Order Confirmed</div>
                                 <div class="timeline-time">2025-11-20 11:00</div>
                             </div>
                         </div>
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Processing</div>
                                 <div class="timeline-time">2025-11-20 14:00</div>
                             </div>
                         </div>
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Shipping</div>
                                 <div class="timeline-time">2025-11-21 09:00</div>
                             </div>
                         </div>
                         <div class="timeline-item completed">
-                            <div class="timeline-marker">✅</div>
+                            <div class="timeline-marker"><i data-lucide="circle-check" class="icon"></i> </div>
                             <div class="timeline-content">
                                 <div class="timeline-title">Delivered</div>
                                 <div class="timeline-time">2025-11-22 15:30</div>
@@ -229,7 +234,7 @@
         <div id="emptyOrders" style="display: none;">
             <div class="card">
                 <div class="empty-state">
-                    <h3>📦 You do not have any orders yet</h3>
+                    <h3><i data-lucide="package" class="icon"></i> You do not have any orders yet</h3>
                     <p>Go pick some toys you like!</p>
                     <a href="../toys.html" class="btn btn-primary">Start shopping</a>
                 </div>
@@ -315,5 +320,8 @@
     <script src="../js/orders.js"></script>
     <script src="../js/app.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

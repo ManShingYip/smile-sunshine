@@ -35,7 +35,7 @@
 .rating-score {
     font-size: 3rem;
     font-weight: 700;
-    color: #f39c12;
+    color: #d97706;
 }
 
 .rating-score .score {
@@ -44,7 +44,7 @@
 
 .rating-score .max {
     font-size: 1.5rem;
-    color: #95a5a6;
+    color: #78716c;
 }
 
 .rating-stars {
@@ -53,7 +53,7 @@
 }
 
 .rating-count {
-    color: #7f8c8d;
+    color: #57534e;
     font-size: 0.9rem;
 }
 
@@ -71,7 +71,7 @@
 
 .star-label {
     min-width: 50px;
-    color: #7f8c8d;
+    color: #57534e;
     font-size: 0.9rem;
 }
 
@@ -85,14 +85,14 @@
 
 .bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #f39c12 0%, #f1c40f 100%);
+    background: linear-gradient(90deg, #d97706 0%, #f1c40f 100%);
     transition: width 0.3s;
 }
 
 .rating-bar .count {
     min-width: 40px;
     text-align: right;
-    color: #7f8c8d;
+    color: #57534e;
     font-size: 0.9rem;
 }
 
@@ -122,7 +122,7 @@
 }
 
 .form-group label .required {
-    color: #e74c3c;
+    color: #e11d48;
 }
 
 /* Star rating selector */
@@ -140,7 +140,7 @@
 
 .star-rating-input .star:hover,
 .star-rating-input .star.selected {
-    color: #f39c12;
+    color: #d97706;
 }
 
 .star-rating-input .star.selected {
@@ -168,23 +168,23 @@
 
 .form-group textarea:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: #0f766e;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
 }
 
 .char-count {
     text-align: right;
     font-size: 0.85rem;
-    color: #95a5a6;
+    color: #78716c;
     margin-top: 0.25rem;
 }
 
 .char-count.warning {
-    color: #f39c12;
+    color: #d97706;
 }
 
 .char-count.error {
-    color: #e74c3c;
+    color: #e11d48;
 }
 
 /* Form buttons */
@@ -196,7 +196,7 @@
 
 .btn-submit-review {
     padding: 0.75rem 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
     color: white;
     border: none;
     border-radius: 8px;
@@ -220,7 +220,7 @@
 .btn-cancel {
     padding: 0.75rem 2rem;
     background: white;
-    color: #7f8c8d;
+    color: #57534e;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 1rem;
@@ -230,7 +230,7 @@
 
 .btn-cancel:hover {
     background: #f8f9fa;
-    border-color: #95a5a6;
+    border-color: #78716c;
 }
 
 /* Reviews list */
@@ -267,7 +267,7 @@
 .user-avatar {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -284,14 +284,14 @@
     display: inline-block;
     margin-left: 0.5rem;
     padding: 0.15rem 0.5rem;
-    background: #27ae60;
+    background: #047857;
     color: white;
     font-size: 0.75rem;
     border-radius: 12px;
 }
 
 .review-date {
-    color: #95a5a6;
+    color: #78716c;
     font-size: 0.85rem;
     margin-top: 0.25rem;
 }
@@ -310,7 +310,7 @@
 }
 
 .review-rating .star.filled {
-    color: #f39c12;
+    color: #d97706;
 }
 
 /* Review content */
@@ -352,14 +352,14 @@
 
 .btn-helpful:hover {
     background: #e8f5e9;
-    border-color: #27ae60;
-    color: #27ae60;
+    border-color: #047857;
+    color: #047857;
 }
 
 .btn-unhelpful:hover {
     background: #ffebee;
-    border-color: #e74c3c;
-    color: #e74c3c;
+    border-color: #e11d48;
+    color: #e11d48;
 }
 
 .review-actions {
@@ -380,21 +380,21 @@
 
 .btn-edit-review:hover {
     background: #e3f2fd;
-    border-color: #3498db;
-    color: #3498db;
+    border-color: #0f766e;
+    color: #0f766e;
 }
 
 .btn-delete-review:hover {
     background: #ffebee;
-    border-color: #e74c3c;
-    color: #e74c3c;
+    border-color: #e11d48;
+    color: #e11d48;
 }
 
 /* No reviews state */
 .no-reviews {
     text-align: center;
     padding: 3rem 2rem;
-    color: #95a5a6;
+    color: #78716c;
 }
 
 .no-reviews p {
@@ -406,7 +406,7 @@
 .review-notice {
     padding: 1rem 1.5rem;
     background: #fff3cd;
-    border: 1px solid #ffc107;
+    border: 1px solid #d97706;
     border-radius: 8px;
     margin-bottom: 1.5rem;
     color: #856404;
@@ -414,13 +414,13 @@
 
 .review-notice.success {
     background: #d4edda;
-    border-color: #28a745;
+    border-color: #059669;
     color: #155724;
 }
 
 .review-notice.error {
     background: #f8d7da;
-    border-color: #dc3545;
+    border-color: #e11d48;
     color: #721c24;
 }
 
@@ -503,7 +503,7 @@
 
 .modal-content .form-group textarea:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #ea580c;
 }
 
 .modal-content .rating-input {
@@ -520,7 +520,7 @@
 
 .modal-content .rating-input .star:hover,
 .modal-content .rating-input .star.selected {
-    color: #f39c12;
+    color: #d97706;
 }
 
 .modal-content .form-actions {
@@ -531,7 +531,7 @@
 }
 
 .modal-content .btn-cancel {
-    background: #95a5a6;
+    background: #78716c;
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -542,11 +542,11 @@
 }
 
 .modal-content .btn-cancel:hover {
-    background: #7f8c8d;
+    background: #57534e;
 }
 
 .modal-content .btn-primary {
-    background: #667eea;
+    background: #ea580c;
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -557,12 +557,12 @@
 }
 
 .modal-content .btn-primary:hover {
-    background: #5568d3;
+    background: #c2410c;
 }
 
 /* Required field indicator */
 .modal-content label span {
-    color: #e74c3c;
+    color: #e11d48;
 }
 
 /* Responsive design */
@@ -602,7 +602,7 @@
 .reviews-loading {
     text-align: center;
     padding: 2rem;
-    color: #95a5a6;
+    color: #78716c;
 }
 
 .reviews-loading:after {

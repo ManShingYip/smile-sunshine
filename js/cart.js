@@ -79,12 +79,12 @@ function addToCart(toyId, quantity = 1) {
             updateCartBadge();
         }
         
-        showToast('✅ Added to cart', 'success');
-        console.log('✅ Added to cart:', toy.name, 'x', quantity);
+        showToast(' Added to cart', 'success');
+        console.log(' Added to cart:', toy.name, 'x', quantity);
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to add to cart:', error);
+        console.error(' Failed to add to cart:', error);
         showToast('Failed to add to cart', 'error');
         return false;
     }
@@ -133,11 +133,11 @@ function updateCartQuantity(toyId, newQuantity) {
             updateCartBadge();
         }
         
-        console.log('✅ Updated quantity:', toy.name, '→', newQuantity);
+        console.log(' Updated quantity:', toy.name, '→', newQuantity);
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to update quantity:', error);
+        console.error(' Failed to update quantity:', error);
         showToast('Update failed', 'error');
         return false;
     }
@@ -168,11 +168,11 @@ function removeFromCart(toyId) {
         }
         
         showToast('Item removed', 'success');
-        console.log('✅ Removed item:', toyId);
+        console.log(' Removed item:', toyId);
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to remove item:', error);
+        console.error(' Failed to remove item:', error);
         showToast('Remove failed', 'error');
         return false;
     }
@@ -192,11 +192,11 @@ function clearCart() {
         }
         
         showToast('Cart has been cleared', 'success');
-        console.log('✅ Cart cleared');
+        console.log(' Cart cleared');
         return true;
         
     } catch (error) {
-        console.error('❌ Failed to clear cart:', error);
+        console.error(' Failed to clear cart:', error);
         showToast('Clear failed', 'error');
         return false;
     }
@@ -271,20 +271,17 @@ function validateCart() {
         if (!item.toy) {
             issues.push({
                 toyId: item.toyId,
-                issue: 'Product does not exist'
-            });
+                issue: 'Product does not exist'});
         } else if (item.toy.stock === 0) {
             issues.push({
                 toyId: item.toyId,
                 toyName: item.toy.name,
-                issue: 'Product is sold out'
-            });
+                issue: 'Product is sold out'});
         } else if (item.quantity > item.toy.stock) {
             issues.push({
                 toyId: item.toyId,
                 toyName: item.toy.name,
-                issue: `Insufficient stock (only ${item.toy.stock} left)`
-            });
+                issue: `Insufficient stock (only ${item.toy.stock} left)`});
         }
     });
     
@@ -304,20 +301,18 @@ function renderCartList(containerId = 'cartItemsList') {
     const $container = $(`#${containerId}`);
     
     if (!$container.length) {
-        console.error('❌ Container not found:', containerId);
+        console.error(' Container not found:', containerId);
         return;
     }
     
     const cart = getCartDetails();
     
     if (cart.length === 0) {
-        $container.html(`
-            <div class="alert alert-info" style="text-align: center; padding: 2rem;">
-                <h3>🛒 Your cart is empty</h3>
+        $container.html(`<div class="alert alert-info" style="text-align: center; padding: 2rem;">
+                <h3> Your cart is empty</h3>
                 <p>Go pick your favorite toys now!</p>
                 <a href="toys.html" class="btn btn-primary">Browse toys</a>
-            </div>
-        `);
+            </div>`);
         return;
     }
     
@@ -328,8 +323,7 @@ function renderCartList(containerId = 'cartItemsList') {
         // Comment removed
         const imagePath = getToyImage ? getToyImage(toy) : (toy.image || 'image/placeholder/toy-placeholder.jpg');
         
-        html += `
-            <div class="cart-item card" data-toy-id="${item.toyId}">
+        html += `<div class="cart-item card" data-toy-id="${item.toyId}">
                 <div class="cart-item-image">
                     <img src="${imagePath}" alt="${toy.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" onerror="this.src='image/placeholder/toy-placeholder.jpg'">
                 </div>
@@ -342,11 +336,7 @@ function renderCartList(containerId = 'cartItemsList') {
                     <label>Quantity:</label>
                     <div class="quantity-controls">
                         <button class="btn btn-sm decrease-qty" data-toy-id="${item.toyId}">-</button>
-                        <input type="number" class="quantity-input" 
-                               value="${item.quantity}" 
-                               min="1" 
-                               max="${toy.stock}" 
-                               data-toy-id="${item.toyId}">
+                        <input type="number" class="quantity-input"value="${item.quantity}"min="1"max="${toy.stock}"data-toy-id="${item.toyId}">
                         <button class="btn btn-sm increase-qty" data-toy-id="${item.toyId}">+</button>
                     </div>
                     <small>Stock: ${toy.stock}</small>
@@ -356,11 +346,10 @@ function renderCartList(containerId = 'cartItemsList') {
                 </div>
                 <div class="cart-item-actions">
                     <button class="btn btn-danger btn-sm remove-item" data-toy-id="${item.toyId}">
-                        🗑️ Remove
+                         Remove
                     </button>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     html += '</div>';
@@ -385,8 +374,7 @@ function updateCartSummary() {
         if (cart.length === 0) {
             html = '<p style="color: #999;">Your cart is empty</p>';
         } else {
-            html = `
-                <div class="summary-row">
+            html = `<div class="summary-row">
                     <span>Subtotal:</span>
                     <span>${formatPrice(total.subtotal)}</span>
                 </div>
@@ -397,14 +385,13 @@ function updateCartSummary() {
                 <div class="summary-row total">
                     <strong>Total:</strong>
                     <strong>${formatPrice(total.total)}</strong>
-                </div>
-            `;
+                </div>`;
             
             // Free shipping hint
             if (total.subtotal > 0 && total.subtotal < 500) {
                 const remaining = 500 - total.subtotal;
                 html += `<div style="margin-top: 1rem; padding: 0.5rem; background: #fff3cd; border-radius: 8px;">
-                    <small>💡 Spend ${formatPrice(remaining)} more to get free shipping!</small>
+                    <small> Spend ${formatPrice(remaining)} more to get free shipping!</small>
                 </div>`;
             }
         }
@@ -518,7 +505,7 @@ function initCartPage() {
             // Check if logged in
             const currentUser = StorageManager.getCurrentUser();
             if (!currentUser) {
-                alert('⚠️ Please log in before shopping!');
+                alert(' Please log in before shopping!');
                 window.location.href = 'login.html';
                 return;
             }
@@ -566,7 +553,7 @@ function initCartPage() {
             window.location.href = 'checkout.html';
         });
     }    
-    console.log('✅ Cart page initialized');
+    console.log(' Cart page initialized');
 }
 
 // ========== Auto initialization ==========
@@ -578,5 +565,5 @@ $(document).ready(function() {
         initCartPage();
     }
     
-    console.log('🛒 Cart.js loaded');
+    console.log(' Cart.js loaded');
 });

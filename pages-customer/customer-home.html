@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Member Home - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
     <!-- Navbar - customer version -->
@@ -34,7 +39,7 @@
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../toys.html">Browse Toys</a></li>
                 <li><a href="../cart.html" class="cart-icon">
-                    🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+                    <i data-lucide="shopping-bag" class="icon"></i> Cart <span class="cart-badge" id="cartBadge">0</span>
                 </a></li>
                 <li><a href="customer-home.html" class="active">Member Center</a></li>
                 <li><a href="customer-orders.html">My Orders</a></li>
@@ -42,10 +47,10 @@
                 
                 <!-- User info (shown after login) -->
                 <li class="user-only">
-                    <a href="customer-profile.html" id="userGreeting">👤 Member</a>
+                    <a href="customer-profile.html" id="userGreeting"><i data-lucide="user" class="icon"></i> Member</a>
                 </li>
                 <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -53,7 +58,7 @@
 
     <!-- Main content -->
     <div class="container">
-        <h1 class="page-title">🏠 Member Home</h1>
+        <h1 class="page-title"><i data-lucide="house" class="icon"></i> Member Home</h1>
 
         <!-- Welcome message -->
         <div class="alert alert-success">
@@ -63,25 +68,25 @@
         <!-- Quick actions -->
         <div class="grid grid-4">
             <div class="card">
-                <h3 class="card-header">🧸 Browse Toys</h3>
+                <h3 class="card-header"><i data-lucide="baby" class="icon"></i> Browse Toys</h3>
                 <p>View our toy collection</p>
                 <a href="../toys.html" class="btn btn-primary">Go to toys</a>
             </div>
 
             <div class="card">
-                <h3 class="card-header">💖 My Wishlist</h3>
+                <h3 class="card-header"><i data-lucide="heart" class="icon"></i> My Wishlist</h3>
                 <p>See the toys you saved</p>
                 <a href="customer-wishlist.html" class="btn btn-primary">View wishlist</a>
             </div>
 
             <div class="card">
-                <h3 class="card-header">🛒 Cart</h3>
+                <h3 class="card-header"><i data-lucide="shopping-bag" class="icon"></i> Cart</h3>
                 <p>See what is in your cart</p>
                 <a href="../cart.html" class="btn btn-primary">View cart</a>
             </div>
 
             <div class="card">
-                <h3 class="card-header">📦 My Orders</h3>
+                <h3 class="card-header"><i data-lucide="package" class="icon"></i> My Orders</h3>
                 <p>Check your order history</p>
                 <a href="customer-orders.html" class="btn btn-primary">Order history</a>
             </div>
@@ -89,7 +94,7 @@
 
         <!-- Recent orders -->
         <div class="card">
-            <h2 class="card-header">📦 Recent Orders</h2>
+            <h2 class="card-header"><i data-lucide="package" class="icon"></i> Recent Orders</h2>
             <div id="recentOrders">
                 <!-- JavaScript will dynamically show the latest 3 orders -->
             </div>
@@ -97,7 +102,7 @@
 
         <!-- Wishlist preview -->
         <div class="card">
-            <h2 class="card-header">💖 Wishlist Preview</h2>
+            <h2 class="card-header"><i data-lucide="heart" class="icon"></i> Wishlist Preview</h2>
             <div id="wishlistPreview">
                 <!-- JavaScript will dynamically show the first 4 wishlist items -->
             </div>
@@ -120,5 +125,8 @@
     <script src="../js/orders.js"></script>
     <script src="../js/app.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

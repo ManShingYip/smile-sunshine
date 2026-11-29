@@ -15,7 +15,7 @@ const StorageManager = {
         CURRENT_USER: 'smileSunshine_currentUser', // Currently logged-in user
         TOYS: 'smileSunshine_toys',             // Toy data
         CART: 'smileSunshine_cart',             // Shopping cart
-        ORDERS: 'smileSunshine_orders'          // All orders
+        ORDERS: 'smileSunshine_orders'// All orders
     },
     
     // ========== General methods ==========
@@ -236,7 +236,7 @@ const StorageManager = {
         }
     },
     
-    // ========== Inventory management methods ========== ⭐ New
+    // ========== Inventory management methods ==========  New
     
     /**
      * Check whether a single product has enough stock
@@ -320,7 +320,7 @@ const StorageManager = {
         // Record stock change
         this.addStockRecord(toyId, -quantity, reason, oldStock, toy.stock);
         
-        console.log(`✅ Stock deduction successful: ${toy.name} (${oldStock} → ${toy.stock})`);
+        console.log(` Stock deduction successful: ${toy.name} (${oldStock} → ${toy.stock})`);
         
         return { 
             success: true, 
@@ -355,7 +355,7 @@ const StorageManager = {
         // Record stock change
         this.addStockRecord(toyId, quantity, reason, oldStock, toy.stock);
         
-        console.log(`✅ Stock restore successful: ${toy.name} (${oldStock} → ${toy.stock})`);
+        console.log(` Stock restore successful: ${toy.name} (${oldStock} → ${toy.stock})`);
         
         return { 
             success: true, 
@@ -399,7 +399,7 @@ const StorageManager = {
         // Record stock change
         this.addStockRecord(toyId, change, reason, oldStock, newStock);
         
-        console.log(`✅ Stock adjustment successful: ${toy.name} (${oldStock} → ${newStock})`);
+        console.log(` Stock adjustment successful: ${toy.name} (${oldStock} → ${newStock})`);
         
         return { 
             success: true, 
@@ -538,10 +538,10 @@ const StorageManager = {
             const cartJSON = localStorage.getItem(cartKey);
             const cart = cartJSON ? JSON.parse(cartJSON) : [];
             
-            console.log(`🛒 Load cart [${currentUser ? currentUser.username || currentUser.name : 'Guest'}]:`, cart.length, 'item(s)');
+            console.log(` Load cart [${currentUser ? currentUser.username || currentUser.name : 'Guest'}]:`, cart.length, 'item(s)');
             return cart;
         } catch (error) {
-            console.error('❌ Failed to load cart:', error);
+            console.error(' Failed to load cart:', error);
             return [];
         }
     },
@@ -558,10 +558,10 @@ const StorageManager = {
             // Guests write to the guest cart key (merged on login).
             const cartKey = `${this.KEYS.CART}_${currentUser ? currentUser.id : 'guest'}`;
             localStorage.setItem(cartKey, JSON.stringify(cartItems));
-            console.log(`💾 Save cart [${currentUser ? currentUser.username || currentUser.name : 'Guest'}]:`, cartItems.length, 'item(s)');
+            console.log(` Save cart [${currentUser ? currentUser.username || currentUser.name : 'Guest'}]:`, cartItems.length, 'item(s)');
             return true;
         } catch (error) {
-            console.error('❌ Failed to save cart:', error);
+            console.error(' Failed to save cart:', error);
             return false;
         }
     },
@@ -601,7 +601,7 @@ const StorageManager = {
             localStorage.removeItem(guestKey);
             return true;
         } catch (error) {
-            console.error('❌ Failed to merge guest cart:', error);
+            console.error(' Failed to merge guest cart:', error);
             return false;
         }
     },
@@ -768,14 +768,14 @@ const StorageManager = {
     
     /**
      * Clear all data (reset system)
-     * ⚠️ Dangerous operation: will delete all LocalStorage data
+     *  Dangerous operation: will delete all LocalStorage data
      */
     clearAll: function() {
-        if (confirm('⚠️ Warning: This operation will delete all data, including users, toys, orders, etc. Are you sure you want to continue?')) {
+        if (confirm(' Warning: This operation will delete all data, including users, toys, orders, etc. Are you sure you want to continue?')) {
             Object.values(this.KEYS).forEach(key => {
                 localStorage.removeItem(key);
             });
-            console.log('✅ All data has been cleared');
+            console.log(' All data has been cleared');
             return true;
         }
         return false;
@@ -805,7 +805,7 @@ const StorageManager = {
             if (data.users) this.setUsers(data.users);
             if (data.toys) this.setToys(data.toys);
             if (data.orders) this.setAllOrders(data.orders);
-            console.log('✅ Data import successful');
+            console.log(' Data import successful');
             return true;
         } catch (error) {
             console.error('Failed to import data:', error);
@@ -837,5 +837,5 @@ const StorageManager = {
 };
 
 // ========== Initialization message ==========
-console.log('💾 Storage.js loaded');
-console.log('📊 Storage usage info:', StorageManager.getStorageInfo());
+console.log(' Storage.js loaded');
+console.log(' Storage usage info:', StorageManager.getStorageInfo());

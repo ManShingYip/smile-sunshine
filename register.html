@@ -14,6 +14,10 @@
     <title>Register -Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/validation-enhanced.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation bar -->
@@ -40,7 +44,7 @@
     <!-- Main Content -->
     <div class="container">
         <div class="card" style="max-width: 700px; margin: 3rem auto;">
-            <h1 class="card-header">📝 Member Registration</h1>
+            <h1 class="card-header"><i data-lucide="notebook-pen" class="icon"></i> Member Registration</h1>
             
             <!-- User type selection -->
             <div class="alert alert-info">
@@ -65,7 +69,7 @@
                     <label for="registerName">Name *</label>
                     <input type="text" id="registerName" name="name" class="form-control" required>
                     <small class="form-help text-muted">
-                        ℹ️ 2-50 characters, only Chinese/English letters, spaces, dot (.), and hyphen (-)
+                        <i data-lucide="info" class="icon"></i> 2-50 characters, only Chinese/English letters, spaces, dot (.), and hyphen (-)
                     </small>
                     <div class="validation-feedback"></div>
                 </div>
@@ -74,7 +78,7 @@
                     <label for="registerEmail">Email *</label>
                     <input type="email" id="registerEmail" name="email" class="form-control" required>
                     <small class="form-help text-muted">
-                        ℹ️ Please enter a valid email address (e.g. name@example.com), up to 100 characters
+                        <i data-lucide="info" class="icon"></i> Please enter a valid email address (e.g. name@example.com), up to 100 characters
                     </small>
                     <div class="validation-feedback"></div>
                 </div>
@@ -84,7 +88,7 @@
                     <input type="password" id="registerPassword" name="password" 
                            class="form-control" required minlength="6">
                     <small class="form-help text-muted">
-                        ℹ️ At least 6 characters; including upper and lower case letters, numbers, and symbols is recommended for better security
+                        <i data-lucide="info" class="icon"></i> At least 6 characters; including upper and lower case letters, numbers, and symbols is recommended for better security
                     </small>
                     <div class="validation-feedback"></div>
                     <div id="passwordStrengthBar" style="margin-top: 0.5rem; display: none;">
@@ -100,7 +104,7 @@
                     <input type="password" id="registerConfirmPassword" name="passwordConfirm" 
                            class="form-control" required>
                     <small class="form-help text-muted">
-                        ℹ️ Please enter the password again; it must match the password above exactly
+                        <i data-lucide="info" class="icon"></i> Please enter the password again; it must match the password above exactly
                     </small>
                     <div class="validation-feedback"></div>
                 </div>
@@ -112,7 +116,7 @@
                         <input type="tel" id="registerPhone" name="phone" class="form-control" 
                                placeholder="8 digits" maxlength="8" pattern="[0-9]{8}">
                         <small class="form-help text-muted">
-                            ℹ️ Please enter an 8-digit Hong Kong phone number that does not start with 0 or 1
+                            <i data-lucide="info" class="icon"></i> Please enter an 8-digit Hong Kong phone number that does not start with 0 or 1
                         </small>
                         <div class="validation-feedback"></div>
                     </div>
@@ -122,7 +126,7 @@
                         <textarea id="registerAddress" name="address" class="form-control" rows="3" 
                                   placeholder="Please enter your full shipping address"></textarea>
                         <small class="form-help text-muted">
-                            ℹ️ Please enter a complete shipping address (at least 10 characters, up to 200 characters)
+                            <i data-lucide="info" class="icon"></i> Please enter a complete shipping address (at least 10 characters, up to 200 characters)
                         </small>
                         <div class="validation-feedback"></div>
                     </div>
@@ -130,12 +134,12 @@
 
                 <!-- Sales-only fields - hidden by default -->
                 <div class="form-group" id="salesKeyGroup" style="display: none;">
-                    <label for="registerSalesKey">🔑 Sales verification key *</label>
+                    <label for="registerSalesKey"><i data-lucide="key" class="icon"></i> Sales verification key *</label>
                     <input type="password" id="registerSalesKey" name="salesKey" class="form-control" 
                            placeholder="Please enter the sales key provided by the company">
                     <small class="form-help text-muted">
-                        ℹ️ Please enter the sales verification key provided by the company (case-sensitive)<br>
-                        ℹ️ This key is for internal sales staff only. Employee ID will be generated automatically.
+                        <i data-lucide="info" class="icon"></i> Please enter the sales verification key provided by the company (case-sensitive)<br>
+                        <i data-lucide="info" class="icon"></i> This key is for internal sales staff only. Employee ID will be generated automatically.
                     </small>
                     <div class="validation-feedback"></div>
                 </div>
@@ -147,9 +151,9 @@
                                style="margin-top: 0.25rem; margin-right: 0.5rem;">
                         <span>
                             I have read and agree to the 
-                            <a href="terms.html" target="_blank" style="color: #667eea;">Terms of Use</a> 
+                            <a href="terms.html" target="_blank" style="color: #ea580c;">Terms of Use</a> 
                             and 
-                            <a href="privacy.html" target="_blank" style="color: #667eea;">Privacy Policy</a> *
+                            <a href="privacy.html" target="_blank" style="color: #ea580c;">Privacy Policy</a> *
                         </span>
                     </label>
                 </div>
@@ -182,341 +186,345 @@
     
     <!-- Register page logic -->
     <script>
-    $(document).ready(function() {
-        console.log('📝 Register page loaded');
-        
-        // ========== Role switch ==========
-        $('input[name="role"]').on('change', function() {
-            const role = $(this).val();
-            
-            if (role === 'customer') {
-                $('#customerFieldsGroup').show();
-                $('#salesKeyGroup').hide();
-                $('#registerBtnText').text('Register customer account');
-                
-                // Required for customer
-                $('#registerPhone, #registerAddress').attr('required', true);
-                $('#registerSalesKey').attr('required', false);
-                
-            } else if (role === 'sales') {
-                $('#customerFieldsGroup').hide();
-                $('#salesKeyGroup').show();
-                $('#registerBtnText').text('Register sales account');
-                
-                // Required for sales
-                $('#registerPhone, #registerAddress').attr('required', false);
-                $('#registerSalesKey').attr('required', true);
-            }
-        });
-        
-        // ========== Real-time validation ==========
-        
-        // Name validation - strict mode
-        $('#registerName').on('blur', function() {
-            const result = ValidationRules.name.validate($(this).val());
-            showFieldValidation('registerName', result);
-        }).on('input', function() {
-            // Block invalid characters in real time
-            const name = $(this).val();
-            const validName = name.replace(/[^a-zA-Z\u4e00-\u9fa5\s.-]/g, '');
-            if (name !== validName) {
-                $(this).val(validName);
-            }
-        });
-        
-        // Email validation
-        $('#registerEmail').on('blur', function() {
-            const result = ValidationRules.email.validate($(this).val());
-            showFieldValidation('registerEmail', result);
-        });
-        
-        // Password validation + strength display
-        $('#registerPassword').on('input', function() {
-            const result = ValidationRules.password.validate($(this).val());
-            showFieldValidation('registerPassword', result);
-            
-            // Update password strength bar
-            if (result.strength) {
-                updatePasswordStrength(result.strength);
-            }
-        });
-        
-        // Confirm password validation
-        $('#registerConfirmPassword').on('input', function() {
-            const password = $('#registerPassword').val();
-            const result = ValidationRules.password.validateConfirm(password, $(this).val());
-            showFieldValidation('registerConfirmPassword', result);
-        });
-        
-        // Phone validation
-        $('#registerPhone').on('blur', function() {
-            if ($(this).is(':visible') && $(this).attr('required')) {
-                const result = ValidationRules.phone.validate($(this).val());
-                showFieldValidation('registerPhone', result);
-            }
-        });
-        
-        // Address validation
-        $('#registerAddress').on('blur', function() {
-            if ($(this).is(':visible') && $(this).attr('required')) {
-                const result = ValidationRules.address.validate($(this).val());
-                showFieldValidation('registerAddress', result);
-            }
-        });
-        
-        // Sales key validation
-        $('#registerSalesKey').on('blur', function() {
-            if ($(this).is(':visible') && $(this).attr('required')) {
-                const result = ValidationRules.salesKey.validate($(this).val());
-                showFieldValidation('registerSalesKey', result);
-            }
-        });
-        
-        // ========== Form submit ==========
-        $('#registerBtn').on('click', function() {
-            console.log('🚀 Start register process');
-            
-            // Clear previous errors
-            $('#registerError').hide().text('');
-            
-            // 1. Collect form data
-            const role = $('input[name="role"]:checked').val();
-            const name = $('#registerName').val().trim();
-            const email = $('#registerEmail').val().trim();
-            const password = $('#registerPassword').val();
-            const confirmPassword = $('#registerConfirmPassword').val();
-            const phone = $('#registerPhone').val().trim();
-            const address = $('#registerAddress').val().trim();
-            const salesKey = $('#registerSalesKey').val().trim();
-            const agreeTerms = $('#agreeTerms').is(':checked');
-            
-            // 2. Validate all fields
-            let isValid = true;
-            let errors = [];
-            
-            // Validate name
-            const nameResult = ValidationRules.name.validate(name);
-            if (!nameResult.isValid) {
-                isValid = false;
-                errors.push(nameResult.message);
-                showFieldValidation('registerName', nameResult);
-            }
-            
-            // Validate email
-            const emailResult = ValidationRules.email.validateWithDuplicateCheck(email);
-            if (!emailResult.isValid) {
-                isValid = false;
-                errors.push(emailResult.message);
-                showFieldValidation('registerEmail', emailResult);
-            } else {
-                // Clear any previous error state
-                showFieldValidation('registerEmail', emailResult);
-            }
-            
-            // Validate password
-            const passwordResult = ValidationRules.password.validate(password);
-            if (!passwordResult.isValid) {
-                isValid = false;
-                errors.push(passwordResult.message);
-                showFieldValidation('registerPassword', passwordResult);
-            }
-            
-            // Validate confirm password
-            const confirmResult = ValidationRules.password.validateConfirm(password, confirmPassword);
-            if (!confirmResult.isValid) {
-                isValid = false;
-                errors.push(confirmResult.message);
-                showFieldValidation('registerConfirmPassword', confirmResult);
-            }
-            
-            // Validate role-specific fields
-            if (role === 'customer') {
-                // Validate phone
-                const phoneResult = ValidationRules.phone.validate(phone);
-                if (!phoneResult.isValid) {
-                    isValid = false;
-                    errors.push(phoneResult.message);
-                    showFieldValidation('registerPhone', phoneResult);
-                }
-                
-                // Validate address
-                const addressResult = ValidationRules.address.validate(address);
-                if (!addressResult.isValid) {
-                    isValid = false;
-                    errors.push(addressResult.message);
-                    showFieldValidation('registerAddress', addressResult);
-                }
-            } else if (role === 'sales') {
-                // Validate sales key - must match exactly (case-sensitive)
-                const salesKeyResult = ValidationRules.salesKey.validate(salesKey);
-                if (!salesKeyResult.isValid) {
-                    isValid = false;
-                    errors.push(salesKeyResult.message);
-                    showFieldValidation('registerSalesKey', salesKeyResult);
-                } else {
-                    // ℹ️ Double check: ensure key is exactly correct
-                    if (salesKey !== 'SALES2024') {
-                        isValid = false;
-                        errors.push('⚠️ Sales key is incorrect! Please check the key (case-sensitive)');
-                        showFieldValidation('registerSalesKey', {
-                            isValid: false,
-                            message: '⚠️ Sales key incorrect (case-sensitive)'
-                        });
-                    }
-                }
-            }
-            
-            // Check agreement to terms - MUST be checked
-            if (!agreeTerms) {
-                isValid = false;
-                errors.push('❌ Please read and agree to the Terms of Use and Privacy Policy');
-            }
-            
-            // 3. If validation fails, show errors and stop
-            if (!isValid) {
-                $('#registerError').html(errors.join('<br>')).show();
-                $('html, body').animate({ scrollTop: 0 }, 300);
-                return;
-            }
-            
-            // 4. If validation passes, call auth.js register() for final validation and save
-            console.log('✅ Front-end validation passed, ready to register');
-            
-            // Directly call the register() function in auth.js
-            register();
-        });
-        
-        // ========== Helper functions ==========
-        
-        /**
-         * Show field validation result
-         */
-        function showFieldValidation(fieldId, result) {
-            const $field = $('#' + fieldId);
-            const $parent = $field.parent();
-            let $feedback = $parent.find('.validation-feedback');
-            
-            // If there is no feedback element, create one
-            if ($feedback.length === 0) {
-                $feedback = $('<small class="validation-feedback"></small>');
-                $field.after($feedback);
-            }
-            
-            // Remove old classes
-            $field.removeClass('is-valid is-invalid');
-            $feedback.removeClass('text-success text-danger');
-            
-            if (result.isValid) {
-                $field.addClass('is-valid');
-                $feedback.addClass('text-success').text(result.message).show();
-            } else {
-                $field.addClass('is-invalid');
-                $feedback.addClass('text-danger').text(result.message).show();
-            }
-        }
-        
-        /**
-         * Update password strength display
-         */
-        function updatePasswordStrength(strength) {
-            const $bar = $('#passwordStrengthBar');
-            const $indicator = $('#passwordStrengthIndicator');
-            const $text = $('#passwordStrengthText');
-            
-            // Show strength bar
-            $bar.show();
-            
-            // Set color and text based on strength
-            let color, width, text;
-            
-            if (strength === 1) {
-                color = '#e74c3c';
-                width = '33%';
-                text = 'Weak (improvement recommended)';
-            } else if (strength === 2) {
-                color = '#f39c12';
-                width = '66%';
-                text = 'Medium (acceptable)';
-            } else if (strength === 3) {
-                color = '#27ae60';
-                width = '100%';
-                text = 'Strong (very secure)';
-            } else {
-                $bar.hide();
-                return;
-            }
-            
-            $indicator.css({
-                'width': width,
-                'background-color': color
-            });
-            
-            $text.text('Password strength: ' + text).css('color', color);
-        }
-        
-        console.log('✅ Register page validation system ready');
-    });
-    </script>
+ $(document).ready(function() {
+ console.log(' Register page loaded');
+ 
+ // ========== Role switch ==========
+ $('input[name="role"]').on('change', function() {
+ const role = $(this).val();
+ 
+ if (role === 'customer') {
+ $('#customerFieldsGroup').show();
+ $('#salesKeyGroup').hide();
+ $('#registerBtnText').text('Register customer account');
+ 
+ // Required for customer
+ $('#registerPhone, #registerAddress').attr('required', true);
+ $('#registerSalesKey').attr('required', false);
+ 
+ } else if (role === 'sales') {
+ $('#customerFieldsGroup').hide();
+ $('#salesKeyGroup').show();
+ $('#registerBtnText').text('Register sales account');
+ 
+ // Required for sales
+ $('#registerPhone, #registerAddress').attr('required', false);
+ $('#registerSalesKey').attr('required', true);
+ }
+ });
+ 
+ // ========== Real-time validation ==========
+ 
+ // Name validation - strict mode
+ $('#registerName').on('blur', function() {
+ const result = ValidationRules.name.validate($(this).val());
+ showFieldValidation('registerName', result);
+ }).on('input', function() {
+ // Block invalid characters in real time
+ const name = $(this).val();
+ const validName = name.replace(/[^a-zA-Z\u4e00-\u9fa5\s.-]/g, '');
+ if (name !== validName) {
+ $(this).val(validName);
+ }
+ });
+ 
+ // Email validation
+ $('#registerEmail').on('blur', function() {
+ const result = ValidationRules.email.validate($(this).val());
+ showFieldValidation('registerEmail', result);
+ });
+ 
+ // Password validation + strength display
+ $('#registerPassword').on('input', function() {
+ const result = ValidationRules.password.validate($(this).val());
+ showFieldValidation('registerPassword', result);
+ 
+ // Update password strength bar
+ if (result.strength) {
+ updatePasswordStrength(result.strength);
+ }
+ });
+ 
+ // Confirm password validation
+ $('#registerConfirmPassword').on('input', function() {
+ const password = $('#registerPassword').val();
+ const result = ValidationRules.password.validateConfirm(password, $(this).val());
+ showFieldValidation('registerConfirmPassword', result);
+ });
+ 
+ // Phone validation
+ $('#registerPhone').on('blur', function() {
+ if ($(this).is(':visible') && $(this).attr('required')) {
+ const result = ValidationRules.phone.validate($(this).val());
+ showFieldValidation('registerPhone', result);
+ }
+ });
+ 
+ // Address validation
+ $('#registerAddress').on('blur', function() {
+ if ($(this).is(':visible') && $(this).attr('required')) {
+ const result = ValidationRules.address.validate($(this).val());
+ showFieldValidation('registerAddress', result);
+ }
+ });
+ 
+ // Sales key validation
+ $('#registerSalesKey').on('blur', function() {
+ if ($(this).is(':visible') && $(this).attr('required')) {
+ const result = ValidationRules.salesKey.validate($(this).val());
+ showFieldValidation('registerSalesKey', result);
+ }
+ });
+ 
+ // ========== Form submit ==========
+ $('#registerBtn').on('click', function() {
+ console.log(' Start register process');
+ 
+ // Clear previous errors
+ $('#registerError').hide().text('');
+ 
+ // 1. Collect form data
+ const role = $('input[name="role"]:checked').val();
+ const name = $('#registerName').val().trim();
+ const email = $('#registerEmail').val().trim();
+ const password = $('#registerPassword').val();
+ const confirmPassword = $('#registerConfirmPassword').val();
+ const phone = $('#registerPhone').val().trim();
+ const address = $('#registerAddress').val().trim();
+ const salesKey = $('#registerSalesKey').val().trim();
+ const agreeTerms = $('#agreeTerms').is(':checked');
+ 
+ // 2. Validate all fields
+ let isValid = true;
+ let errors = [];
+ 
+ // Validate name
+ const nameResult = ValidationRules.name.validate(name);
+ if (!nameResult.isValid) {
+ isValid = false;
+ errors.push(nameResult.message);
+ showFieldValidation('registerName', nameResult);
+ }
+ 
+ // Validate email
+ const emailResult = ValidationRules.email.validateWithDuplicateCheck(email);
+ if (!emailResult.isValid) {
+ isValid = false;
+ errors.push(emailResult.message);
+ showFieldValidation('registerEmail', emailResult);
+ } else {
+ // Clear any previous error state
+ showFieldValidation('registerEmail', emailResult);
+ }
+ 
+ // Validate password
+ const passwordResult = ValidationRules.password.validate(password);
+ if (!passwordResult.isValid) {
+ isValid = false;
+ errors.push(passwordResult.message);
+ showFieldValidation('registerPassword', passwordResult);
+ }
+ 
+ // Validate confirm password
+ const confirmResult = ValidationRules.password.validateConfirm(password, confirmPassword);
+ if (!confirmResult.isValid) {
+ isValid = false;
+ errors.push(confirmResult.message);
+ showFieldValidation('registerConfirmPassword', confirmResult);
+ }
+ 
+ // Validate role-specific fields
+ if (role === 'customer') {
+ // Validate phone
+ const phoneResult = ValidationRules.phone.validate(phone);
+ if (!phoneResult.isValid) {
+ isValid = false;
+ errors.push(phoneResult.message);
+ showFieldValidation('registerPhone', phoneResult);
+ }
+ 
+ // Validate address
+ const addressResult = ValidationRules.address.validate(address);
+ if (!addressResult.isValid) {
+ isValid = false;
+ errors.push(addressResult.message);
+ showFieldValidation('registerAddress', addressResult);
+ }
+ } else if (role === 'sales') {
+ // Validate sales key - must match exactly (case-sensitive)
+ const salesKeyResult = ValidationRules.salesKey.validate(salesKey);
+ if (!salesKeyResult.isValid) {
+ isValid = false;
+ errors.push(salesKeyResult.message);
+ showFieldValidation('registerSalesKey', salesKeyResult);
+ } else {
+ // Double check: ensure key is exactly correct
+ if (salesKey !== 'SALES2024') {
+ isValid = false;
+ errors.push(' Sales key is incorrect! Please check the key (case-sensitive)');
+ showFieldValidation('registerSalesKey', {
+ isValid: false,
+ message: ' Sales key incorrect (case-sensitive)'
+ });
+ }
+ }
+ }
+ 
+ // Check agreement to terms - MUST be checked
+ if (!agreeTerms) {
+ isValid = false;
+ errors.push(' Please read and agree to the Terms of Use and Privacy Policy');
+ }
+ 
+ // 3. If validation fails, show errors and stop
+ if (!isValid) {
+ $('#registerError').html(errors.join('<br>')).show();
+ $('html, body').animate({ scrollTop: 0 }, 300);
+ return;
+ }
+ 
+ // 4. If validation passes, call auth.js register() for final validation and save
+ console.log(' Front-end validation passed, ready to register');
+ 
+ // Directly call the register() function in auth.js
+ register();
+ });
+ 
+ // ========== Helper functions ==========
+ 
+ /**
+ * Show field validation result
+ */
+ function showFieldValidation(fieldId, result) {
+ const $field = $('#' + fieldId);
+ const $parent = $field.parent();
+ let $feedback = $parent.find('.validation-feedback');
+ 
+ // If there is no feedback element, create one
+ if ($feedback.length === 0) {
+ $feedback = $('<small class="validation-feedback"></small>');
+ $field.after($feedback);
+ }
+ 
+ // Remove old classes
+ $field.removeClass('is-valid is-invalid');
+ $feedback.removeClass('text-success text-danger');
+ 
+ if (result.isValid) {
+ $field.addClass('is-valid');
+ $feedback.addClass('text-success').text(result.message).show();
+ } else {
+ $field.addClass('is-invalid');
+ $feedback.addClass('text-danger').text(result.message).show();
+ }
+ }
+ 
+ /**
+ * Update password strength display
+ */
+ function updatePasswordStrength(strength) {
+ const $bar = $('#passwordStrengthBar');
+ const $indicator = $('#passwordStrengthIndicator');
+ const $text = $('#passwordStrengthText');
+ 
+ // Show strength bar
+ $bar.show();
+ 
+ // Set color and text based on strength
+ let color, width, text;
+ 
+ if (strength === 1) {
+ color = '#e11d48';
+ width = '33%';
+ text = 'Weak (improvement recommended)';
+ } else if (strength === 2) {
+ color = '#d97706';
+ width = '66%';
+ text = 'Medium (acceptable)';
+ } else if (strength === 3) {
+ color = '#047857';
+ width = '100%';
+ text = 'Strong (very secure)';
+ } else {
+ $bar.hide();
+ return;
+ }
+ 
+ $indicator.css({
+ 'width': width,
+ 'background-color': color
+ });
+ 
+ $text.text('Password strength: ' + text).css('color', color);
+ }
+ 
+ console.log(' Register page validation system ready');
+ });
+ </script>
     
+    <link rel="stylesheet" href="css/theme.css">
     <style>
-        /* Validation styles */
-        .form-control.is-valid {
-            border-color: #27ae60;
-        }
-        
-        .form-control.is-invalid {
-            border-color: #e74c3c;
-        }
-        
-        .validation-feedback {
-            display: block;
-            margin-top: 0.25rem;
-            font-size: 0.875rem;
-        }
-        
-        .validation-feedback.text-success {
-            color: #27ae60;
-        }
-        
-        .validation-feedback.text-danger {
-            color: #e74c3c;
-        }
-        
-        /* Form hint styles */
-        .form-help {
-            display: block;
-            margin-top: 0.25rem;
-            font-size: 0.875rem;
-            line-height: 1.4;
-        }
-        
-        /* Password strength bar styles */
-        #passwordStrengthBar {
-            margin-top: 0.5rem;
-        }
-        
-        #passwordStrengthBar > div {
-            height: 5px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            overflow: hidden;
-        }
-        
-        #passwordStrengthIndicator {
-            height: 100%;
-            width: 0%;
-            transition: all 0.3s;
-        }
-        
-        #passwordStrengthText {
-            display: block;
-            margin-top: 0.25rem;
-            font-size: 0.875rem;
-        }
-    </style>
+ /* Validation styles */
+ .form-control.is-valid {
+ border-color: #047857;
+ }
+ 
+ .form-control.is-invalid {
+ border-color: #e11d48;
+ }
+ 
+ .validation-feedback {
+ display: block;
+ margin-top: 0.25rem;
+ font-size: 0.875rem;
+ }
+ 
+ .validation-feedback.text-success {
+ color: #047857;
+ }
+ 
+ .validation-feedback.text-danger {
+ color: #e11d48;
+ }
+ 
+ /* Form hint styles */
+ .form-help {
+ display: block;
+ margin-top: 0.25rem;
+ font-size: 0.875rem;
+ line-height: 1.4;
+ }
+ 
+ /* Password strength bar styles */
+ #passwordStrengthBar {
+ margin-top: 0.5rem;
+ }
+ 
+ #passwordStrengthBar > div {
+ height: 5px;
+ background: #e0e0e0;
+ border-radius: 3px;
+ overflow: hidden;
+ }
+ 
+ #passwordStrengthIndicator {
+ height: 100%;
+ width: 0%;
+ transition: all 0.3s;
+ }
+ 
+ #passwordStrengthText {
+ display: block;
+ margin-top: 0.25rem;
+ font-size: 0.875rem;
+ }
+ </style>
     
     <!-- Load validation enhancement module -->
     <script src="js/validation-enhanced.js"></script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

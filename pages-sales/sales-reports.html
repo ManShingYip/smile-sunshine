@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Sales Reports - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
     <!-- Navbar - sales version -->
@@ -39,10 +44,10 @@
                 
                 <!-- Sales staff info -->
                 <li class="user-only">
-                    <span style="color: white; padding: 0.5rem 1rem;">👤 SALES (STAFF001)</span>
+                    <span style="color: white; padding: 0.5rem 1rem;"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
                 </li>
                 <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -50,7 +55,7 @@
 
     <!-- Main content -->
     <div class="container">
-        <h1 class="page-title">📈 Sales Reports</h1>
+        <h1 class="page-title"><i data-lucide="trending-up" class="icon"></i> Sales Reports</h1>
 
         <!-- Time range filter -->
         <div class="card">
@@ -149,249 +154,252 @@
     <script src="../js/app.js"></script>
     
     <script>
-    $(document).ready(function() {
-        console.log('📊 Sales reports page loaded');
-		
-        // Initialization
-        updateNavbar();
-		
-        // Check login
-        const currentUser = StorageManager.getCurrentUser();
-        if (!currentUser || currentUser.role !== 'sales') {
-            alert('⚠️ Only sales staff can access this page!');
-            window.location.href = '../login.html';
-            return;
-        }
-		
-        // Load monthly report by default
-        loadReport('month');
-		
-        // Bind button events
-        $('#todayBtn').click(function() {
-            loadReport('today');
-        });
-		
-        $('#weekBtn').click(function() {
-            loadReport('week');
-        });
-		
-        $('#monthBtn').click(function() {
-            loadReport('month');
-        });
-		
-        // Logout function
-        $('#logoutBtn').click(function(e) {
-            e.preventDefault();
-            if (confirm('Are you sure you want to logout?')) {
-                StorageManager.logout();
-                window.location.href = '../login.html';
-            }
-        });
-    });
+ $(document).ready(function() {
+ console.log(' Sales reports page loaded');
+ 
+ // Initialization
+ updateNavbar();
+ 
+ // Check login
+ const currentUser = StorageManager.getCurrentUser();
+ if (!currentUser || currentUser.role !== 'sales') {
+ alert(' Only sales staff can access this page!');
+ window.location.href = '../login.html';
+ return;
+ }
+ 
+ // Load monthly report by default
+ loadReport('month');
+ 
+ // Bind button events
+ $('#todayBtn').click(function() {
+ loadReport('today');
+ });
+ 
+ $('#weekBtn').click(function() {
+ loadReport('week');
+ });
+ 
+ $('#monthBtn').click(function() {
+ loadReport('month');
+ });
+ 
+ // Logout function
+ $('#logoutBtn').click(function(e) {
+ e.preventDefault();
+ if (confirm('Are you sure you want to logout?')) {
+ StorageManager.logout();
+ window.location.href = '../login.html';
+ }
+ });
+ });
 	
-    /**
-     * Load report data
-     */
-    function loadReport(period) {
-        console.log('📊 Load report:', period);
-		
-        // Get all orders
-        const allOrders = StorageManager.getAllOrders();
-		
-        // Filter by time range
-        const filteredOrders = filterOrdersByPeriod(allOrders, period);
-		
-        console.log(`✅ Found ${filteredOrders.length} orders`);
-		
-        // Calculate statistics
-        calculateStatistics(filteredOrders);
-		
-        // Calculate status distribution
-        calculateStatusDistribution(filteredOrders);
-		
-        // Calculate top products
-        calculateTopProducts(filteredOrders);
-		
-        // Display recent orders
-        displayRecentOrders(filteredOrders);
-    }
+ /**
+ * Load report data
+ */
+ function loadReport(period) {
+ console.log(' Load report:', period);
+ 
+ // Get all orders
+ const allOrders = StorageManager.getAllOrders();
+ 
+ // Filter by time range
+ const filteredOrders = filterOrdersByPeriod(allOrders, period);
+ 
+ console.log(` Found ${filteredOrders.length} orders`);
+ 
+ // Calculate statistics
+ calculateStatistics(filteredOrders);
+ 
+ // Calculate status distribution
+ calculateStatusDistribution(filteredOrders);
+ 
+ // Calculate top products
+ calculateTopProducts(filteredOrders);
+ 
+ // Display recent orders
+ displayRecentOrders(filteredOrders);
+ }
 	
-    /**
-     * Filter orders by time range
-     */
-    function filterOrdersByPeriod(orders, period) {
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-		
-        return orders.filter(order => {
-            const orderDate = new Date(order.createdAt);
-			
-            switch(period) {
-                case 'today':
-                    return orderDate >= today;
-					
-                case 'week':
-                    const weekStart = new Date(today);
-                    const day = today.getDay();
-                    const diff = day === 0 ? 6 : day - 1;
-                    weekStart.setDate(today.getDate() - diff);
-                    return orderDate >= weekStart;
-					
-                case 'month':
-                    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-                    return orderDate >= monthStart;
-					
-                default:
-                    return true;
-            }
-        });
-    }
+ /**
+ * Filter orders by time range
+ */
+ function filterOrdersByPeriod(orders, period) {
+ const now = new Date();
+ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+ 
+ return orders.filter(order => {
+ const orderDate = new Date(order.createdAt);
+ 
+ switch(period) {
+ case 'today':
+ return orderDate >= today;
+ 
+ case 'week':
+ const weekStart = new Date(today);
+ const day = today.getDay();
+ const diff = day === 0 ? 6 : day - 1;
+ weekStart.setDate(today.getDate() - diff);
+ return orderDate >= weekStart;
+ 
+ case 'month':
+ const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+ return orderDate >= monthStart;
+ 
+ default:
+ return true;
+ }
+ });
+ }
 	
-    /**
-     * Calculate statistics
-     */
-    function calculateStatistics(orders) {
-        const completedOrders = orders.filter(o => o.status !== 'cancelled');
-		
-        const totalOrders = completedOrders.length;
-        $('#reportTotalOrders').text(totalOrders);
-		
-        let totalRevenue = 0;
-        completedOrders.forEach(order => {
-            const amount = order.total || order.totalPrice || order.totalAmount || 0;
-            totalRevenue += parseFloat(amount);
-        });
-        $('#reportTotalRevenue').text('HK$' + totalRevenue.toFixed(2));
-		
-        const avgOrder = totalOrders > 0 ? totalRevenue / totalOrders : 0;
-        $('#reportAvgOrder').text('HK$' + avgOrder.toFixed(2));
-		
-        const uniqueCustomers = new Set();
-        completedOrders.forEach(order => {
-            if (order.userId) uniqueCustomers.add(order.userId);
-        });
-        $('#reportTotalCustomers').text(uniqueCustomers.size);
-		
-        console.log('📊 Stats:', { orders: totalOrders, totalRevenue: totalRevenue });
-    }
+ /**
+ * Calculate statistics
+ */
+ function calculateStatistics(orders) {
+ const completedOrders = orders.filter(o => o.status !== 'cancelled');
+ 
+ const totalOrders = completedOrders.length;
+ $('#reportTotalOrders').text(totalOrders);
+ 
+ let totalRevenue = 0;
+ completedOrders.forEach(order => {
+ const amount = order.total || order.totalPrice || order.totalAmount || 0;
+ totalRevenue += parseFloat(amount);
+ });
+ $('#reportTotalRevenue').text('HK$' + totalRevenue.toFixed(2));
+ 
+ const avgOrder = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+ $('#reportAvgOrder').text('HK$' + avgOrder.toFixed(2));
+ 
+ const uniqueCustomers = new Set();
+ completedOrders.forEach(order => {
+ if (order.userId) uniqueCustomers.add(order.userId);
+ });
+ $('#reportTotalCustomers').text(uniqueCustomers.size);
+ 
+ console.log(' Stats:', { orders: totalOrders, totalRevenue: totalRevenue });
+ }
 	
-    /**
-     * Calculate order status distribution
-     */
-    function calculateStatusDistribution(orders) {
-        const statusCount = {
-            pending: 0,
-            processing: 0,
-            shipped: 0,
-            delivered: 0,
-            cancelled: 0
-        };
-		
-        orders.forEach(order => {
-            const status = order.status || 'pending';
-            if (statusCount.hasOwnProperty(status)) {
-                statusCount[status]++;
-            }
-        });
-		
-        $('#pendingCount').text(statusCount.pending);
-        $('#processingCount').text(statusCount.processing);
-        $('#shippedCount').text(statusCount.shipped);
-        $('#deliveredCount').text(statusCount.delivered);
-        $('#cancelledCount').text(statusCount.cancelled);
-    }
+ /**
+ * Calculate order status distribution
+ */
+ function calculateStatusDistribution(orders) {
+ const statusCount = {
+ pending: 0,
+ processing: 0,
+ shipped: 0,
+ delivered: 0,
+ cancelled: 0
+ };
+ 
+ orders.forEach(order => {
+ const status = order.status || 'pending';
+ if (statusCount.hasOwnProperty(status)) {
+ statusCount[status]++;
+ }
+ });
+ 
+ $('#pendingCount').text(statusCount.pending);
+ $('#processingCount').text(statusCount.processing);
+ $('#shippedCount').text(statusCount.shipped);
+ $('#deliveredCount').text(statusCount.delivered);
+ $('#cancelledCount').text(statusCount.cancelled);
+ }
 	
-    /**
-     * Calculate top products
-     */
-    function calculateTopProducts(orders) {
-        const productStats = {};
-		
-        orders.forEach(order => {
-            if (order.status === 'cancelled') return;
-			
-            if (order.type === 'customize') {
-                const toyName = order.toyTypeName || 'Custom toy';
-                if (!productStats[toyName]) {
-                    productStats[toyName] = { name: toyName, quantity: 0, revenue: 0 };
-                }
-                productStats[toyName].quantity += order.quantity || 1;
-                productStats[toyName].revenue += parseFloat(order.total || order.totalPrice || 0);
-            } else if (order.items && Array.isArray(order.items)) {
-                order.items.forEach(item => {
-                    const toy = getToyById(item.toyId);
-                    const toyName = toy ? toy.name : `Product ID: ${item.toyId}`;
-					
-                    if (!productStats[toyName]) {
-                        productStats[toyName] = { name: toyName, quantity: 0, revenue: 0 };
-                    }
-                    productStats[toyName].quantity += item.quantity;
-                    productStats[toyName].revenue += item.price * item.quantity;
-                });
-            }
-        });
-		
-        const topProducts = Object.values(productStats)
-            .sort((a, b) => b.quantity - a.quantity)
-            .slice(0, 5);
-		
-        let html = '';
-        if (topProducts.length > 0) {
-            html = '<table class="table"><thead><tr><th>Rank</th><th>Product Name</th><th>Quantity Sold</th><th>Revenue</th></tr></thead><tbody>';
-            topProducts.forEach((product, index) => {
-                html += `<tr><td>${index + 1}</td><td>${product.name}</td><td>${product.quantity} pcs</td><td>HK$${product.revenue.toFixed(2)}</td></tr>`;
-            });
-            html += '</tbody></table>';
-        } else {
-            html = '<p style="text-align: center; padding: 2rem; color: #999;">No data available</p>';
-        }
-		
-        $('#topProductsTable').html(html);
-    }
+ /**
+ * Calculate top products
+ */
+ function calculateTopProducts(orders) {
+ const productStats = {};
+ 
+ orders.forEach(order => {
+ if (order.status === 'cancelled') return;
+ 
+ if (order.type === 'customize') {
+ const toyName = order.toyTypeName || 'Custom toy';
+ if (!productStats[toyName]) {
+ productStats[toyName] = { name: toyName, quantity: 0, revenue: 0 };
+ }
+ productStats[toyName].quantity += order.quantity || 1;
+ productStats[toyName].revenue += parseFloat(order.total || order.totalPrice || 0);
+ } else if (order.items && Array.isArray(order.items)) {
+ order.items.forEach(item => {
+ const toy = getToyById(item.toyId);
+ const toyName = toy ? toy.name : `Product ID: ${item.toyId}`;
+ 
+ if (!productStats[toyName]) {
+ productStats[toyName] = { name: toyName, quantity: 0, revenue: 0 };
+ }
+ productStats[toyName].quantity += item.quantity;
+ productStats[toyName].revenue += item.price * item.quantity;
+ });
+ }
+ });
+ 
+ const topProducts = Object.values(productStats)
+ .sort((a, b) => b.quantity - a.quantity)
+ .slice(0, 5);
+ 
+ let html = '';
+ if (topProducts.length > 0) {
+ html = '<table class="table"><thead><tr><th>Rank</th><th>Product Name</th><th>Quantity Sold</th><th>Revenue</th></tr></thead><tbody>';
+ topProducts.forEach((product, index) => {
+ html += `<tr><td>${index + 1}</td><td>${product.name}</td><td>${product.quantity} pcs</td><td>HK$${product.revenue.toFixed(2)}</td></tr>`;
+ });
+ html += '</tbody></table>';
+ } else {
+ html = '<p style="text-align: center; padding: 2rem; color: #999;">No data available</p>';
+ }
+ 
+ $('#topProductsTable').html(html);
+ }
 	
-    /**
-     * Display recent orders
-     */
-    function displayRecentOrders(orders) {
-        const recentOrders = [...orders]
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .slice(0, 10);
-		
-        let html = '';
-        if (recentOrders.length > 0) {
-            html = '<table class="table"><thead><tr><th>Order ID</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>';
-            recentOrders.forEach(order => {
-                const orderType = order.type === 'customize' ? 'Custom' : 'Normal';
-                const amount = order.total || order.totalPrice || order.totalAmount || 0;
-                const statusText = getStatusText(order.status);
-                const date = new Date(order.createdAt).toLocaleDateString('en-US');
-				
-                html += `<tr><td>${order.id}</td><td>${orderType}</td><td>HK$${parseFloat(amount).toFixed(2)}</td><td><span class="status-${order.status}">${statusText}</span></td><td>${date}</td></tr>`;
-            });
-            html += '</tbody></table>';
-        } else {
-            html = '<p style="text-align: center; padding: 2rem; color: #999;">No orders available</p>';
-        }
-		
-        $('#recentOrdersTable').html(html);
-    }
+ /**
+ * Display recent orders
+ */
+ function displayRecentOrders(orders) {
+ const recentOrders = [...orders]
+ .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+ .slice(0, 10);
+ 
+ let html = '';
+ if (recentOrders.length > 0) {
+ html = '<table class="table"><thead><tr><th>Order ID</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>';
+ recentOrders.forEach(order => {
+ const orderType = order.type === 'customize' ? 'Custom' : 'Normal';
+ const amount = order.total || order.totalPrice || order.totalAmount || 0;
+ const statusText = getStatusText(order.status);
+ const date = new Date(order.createdAt).toLocaleDateString('en-US');
+ 
+ html += `<tr><td>${order.id}</td><td>${orderType}</td><td>HK$${parseFloat(amount).toFixed(2)}</td><td><span class="status-${order.status}">${statusText}</span></td><td>${date}</td></tr>`;
+ });
+ html += '</tbody></table>';
+ } else {
+ html = '<p style="text-align: center; padding: 2rem; color: #999;">No orders available</p>';
+ }
+ 
+ $('#recentOrdersTable').html(html);
+ }
 	
-    function getStatusText(status) {
-        const statusMap = {
-            'pending': 'Pending',
-            'processing': 'Processing',
-            'shipped': 'Shipped',
-            'delivered': 'Delivered',
-            'cancelled': 'Cancelled'
-        };
-        return statusMap[status] || status;
-    }
+ function getStatusText(status) {
+ const statusMap = {
+ 'pending': 'Pending',
+ 'processing': 'Processing',
+ 'shipped': 'Shipped',
+ 'delivered': 'Delivered',
+ 'cancelled': 'Cancelled'
+ };
+ return statusMap[status] || status;
+ }
 	
-    function getToyById(toyId) {
-        const toys = StorageManager.getToys();
-        return toys.find(t => t.id === toyId);
-    }
-    </script>
+ function getToyById(toyId) {
+ const toys = StorageManager.getToys();
+ return toys.find(t => t.id === toyId);
+ }
+ </script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

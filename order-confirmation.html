@@ -13,13 +13,18 @@
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>Order Confirmation -Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/theme.css">
     <style>
-        @media print {
-            .no-print { display: none !important; }
-            body { background: white; }
-            .card { box-shadow: none; border: 1px solid #ddd; }
-        }
-    </style>
+ @media print {
+ .no-print { display: none !important; }
+ body { background: white; }
+ .card { box-shadow: none; border: 1px solid #ddd; }
+ }
+ </style>
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation bar - not printed -->
@@ -41,7 +46,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="toys.html">Browse Toys</a></li>
                 <li><a href="cart.html" class="cart-icon">
-                    🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+                    <i data-lucide="shopping-bag" class="icon"></i> Cart <span class="cart-badge" id="cartBadge">0</span>
                 </a></li>
                 <li><a href="pages-customer/customer-home.html">Member Center</a></li>
                 <li><a href="pages-customer/customer-orders.html">My Orders</a></li>
@@ -49,10 +54,10 @@
                 
                 <!-- User info (shown after login) -->
                 <li class="user-only">
-                    <a href="pages-customer/customer-profile.html" id="userGreeting">👤 Member</a>
+                    <a href="pages-customer/customer-profile.html" id="userGreeting"><i data-lucide="user" class="icon"></i> Member</a>
                 </li>
                 <li class="user-only">
-                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                    <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
                 </li>
             </ul>
         </div>
@@ -62,7 +67,7 @@
     <div class="container">
         <!-- Success message -->
         <div class="alert alert-success" style="text-align: center;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅ Order Confirmed!</h1>
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;"><i data-lucide="circle-check" class="icon"></i> Order Confirmed!</h1>
             <p style="font-size: 1.2rem;">Thank you for your purchase. We have received your order.</p>
         </div>
 
@@ -75,7 +80,7 @@
                     <p>Order Date: <strong id="orderDate">2025-11-29</strong></p>
                 </div>
                 <div class="no-print">
-                    <button class="btn btn-primary" onclick="window.print()">🖨️ Print Order</button>
+                    <button class="btn btn-primary" onclick="window.print()"><i data-lucide="printer" class="icon"></i> Print Order</button>
                 </div>
             </div>
 
@@ -89,7 +94,7 @@
 
             <!-- Recipient information -->
             <div style="margin-bottom: 2rem;">
-                <h3>📮 Recipient Information</h3>
+                <h3><i data-lucide="mail" class="icon"></i> Recipient Information</h3>
                 <table class="table">
                     <tbody>
                         <tr>
@@ -112,7 +117,7 @@
 
             <!-- Order items -->
             <div style="margin-bottom: 2rem;">
-                <h3>🛍️ Order Items</h3>
+                <h3><i data-lucide="shopping-bag" class="icon"></i> Order Items</h3>
                 <table class="table">
                     <thead>
                         <tr>
@@ -132,7 +137,7 @@
 
             <!-- Order summary -->
             <div style="margin-bottom: 2rem;">
-                <h3>📋 Order Summary</h3>
+                <h3><i data-lucide="clipboard-list" class="icon"></i> Order Summary</h3>
                 <div class="order-summary">
                     <div class="summary-row">
                         <span>Items Subtotal:</span>
@@ -142,7 +147,7 @@
                         <span>Shipping:</span>
                         <span id="shippingAmount">$100</span>
                     </div>
-                    <div class="summary-row" style="font-size: 1.3rem; color: #667eea;">
+                    <div class="summary-row" style="font-size: 1.3rem; color: #ea580c;">
                         <strong>Total:</strong>
                         <strong id="totalAmount">$100</strong>
                     </div>
@@ -153,14 +158,14 @@
 
             <!-- Payment information -->
             <div style="margin-bottom: 2rem;">
-                <h3>💳 Payment Information</h3>
+                <h3><i data-lucide="credit-card" class="icon"></i> Payment Information</h3>
                 <p><strong>Payment Method:</strong> <span id="paymentMethod">-</span></p>
                 <p><strong>Payment Status:</strong> <span class="badge" id="paymentStatus">Unpaid</span></p>
             </div>
 
             <!-- Notes -->
             <div id="orderNoteSection" style="display: none; margin-bottom: 2rem;">
-                <h3>📝 Notes</h3>
+                <h3><i data-lucide="notebook-pen" class="icon"></i> Notes</h3>
                 <p id="orderNote" style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">-</p>
             </div>
         </div>
@@ -170,17 +175,17 @@
             <h3 class="card-header">Next, you can:</h3>
             <div class="grid grid-3">
                 <div class="card">
-                    <h4>📍 Track Your Order</h4>
+                    <h4><i data-lucide="map-pin" class="icon"></i> Track Your Order</h4>
                     <p>View the latest status and delivery progress of your order</p>
                     <a href="pages-customer/customer-orders.html" class="btn btn-primary">Go to Orders Page</a>
                 </div>
                 <div class="card">
-                    <h4>🛒 Continue Shopping</h4>
+                    <h4><i data-lucide="shopping-bag" class="icon"></i> Continue Shopping</h4>
                     <p>Browse more selected toy products</p>
                     <a href="toys.html" class="btn btn-primary">Continue Shopping</a>
                 </div>
                 <div class="card">
-                    <h4>🏠 Member Center</h4>
+                    <h4><i data-lucide="house" class="icon"></i> Member Center</h4>
                     <p>Manage your account and personal information</p>
                     <a href="pages-customer/customer-home.html" class="btn btn-primary">Go to Member Center</a>
                 </div>
@@ -189,7 +194,7 @@
 
         <!-- Contact Info -->
         <div class="card">
-            <h3 class="card-header">💬 Need Help?</h3>
+            <h3 class="card-header"><i data-lucide="message-circle" class="icon"></i> Need Help?</h3>
             <p>If you have any questions about your order, please contact our customer service team:</p>
             <ul>
                 <li><strong>Phone:</strong> +852 3411 2200</li>
@@ -200,10 +205,10 @@
 
         <!-- Thank you message -->
         <div style="text-align: center; margin: 3rem 0;">
-            <h2 style="color: #667eea;">Thank you for choosing Smile & Sunshine!</h2>
+            <h2 style="color: #ea580c;">Thank you for choosing Smile & Sunshine!</h2>
             <p style="font-size: 1.1rem; color: #666;">
                 We will process your order as soon as possible and notify you when it is shipped.<br>
-                We look forward to bringing joy to you and your child! 🎉
+                We look forward to bringing joy to you and your child! <i data-lucide="party-popper" class="icon"></i> 
             </p>
         </div>
     </div>
@@ -224,5 +229,8 @@
     <script src="js/orders.js"></script>
     <script src="js/app.js"></script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

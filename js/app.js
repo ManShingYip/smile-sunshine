@@ -6,7 +6,7 @@
 /**
  * Application initializer
  * Handles page detection and corresponding initialization logic
- * 📌 Must be loaded after all other JS files
+ *  Must be loaded after all other JS files
  */
 
 // ========== Page detection ==========
@@ -27,7 +27,7 @@ function getCurrentPage() {
  * Initialize home page
  */
 function initIndexPage() {
-    console.log('🏠 Initialize home page');
+    console.log(' Initialize home page');
     
     // Load featured toys
     loadFeaturedToys();
@@ -44,7 +44,7 @@ function initIndexPage() {
 function loadFeaturedToys() {
     const $container = $('#featuredToys');
     if (!$container.length) {
-        console.log('ℹ️ No featured toys container on home page, skip loading');
+        console.log(' No featured toys container on home page, skip loading');
         return;
     }
     
@@ -57,8 +57,7 @@ function loadFeaturedToys() {
         // Get correct image path for this toy
         const imagePath = getToyImage ? getToyImage(toy) : fixImagePath(toy.image);
         
-        html += `
-            <div class="toy-card" data-toy-id="${toy.id}">
+        html += `<div class="toy-card" data-toy-id="${toy.id}">
                 <div class="toy-image">
                     <img src="${imagePath}" alt="${toy.name}" onerror="this.src='image/placeholder/toy-placeholder.jpg'">
                 </div>
@@ -69,8 +68,7 @@ function loadFeaturedToys() {
                     <p class="toy-description">${toy.description}</p>
                     <a href="toy-detail.html?id=${toy.id}" class="btn btn-primary">View details</a>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     html += '</div>';
@@ -83,7 +81,7 @@ function loadFeaturedToys() {
  * Initialize toys browsing page
  */
 function initToysPage() {
-    console.log('🧸 Initialize toys browsing page');
+    console.log(' Initialize toys browsing page');
     
     // Bind search events
     if ($('#searchInput').length) {
@@ -120,8 +118,7 @@ function initToysPage() {
         // Uncheck all category filters
         $('.category-filter').prop('checked', false);
         
-        // Reset price range to "all"
-        $('input[name="priceRange"][value="all"]').prop('checked', true);
+        // Reset price range to "all"$('input[name="priceRange"][value="all"]').prop('checked', true);
         
         // Reset search input
         $('#searchInput').val('');
@@ -132,7 +129,7 @@ function initToysPage() {
         // Reload grid
         loadToysGrid();
         
-        showToast('✅ All filters have been reset', 'success');
+        showToast(' All filters have been reset', 'success');
     });
     
     // Load toys grid after binding events
@@ -159,7 +156,7 @@ function loadCategoryFilter() {
  * Apply filters and sorting (for toys.html)
  */
 function applyToysFiltersAndSort() {
-    console.log('🔄 Apply filters and sorting');
+    console.log(' Apply filters and sorting');
     
     // Get search keyword
     const keyword = $('#searchInput').length ? $('#searchInput').val().trim() : '';
@@ -240,7 +237,7 @@ function applyToysFiltersAndSort() {
     // Render results
     renderToysGrid(toys);
     
-    console.log(`✅ Found ${toys.length} items`);
+    console.log(` Found ${toys.length} items`);
 }
 
 /**
@@ -324,12 +321,10 @@ function renderToysGrid(toys) {
         if ($noResults.length) {
             $noResults.show();
         } else {
-            $container.html(`
-                <div class="alert alert-info" style="text-align: center; padding: 2rem;">
-                    <h3>🔍 No matching products found</h3>
+            $container.html(`<div class="alert alert-info" style="text-align: center; padding: 2rem;">
+                    <h3> No matching products found</h3>
                     <p>Please try different search criteria</p>
-                </div>
-            `);
+                </div>`);
             $container.show();
         }
         return;
@@ -365,12 +360,11 @@ function renderToysGrid(toys) {
         // Get correct image path for this toy
         const imagePath = getToyImage ? getToyImage(toy) : fixImagePath(toy.image);
         
-        html += `
-            <div class="toy-card" data-toy-id="${toy.id}">
+        html += `<div class="toy-card" data-toy-id="${toy.id}">
                 <div class="toy-image">
                     <img src="${imagePath}" alt="${toy.name}" onerror="this.src='image/placeholder/toy-placeholder.jpg'">
-                    <button class="wishlist-btn ${inWishlist ? 'active' : ''}" data-toy-id="${toy.id}">
-                        ${inWishlist ? '❤️' : '🤍'}
+                    <button class="wishlist-btn ${inWishlist ? 'active' : ''}" data-toy-id="${toy.id}" aria-label="Add to wishlist">
+                        <i data-lucide="heart" class="icon"></i>
                     </button>
                 </div>
                 <div class="toy-info">
@@ -378,17 +372,14 @@ function renderToysGrid(toys) {
                     <h3 class="toy-name">${toy.name}</h3>
                     <p class="toy-price">${formatPrice(toy.price)}</p>
                     <p class="toy-description">${toy.description}</p>
-                    <p class="toy-stock ${stockClass}">📦 ${stockText}</p>
+                    <p class="toy-stock ${stockClass}"> ${stockText}</p>
                     <div class="toy-actions">
                         <a href="toy-detail.html?id=${toy.id}" class="btn btn-secondary btn-sm" style="flex: 1;">Details</a>
                         ${toy.stock > 0 
-                            ? `<button class="btn btn-primary btn-sm quick-add-btn" data-toy-id="${toy.id}" style="flex: 2;">Add to cart</button>` 
-                            : '<button class="btn btn-secondary btn-sm" disabled style="flex: 2;">Out of stock</button>'
-                        }
+                            ? `<button class="btn btn-primary btn-sm quick-add-btn" data-toy-id="${toy.id}" style="flex: 2;">Add to cart</button>`: '<button class="btn btn-secondary btn-sm" disabled style="flex: 2;">Out of stock</button>'}
                     </div>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     $container.html(html);
@@ -401,23 +392,23 @@ function renderToysGrid(toys) {
  * Bind toys grid events
  */
 function bindToysGridEvents() {
-    console.log('🔗 Bind toys grid events');
+    console.log(' Bind toys grid events');
     
     // Use event delegation to bind quick add-to-cart button
     $('#toysGrid').off('click', '.quick-add-btn').on('click', '.quick-add-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
         
-        // 👤 Check if user is logged in
+        //  Check if user is logged in
         const currentUser = StorageManager.getCurrentUser();
         if (!currentUser) {
-            alert('⚠️ Please log in before adding items to the cart!');
+            alert(' Please log in before adding items to the cart!');
             window.location.href = 'login.html';
             return;
         }
         
         const toyId = $(this).data('toy-id');
-        console.log('🛒 Click add to cart:', toyId);
+        console.log(' Click add to cart:', toyId);
         
         if (typeof addToCart === 'function') {
             const success = addToCart(toyId, 1);
@@ -428,7 +419,7 @@ function bindToysGridEvents() {
                 updateCartBadge();
             }
         } else {
-            console.error('⚠️ addToCart function does not exist');
+            console.error(' addToCart function does not exist');
         }
     });
     
@@ -438,18 +429,17 @@ function bindToysGridEvents() {
         e.stopPropagation();
         
         const toyId = $(this).data('toy-id');
-        console.log('❤️ Click wishlist:', toyId);
+        console.log(' Click wishlist:', toyId);
         
         if (typeof toggleWishlist === 'function') {
             const isAdded = toggleWishlist(toyId);
-            $(this).text(isAdded ? '❤️' : '🤍');
             $(this).toggleClass('active', isAdded);
         } else {
-            console.error('❌ toggleWishlist function does not exist');
+            console.error(' toggleWishlist function does not exist');
         }
     });
     
-    console.log('✅ Event binding completed');
+    console.log(' Event binding completed');
 }
 
 // ========== Toy detail page ==========
@@ -458,7 +448,7 @@ function bindToysGridEvents() {
  * Initialize toy detail page
  */
 function initToyDetailPage() {
-    console.log('🔍 Initialize toy detail page');
+    console.log(' Initialize toy detail page');
     
     // Get toy ID from URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -534,14 +524,14 @@ function initToyDetailPage() {
     $('#addToWishlistBtn').on('click', function() {
         if (typeof toggleWishlist === 'function') {
             const isAdded = toggleWishlist(toy.id);
-            $(this).text(isAdded ? '❤️ Added to wishlist' : '🤍 Add to wishlist');
+            $(this).text(isAdded ? ' Added to wishlist' : ' Add to wishlist');
         }
     });
     
     // Note: Review system is initialized by inline script in toy-detail.html
     // No need to initialize here to avoid conflicts
     
-    // ⚠️ Remove "You may also like" recommendations for guests (no order history)
+    //  Remove "You may also like" recommendations for guests (no order history)
     // Or show only after login
     const currentUser = StorageManager.getCurrentUser();
     if (!currentUser) {
@@ -579,11 +569,11 @@ function renderToyDetail(toy) {
     // Stock status display (with colors)
     const $stockElement = $('#toyStock');
     if (toy.stock === 0) {
-        $stockElement.text('Out of stock').css('color', '#e74c3c');
+        $stockElement.text('Out of stock').css('color', '#e11d48');
     } else if (toy.stock <= 5) {
-        $stockElement.text(`Low stock (only ${toy.stock} left)`).css('color', '#f39c12');
+        $stockElement.text(`Low stock (only ${toy.stock} left)`).css('color', '#d97706');
     } else {
-        $stockElement.text(`In stock (${toy.stock} available)`).css('color', '#27ae60');
+        $stockElement.text(`In stock (${toy.stock} available)`).css('color', '#047857');
     }
     
     // Quantity selector
@@ -614,45 +604,39 @@ function renderActionButtons(toy) {
     
     if (!currentUser) {
         // Guest: show login prompt
-        html = `
-            <div class="alert alert-info">
-                <p>⚠️ Please log in before purchasing products</p>
+        html = `<div class="alert alert-info">
+                <p> Please log in before purchasing products</p>
                 <a href="login.html" class="btn btn-primary" style="margin-top: 0.5rem;">Go to login</a>
-            </div>
-        `;
+            </div>`;
     } else if (currentUser.role === 'customer') {
         // Customer: show purchase buttons
         const disabled = toy.stock === 0 ? 'disabled' : '';
-        const btnText = toy.stock === 0 ? '❌ Out of stock' : '🛒 Add to cart';
+        const btnText = toy.stock === 0 ? ' Out of stock' : ' Add to cart';
         
-        html = `
-            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+        html = `<div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
                 <button class="btn btn-primary" id="addToCartBtn" ${disabled} style="flex: 2;">
                     ${btnText}
                 </button>
                 <button class="btn btn-secondary" id="addToWishlistBtn" style="flex: 1;">
-                    ❤️ Wishlist
+                     Wishlist
                 </button>
             </div>
             <button class="btn btn-secondary" onclick="window.location.href='toys.html'" style="width: 100%;">
-                ⬅️ Back to product list
-            </button>
-        `;
+                 Back to product list
+            </button>`;
     } else if (currentUser.role === 'sales') {
         // Sales: show management options
-        html = `
-            <div class="alert alert-info">
-                <p>👨‍💼 You are a sales staff member and can manage this product</p>
+        html = `<div class="alert alert-info">
+                <p>‍ You are a sales staff member and can manage this product</p>
                 <div style="display: flex; gap: 1rem; margin-top: 1rem;">
                     <a href="sales/toys-manage.html" class="btn btn-primary" style="flex: 1;">
-                        🔧 Manage products
+                         Manage products
                     </a>
                     <button class="btn btn-secondary" onclick="window.location.href='toys.html'" style="flex: 1;">
-                        ⬅️ Back to list
+                         Back to list
                     </button>
                 </div>
-            </div>
-        `;
+            </div>`;
     }
     
     $container.html(html);
@@ -669,9 +653,9 @@ function updateWishlistButtonState(toyId) {
     const isInWishlist = wishlist.includes(toyId);
     
     if (isInWishlist) {
-        $btn.text('❤️ In wishlist').addClass('active');
+        $btn.text(' In wishlist').addClass('active');
     } else {
-        $btn.text('🤍 Add to wishlist').removeClass('active');
+        $btn.text(' Add to wishlist').removeClass('active');
     }
 }
 
@@ -694,7 +678,7 @@ function loadRelatedToys(currentToy) {
     // Check whether user has order history
     if (!currentUser.orders || currentUser.orders.length === 0) {
         $section.hide();
-        console.log('ℹ️ User has no order history, do not show recommendations');
+        console.log(' User has no order history, do not show recommendations');
         return;
     }
     
@@ -713,19 +697,15 @@ function loadRelatedToys(currentToy) {
     
     let html = '';
     relatedToys.forEach(toy => {
-        const stockBadge = toy.stock === 0 ? 
-            '<span class="badge" style="background: #e74c3c;">Out of stock</span>' : 
-            toy.stock <= 5 ? 
-            '<span class="badge" style="background: #f39c12;">Low stock</span>' : 
-            '<span class="badge" style="background: #27ae60;">In stock</span>';
+        const stockBadge = toy.stock === 0 ?'<span class="badge" style="background: #e11d48;">Out of stock</span>' : 
+            toy.stock <= 5 ?'<span class="badge" style="background: #d97706;">Low stock</span>' :'<span class="badge" style="background: #047857;">In stock</span>';
         
         // Ensure local image path to avoid external link issues
         const toyImage = toy.image && !toy.image.includes('placeholder.com') 
             ? toy.image 
             : 'image/toys/toy_001.jpg';
         
-        html += `
-            <div class="toy-card" style="cursor: pointer;" onclick="window.location.href='toy-detail.html?id=${toy.id}'">
+        html += `<div class="toy-card" style="cursor: pointer;" onclick="window.location.href='toy-detail.html?id=${toy.id}'">
                 <div class="toy-image">
                     <img src="${toyImage}" alt="${toy.name}" onerror="this.onerror=null; this.src='image/toys/toy_001.jpg';">
                     ${stockBadge}
@@ -735,8 +715,7 @@ function loadRelatedToys(currentToy) {
                     <h4 style="font-size: 1rem; margin: 0.5rem 0;">${toy.name}</h4>
                     <p class="toy-price">${formatPrice(toy.price)}</p>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
     
     $container.html(html);
@@ -749,7 +728,7 @@ function loadRelatedToys(currentToy) {
  * (Actual logic is in cart.js initCartPage)
  */
 function initCartPageApp() {
-    console.log('🛒 Initialize cart page (app.js)');
+    console.log(' Initialize cart page (app.js)');
     // cart.js will auto-initialize
 }
 
@@ -759,7 +738,7 @@ function initCartPageApp() {
  * Initialize checkout page
  */
 function initCheckoutPage() {
-    console.log('💳 Initialize checkout page');
+    console.log(' Initialize checkout page');
 	
     // Check permission
     if (!checkPermission('customer')) {
@@ -805,16 +784,14 @@ function loadOrderSummary() {
     let html = '';
     
     cart.forEach(item => {
-        html += `
-            <div class="order-item">
+        html += `<div class="order-item">
                 <img src="${item.toy.image}" alt="${item.toy.name}" style="width: 60px;">
                 <div class="item-info">
                     <strong>${item.toy.name}</strong>
                     <small>${formatPrice(item.toy.price)} × ${item.quantity}</small>
                 </div>
                 <span>${formatPrice(item.subtotal)}</span>
-            </div>
-        `;
+            </div>`;
     });
     
     $itemsList.html(html);
@@ -829,17 +806,13 @@ function loadOrderSummary() {
     if ($shippingHint.length) {
         if (total.subtotal > 0 && total.subtotal < 500) {
             const remaining = 500 - total.subtotal;
-            $shippingHint.html(`
-                <div style="margin-top: 1rem; padding: 0.75rem; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
-                    <small style="color: #856404;">💡 Spend ${formatPrice(remaining)} more to get free shipping!</small>
-                </div>
-            `).show();
+            $shippingHint.html(`<div style="margin-top: 1rem; padding: 0.75rem; background: #fff3cd; border-radius: 8px; border-left: 4px solid #d97706;">
+                    <small style="color: #856404;"> Spend ${formatPrice(remaining)} more to get free shipping!</small>
+                </div>`).show();
         } else if (total.shipping === 0 && total.subtotal >= 500) {
-            $shippingHint.html(`
-                <div style="margin-top: 1rem; padding: 0.75rem; background: #d4edda; border-radius: 8px; border-left: 4px solid #28a745;">
-                    <small style="color: #155724;">🎉 You've qualified for free shipping!</small>
-                </div>
-            `).show();
+            $shippingHint.html(`<div style="margin-top: 1rem; padding: 0.75rem; background: #d4edda; border-radius: 8px; border-left: 4px solid #059669;">
+                    <small style="color: #155724;"> You've qualified for free shipping!</small>
+                </div>`).show();
         } else {
             $shippingHint.hide();
         }
@@ -886,7 +859,7 @@ function submitOrder() {
  * Initialize order confirmation page
  */
 function initOrderConfirmationPage() {
-    console.log('✅ Initialize order confirmation page');
+    console.log(' Initialize order confirmation page');
     
     // Get order ID from URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -927,13 +900,11 @@ function renderOrderConfirmation(order) {
     // Render items list
     let html = '';
     order.items.forEach(item => {
-        html += `
-            <div class="order-item">
+        html += `<div class="order-item">
                 <img src="${item.toyImage}" alt="${item.toyName}">
                 <div>${item.toyName} × ${item.quantity}</div>
                 <div>${formatPrice(item.subtotal)}</div>
-            </div>
-        `;
+            </div>`;
     });
     $('#orderItemsList').html(html);
 }
@@ -944,7 +915,7 @@ function renderOrderConfirmation(order) {
  * Initialize customer home
  */
 function initCustomerHome() {
-    console.log('🏠 Initialize customer home');
+    console.log(' Initialize customer home');
     
     // Check permission
     if (!checkPermission('customer')) {
@@ -968,14 +939,12 @@ function loadRecommendedToys() {
     let html = '<div class="toys-grid">';
     
     recommended.forEach(toy => {
-        html += `
-            <div class="toy-card card">
+        html += `<div class="toy-card card">
                 <img src="${toy.image}" alt="${toy.name}">
                 <h3>${toy.name}</h3>
                 <p>${formatPrice(toy.price)}</p>
                 <a href="../toy-detail.html?id=${toy.id}" class="btn btn-primary">View details</a>
-            </div>
-        `;
+            </div>`;
     });
     
     html += '</div>';
@@ -988,7 +957,7 @@ function loadRecommendedToys() {
  * Initialize sales dashboard
  */
 function initSalesDashboard() {
-    console.log('📊 Initialize sales dashboard');
+    console.log(' Initialize sales dashboard');
     
     // Check permission
     if (!checkPermission('sales')) {
@@ -1022,11 +991,11 @@ function loadDashboardStats() {
  * Initialize toys management page
  */
 function initToysManage() {
-    console.log('🔧 Initialize toys management page');
+    console.log(' Initialize toys management page');
     
     // If page uses a custom management system, skip default logic
     if (window.useCustomToysManage) {
-        console.log('✅ Using custom toys management system');
+        console.log(' Using custom toys management system');
         return;
     }
     
@@ -1057,8 +1026,7 @@ function loadToysManageList() {
     let html = '';
     
     toys.forEach(toy => {
-        html += `
-            <tr data-toy-id="${toy.id}">
+        html += `<tr data-toy-id="${toy.id}">
                 <td>${toy.id}</td>
                 <td><img src="${toy.image}" alt="${toy.name}" style="width: 50px;"></td>
                 <td>${toy.name}</td>
@@ -1069,8 +1037,7 @@ function loadToysManageList() {
                     <button class="btn btn-sm btn-primary edit-toy-btn" data-toy-id="${toy.id}">Edit</button>
                     <button class="btn btn-sm btn-danger delete-toy-btn" data-toy-id="${toy.id}">Delete</button>
                 </td>
-            </tr>
-        `;
+            </tr>`;
     });
     
     $table.html(html);
@@ -1103,8 +1070,7 @@ function handleAddToy() {
         price: parseFloat($('#toyPrice').val()),
         stock: parseInt($('#toyStock').val()),
         description: $('#toyDescription').val(),
-        image: $('#toyImage').val() || 'https://via.placeholder.com/300'
-    };
+        image: $('#toyImage').val() || 'https://via.placeholder.com/300'};
     
     const success = addToy(toyData);
     
@@ -1120,8 +1086,8 @@ function handleAddToy() {
  * Application main initialization
  */
 function initApp() {
-    console.log('🚀 Application initialization starting...');
-    console.log('📍 Current page:', getCurrentPage());
+    console.log(' Application initialization starting...');
+    console.log(' Current page:', getCurrentPage());
     
     const page = getCurrentPage();
     
@@ -1164,10 +1130,10 @@ function initApp() {
             // initSalesOrdersPage() is in orders.js
             break;
         default:
-            console.log('ℹ️ No special initialization needed');
+            console.log(' No special initialization needed');
     }
     
-    console.log('✅ Application initialization completed');
+    console.log(' Application initialization completed');
 }
 
 // ========== Auto initialization ==========
@@ -1176,5 +1142,5 @@ $(document).ready(function() {
     // Delay 100ms to ensure all modules are loaded
     setTimeout(initApp, 100);
     
-    console.log('✅ App.js loaded');
+    console.log(' App.js loaded');
 });

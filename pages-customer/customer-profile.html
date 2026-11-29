@@ -13,23 +13,28 @@
     <link rel="icon" type="image/png" href="../image/logo/logo.png">
     <title>Profile - Smile & Sunshine</title>
     <link rel="stylesheet" href="../css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
     <!-- Simple top back bar -->
-    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
         <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
             <a href="../index.html" style="color: white; text-decoration: none; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
-                <span style="font-size: 1.5rem;">🏠</span>
+                <span style="font-size: 1.5rem;"><i data-lucide="house" class="icon"></i> </span>
                 <span>Back to Home</span>
             </a>
-            <h1 style="color: white; margin: 0; font-size: 1.3rem;">⚙️ Profile Settings</h1>
+            <h1 style="color: white; margin: 0; font-size: 1.3rem;"><i data-lucide="settings" class="icon"></i> Profile Settings</h1>
             <div style="width: 120px;"></div> <!-- Placeholder to keep title centered -->
         </div>
     </div>
 
     <!-- Main content -->
     <div class="container" style="margin-top: 2rem;">
-        <h1 class="page-title">⚙️ Profile Settings</h1>
+        <h1 class="page-title"><i data-lucide="settings" class="icon"></i> Profile Settings</h1>
 
         <div class="card" style="max-width: 600px; margin: 0 auto;">
             <h2 class="card-header">Edit Profile</h2>
@@ -109,5 +114,8 @@
     <script src="../js/orders.js"></script>
     <script src="../js/app.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="../js/icons.js"></script>
 </body>
 </html>

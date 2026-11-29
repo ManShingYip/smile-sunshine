@@ -14,346 +14,351 @@
     <title>My Wishlist - Smile & Sunshine Toy Store</title>
     <link rel="icon" href="../image/logo/logo.png" type="image/png">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/theme.css">
     <style>
-        .wishlist-container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
+ .wishlist-container {
+ max-width: 1200px;
+ margin: 2rem auto;
+ padding: 0 1rem;
+ }
 
-        .wishlist-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #e0e0e0;
-        }
+ .wishlist-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 2rem;
+ padding-bottom: 1rem;
+ border-bottom: 2px solid #e0e0e0;
+ }
 
-        .wishlist-header h1 {
-            font-size: 2rem;
-            color: #2c3e50;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+ .wishlist-header h1 {
+ font-size: 2rem;
+ color: #2c3e50;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ }
 
-        .wishlist-header h1 .icon {
-            font-size: 1.8rem;
-        }
+ .wishlist-header h1 .icon {
+ font-size: 1.8rem;
+ }
 
-        .wishlist-actions {
-            display: flex;
-            gap: 1rem;
-        }
+ .wishlist-actions {
+ display: flex;
+ gap: 1rem;
+ }
 
-        .wishlist-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
+ .wishlist-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+ gap: 1.5rem;
+ margin-bottom: 2rem;
+ }
 
-        .toy-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-        }
+ .toy-card {
+ background: white;
+ border-radius: 12px;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+ overflow: hidden;
+ transition: transform 0.3s, box-shadow 0.3s;
+ position: relative;
+ }
 
-        .toy-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
+ .toy-card:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+ }
 
-        .toy-image {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+ .toy-image {
+ position: relative;
+ width: 100%;
+ height: 200px;
+ overflow: hidden;
+ background: #f8f9fa;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
 
-        .toy-image img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            cursor: pointer;
-        }
+ .toy-image img {
+ max-width: 100%;
+ max-height: 100%;
+ width: auto;
+ height: auto;
+ object-fit: contain;
+ cursor: pointer;
+ }
 
-        .wishlist-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            transition: transform 0.2s;
-            z-index: 10;
-        }
+ .wishlist-btn {
+ position: absolute;
+ top: 10px;
+ right: 10px;
+ background: white;
+ border: none;
+ width: 40px;
+ height: 40px;
+ border-radius: 50%;
+ font-size: 1.5rem;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+ transition: transform 0.2s;
+ z-index: 10;
+ }
 
-        .wishlist-btn:hover {
-            transform: scale(1.1);
-        }
+ .wishlist-btn:hover {
+ transform: scale(1.1);
+ }
 
-        .wishlist-btn.active {
-            color: #e74c3c;
-        }
+ .wishlist-btn.active {
+ color: #e11d48;
+ }
 
-        .toy-info {
-            padding: 1rem;
-        }
+ .toy-info {
+ padding: 1rem;
+ }
 
-        .toy-category {
-            color: #7f8c8d;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
+ .toy-category {
+ color: #57534e;
+ font-size: 0.85rem;
+ text-transform: uppercase;
+ margin-bottom: 0.5rem;
+ }
 
-        .toy-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
+ .toy-name {
+ font-size: 1.1rem;
+ font-weight: 600;
+ color: #2c3e50;
+ margin-bottom: 0.5rem;
+ cursor: pointer;
+ transition: color 0.2s;
+ }
 
-        .toy-name:hover {
-            color: #3498db;
-        }
+ .toy-name:hover {
+ color: #0f766e;
+ }
 
-        .toy-description {
-            font-size: 0.9rem;
-            color: #7f8c8d;
-            margin-bottom: 0.75rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
+ .toy-description {
+ font-size: 0.9rem;
+ color: #57534e;
+ margin-bottom: 0.75rem;
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+ }
 
-        .toy-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid #ecf0f1;
-        }
+ .toy-footer {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-top: 1rem;
+ padding-top: 1rem;
+ border-top: 1px solid #ecf0f1;
+ }
 
-        .toy-price {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #e74c3c;
-        }
+ .toy-price {
+ font-size: 1.3rem;
+ font-weight: bold;
+ color: #e11d48;
+ }
 
-        .stock-status {
-            font-size: 0.85rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-        }
+ .stock-status {
+ font-size: 0.85rem;
+ padding: 0.25rem 0.75rem;
+ border-radius: 12px;
+ }
 
-        .in-stock {
-            background: #d4edda;
-            color: #155724;
-        }
+ .in-stock {
+ background: #d4edda;
+ color: #155724;
+ }
 
-        .out-of-stock {
-            background: #f8d7da;
-            color: #721c24;
-        }
+ .out-of-stock {
+ background: #f8d7da;
+ color: #721c24;
+ }
 
-        .toy-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
+ .toy-actions {
+ display: flex;
+ gap: 0.5rem;
+ margin-top: 1rem;
+ }
 
-        .btn {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+ .btn {
+ padding: 0.6rem 1.2rem;
+ border: none;
+ border-radius: 8px;
+ font-size: 0.9rem;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.3s;
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ }
 
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
+ .btn-primary {
+ background: #0f766e;
+ color: white;
+ }
 
-        .btn-primary:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
-        }
+ .btn-primary:hover {
+ background: #2980b9;
+ transform: translateY(-2px);
+ box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+ }
 
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
-        }
+ .btn-danger {
+ background: #e11d48;
+ color: white;
+ }
 
-        .btn-danger:hover {
-            background: #c0392b;
-        }
+ .btn-danger:hover {
+ background: #be123c;
+ }
 
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
-        }
+ .btn-secondary {
+ background: #78716c;
+ color: white;
+ }
 
-        .btn-secondary:hover {
-            background: #7f8c8d;
-        }
+ .btn-secondary:hover {
+ background: #57534e;
+ }
 
-        .btn:disabled {
-            background: #bdc3c7;
-            cursor: not-allowed;
-            transform: none;
-        }
+ .btn:disabled {
+ background: #bdc3c7;
+ cursor: not-allowed;
+ transform: none;
+ }
 
-        .alert {
-            padding: 2rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
+ .alert {
+ padding: 2rem;
+ border-radius: 12px;
+ margin-bottom: 2rem;
+ text-align: center;
+ }
 
-        .alert-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
+ .alert-info {
+ background: #d1ecf1;
+ color: #0c5460;
+ border: 1px solid #bee5eb;
+ }
 
-        .alert-info h3 {
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
+ .alert-info h3 {
+ margin-bottom: 1rem;
+ font-size: 1.5rem;
+ }
 
-        .alert-info p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
+ .alert-info p {
+ margin-bottom: 1.5rem;
+ font-size: 1.1rem;
+ }
 
-        .wishlist-summary {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
+ .wishlist-summary {
+ background: white;
+ padding: 1.5rem;
+ border-radius: 12px;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+ margin-bottom: 2rem;
+ }
 
-        .wishlist-summary h3 {
-            margin-bottom: 1rem;
-            color: #2c3e50;
-        }
+ .wishlist-summary h3 {
+ margin-bottom: 1rem;
+ color: #2c3e50;
+ }
 
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.75rem 0;
-            border-bottom: 1px solid #ecf0f1;
-        }
+ .summary-item {
+ display: flex;
+ justify-content: space-between;
+ padding: 0.75rem 0;
+ border-bottom: 1px solid #ecf0f1;
+ }
 
-        .summary-item:last-child {
-            border-bottom: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: #e74c3c;
-        }
+ .summary-item:last-child {
+ border-bottom: none;
+ font-weight: bold;
+ font-size: 1.1rem;
+ color: #e11d48;
+ }
 
-        @media (max-width: 768px) {
-            .wishlist-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
+ @media (max-width: 768px) {
+ .wishlist-header {
+ flex-direction: column;
+ align-items: flex-start;
+ gap: 1rem;
+ }
 
-            .wishlist-actions {
-                width: 100%;
-                flex-direction: column;
-            }
+ .wishlist-actions {
+ width: 100%;
+ flex-direction: column;
+ }
 
-            .wishlist-actions .btn {
-                width: 100%;
-                justify-content: center;
-            }
+ .wishlist-actions .btn {
+ width: 100%;
+ justify-content: center;
+ }
 
-            .wishlist-grid {
-                grid-template-columns: 1fr;
-            }
+ .wishlist-grid {
+ grid-template-columns: 1fr;
+ }
 
-            .toy-actions {
-                flex-direction: column;
-            }
+ .toy-actions {
+ flex-direction: column;
+ }
 
-            .toy-actions .btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
+ .toy-actions .btn {
+ width: 100%;
+ justify-content: center;
+ }
+ }
 
-        /* Toast notification styles */
-        .toast {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: white;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            z-index: 1000;
-            animation: slideIn 0.3s ease-out;
-        }
+ /* Toast notification styles */
+ .toast {
+ position: fixed;
+ bottom: 2rem;
+ right: 2rem;
+ background: white;
+ padding: 1rem 1.5rem;
+ border-radius: 8px;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ z-index: 1000;
+ animation: slideIn 0.3s ease-out;
+ }
 
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
+ @keyframes slideIn {
+ from {
+ transform: translateX(400px);
+ opacity: 0;
+ }
+ to {
+ transform: translateX(0);
+ opacity: 1;
+ }
+ }
 
-        .toast.success {
-            border-left: 4px solid #27ae60;
-        }
+ .toast.success {
+ border-left: 4px solid #047857;
+ }
 
-        .toast.error {
-            border-left: 4px solid #e74c3c;
-        }
+ .toast.error {
+ border-left: 4px solid #e11d48;
+ }
 
-        .toast.info {
-            border-left: 4px solid #3498db;
-        }
-    </style>
+ .toast.info {
+ border-left: 4px solid #0f766e;
+ }
+ </style>
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navbar -->
@@ -373,15 +378,15 @@
         <!-- Header and actions -->
         <div class="wishlist-header">
             <h1>
-                <span class="icon">❤️</span>
+                <span class="icon"><i data-lucide="heart" class="icon"></i> </span>
                 My Wishlist
             </h1>
             <div class="wishlist-actions">
                 <button id="clearWishlist" class="btn btn-danger">
-                    🗑️ Clear Wishlist
+                    <i data-lucide="trash-2" class="icon"></i> Clear Wishlist
                 </button>
                 <a href="toys.html" class="btn btn-primary">
-                    🛒 Continue Shopping
+                    <i data-lucide="shopping-bag" class="icon"></i> Continue Shopping
                 </a>
             </div>
         </div>
@@ -396,9 +401,9 @@
     <footer style="background: #2c3e50; color: white; text-align: center; padding: 2rem; margin-top: 4rem;">
         <p>&copy; 2024Smile & Sunshine Toy Store. All rights reserved.</p>
         <p style="margin-top: 0.5rem; font-size: 0.9rem;">
-            <a href="index.html" style="color: #3498db;">Home</a> | 
-            <a href="toys.html" style="color: #3498db;">Browse Toys</a> | 
-            <a href="cart.html" style="color: #3498db;">Cart</a>
+            <a href="index.html" style="color: #0f766e;">Home</a> | 
+            <a href="toys.html" style="color: #0f766e;">Browse Toys</a> | 
+            <a href="cart.html" style="color: #0f766e;">Cart</a>
         </p>
     </footer>
 
@@ -414,58 +419,61 @@
     <script src="js/app.js"></script>
 
     <script>
-        $(document).ready(function() {
-            console.log('💖 Wishlist page loaded');
-            
-            // Update navbar
-            updateNavbar();
-            
-            // Update cart count
-            updateCartBadge();
-            
-            // Initialize Wishlist page
-            if (typeof initWishlistPage === 'function') {
-                initWishlistPage();
-            } else {
-                console.error('❌ initWishlistPage function is not defined');
-                
-                // Fallback: render directly
-                if (typeof renderWishlist === 'function') {
-                    // Check permissions
-                    const currentUser = StorageManager.getCurrentUser();
-                    if (!currentUser) {
-                        window.location.href = 'login.html?redirect=wishlist.html';
-                        return;
-                    }
-                    
-                    if (currentUser.role !== 'customer') {
-                        alert('Only customers can access Wishlist.');
-                        window.location.href = 'index.html';
-                        return;
-                    }
-                    
-                    renderWishlist();
-                    updateWishlistCount();
-                    
-                    // Clear Wishlist button
-                    $('#clearWishlist').on('click', function() {
-                        if (typeof isWishlistEmpty === 'function' && isWishlistEmpty()) {
-                            alert('Wishlist is already empty');
-                            return;
-                        }
-                        
-                        if (confirm('Are you sure you want to clear the Wishlist?')) {
-                            if (typeof clearWishlist === 'function') {
-                                clearWishlist();
-                                renderWishlist();
-                                updateWishlistCount();
-                            }
-                        }
-                    });
-                }
-            }
-        });
-    </script>
+ $(document).ready(function() {
+ console.log(' Wishlist page loaded');
+ 
+ // Update navbar
+ updateNavbar();
+ 
+ // Update cart count
+ updateCartBadge();
+ 
+ // Initialize Wishlist page
+ if (typeof initWishlistPage === 'function') {
+ initWishlistPage();
+ } else {
+ console.error(' initWishlistPage function is not defined');
+ 
+ // Fallback: render directly
+ if (typeof renderWishlist === 'function') {
+ // Check permissions
+ const currentUser = StorageManager.getCurrentUser();
+ if (!currentUser) {
+ window.location.href = 'login.html?redirect=wishlist.html';
+ return;
+ }
+ 
+ if (currentUser.role !== 'customer') {
+ alert('Only customers can access Wishlist.');
+ window.location.href = 'index.html';
+ return;
+ }
+ 
+ renderWishlist();
+ updateWishlistCount();
+ 
+ // Clear Wishlist button
+ $('#clearWishlist').on('click', function() {
+ if (typeof isWishlistEmpty === 'function' && isWishlistEmpty()) {
+ alert('Wishlist is already empty');
+ return;
+ }
+ 
+ if (confirm('Are you sure you want to clear the Wishlist?')) {
+ if (typeof clearWishlist === 'function') {
+ clearWishlist();
+ renderWishlist();
+ updateWishlistCount();
+ }
+ }
+ });
+ }
+ }
+ });
+ </script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

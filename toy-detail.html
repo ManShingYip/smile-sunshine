@@ -14,6 +14,11 @@
     <title>Toy Detail - Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/review.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
     <!-- Navbar -->
@@ -55,13 +60,13 @@
                     
                     <!-- Rating - dynamic display -->
                     <div id="toyRatingSection" style="margin-bottom: 1rem; display: none;">
-                        <span id="toyRatingStars" style="color: #f39c12; font-size: 1.5rem;"></span>
+                        <span id="toyRatingStars" style="color: #d97706; font-size: 1.5rem;"></span>
                         <span id="toyRating">0.0</span>
                         <span style="color: #999;">(<span id="reviewCount">0</span> reviews)</span>
                     </div>
 
                     <!-- Price -->
-                    <div style="font-size: 2rem; color: #667eea; font-weight: bold; margin-bottom: 1rem;">
+                    <div style="font-size: 2rem; color: #ea580c; font-weight: bold; margin-bottom: 1rem;">
                         $<span id="toyPrice">0</span>
                     </div>
 
@@ -74,7 +79,7 @@
                     <!-- Stock status -->
                     <div style="margin-bottom: 1rem;">
                         <strong>Stock:</strong>
-                        <span id="toyStock" style="color: #27ae60;">In stock</span>
+                        <span id="toyStock" style="color: #047857;">In stock</span>
                     </div>
 
                     <!-- Description -->
@@ -101,7 +106,7 @@
 
                 <!-- Product features -->
                 <div class="card">
-                    <h3 class="card-header">✨ Product Features</h3>
+                    <h3 class="card-header"><i data-lucide="sparkles" class="icon"></i> Product Features</h3>
                     <ul id="toyFeatures">
                         <li>Made with high-quality materials</li>
                         <li>Safety-certified</li>
@@ -114,7 +119,7 @@
 
         <!-- Detailed specifications -->
         <div class="card">
-            <h2 class="card-header">📋 Detailed Specifications</h2>
+            <h2 class="card-header"><i data-lucide="clipboard-list" class="icon"></i> Detailed Specifications</h2>
             <table class="table">
                 <tbody id="toySpecs">
                     <tr>
@@ -161,9 +166,9 @@
 
         <!-- Related products - only shown after login -->
         <div class="card" id="recommendedSection" style="display: none;">
-            <h2 class="card-header">💡 Recommended based on your browsing history</h2>
+            <h2 class="card-header"><i data-lucide="lightbulb" class="icon"></i> Recommended based on your browsing history</h2>
             <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">
-                ℹ️ This feature requires you to be logged in and have purchase history
+                <i data-lucide="info" class="icon"></i> This feature requires you to be logged in and have purchase history
             </p>
             <div class="grid grid-4" id="relatedToys">
                 <!-- JavaScript will dynamically generate related products (after login only) -->
@@ -175,7 +180,7 @@
     <div id="editReviewModal" class="modal" style="display: none;">
         <div class="modal-content">
             <span class="close" onclick="closeEditReviewModal()">&times;</span>
-            <h2>✏️ Edit Review</h2>
+            <h2><i data-lucide="pencil" class="icon"></i> Edit Review</h2>
             <form id="editReviewForm" onsubmit="return false;">
                 <div class="form-group">
                     <label>Rating <span style="color: red;">*</span></label>
@@ -219,192 +224,195 @@
     <script src="js/review.js"></script>
     <script src="js/app.js"></script>
     <script>
-        // Dynamic rating display function
-        function loadToyRating(toyId) {
-            const reviews = getReviews(toyId);
-            
-            if (reviews && reviews.length > 0) {
-            // Calculate average rating
-                const avgRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-                
-            // Generate star display
-                const fullStars = Math.floor(avgRating);
-                const hasHalfStar = avgRating % 1 >= 0.5;
-                let starsHtml = '';
-                
-                for (let i = 0; i < fullStars; i++) {
-                    starsHtml += '⭐';
-                }
-                if (hasHalfStar) {
-                    starsHtml += '⭐';
-                }
-                for (let i = starsHtml.length; i < 5; i++) {
-                    starsHtml += '☆';
-                }
-                
-                // Update display
-                $('#toyRatingStars').html('<span style="color: #f39c12; font-size: 1.5rem;">' + starsHtml + '</span>');
-                $('#toyRating').text(avgRating.toFixed(1));
-                $('#reviewCount').text(reviews.length);
-                $('#toyRatingSection').show();
-            } else {
-                // Hide rating section when there are no reviews
-                $('#toyRatingSection').hide();
-            }
-        }
-        
-        // Review system initialization
-        $(document).ready(function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const toyId = urlParams.get('id');
-            
-            if (toyId && typeof renderRatingSummary === 'function') {
-                // Load dynamic rating
-                loadToyRating(toyId);
-                
-                // Render rating summary
-                renderRatingSummary(toyId, 'ratingSummary');
-                
-                // Render review list
-                renderReviews(toyId, 'reviewsList');
-                
-                // Render review form
-                const currentUser = StorageManager.getCurrentUser();
-                const $formContainer = $('#reviewFormContainer');
-                
-                if (!currentUser) {
-                    // Not logged in
-                    $formContainer.html(`
-                        <div class="review-notice">
-                            <p>Please <a href="login.html">log in</a> before leaving a review</p>
-                        </div>
-                    `);
-                } else if (currentUser.role !== 'customer') {
-                    // Not a customer
-                    $formContainer.html(`
-                        <div class="review-notice">
-                            <p>Only customers can leave reviews</p>
-                        </div>
-                    `);
-                } else {
-                    const canReview = canUserReview(currentUser.id, toyId);
-                    
-                    if (!canReview.canReview) {
-                        // Does not meet review conditions
-                        $formContainer.html(`
-                            <div class="review-notice">
-                                <p>${canReview.reason}</p>
-                            </div>
-                        `);
-                    } else {
-                        // Can review, show form
-                        $formContainer.html(`
-                            <div class="review-form">
-                                <h3>Leave Your Review</h3>
-                                <form id="reviewForm">
-                                    <div class="form-group">
-                                        <label>Rating <span class="required">*</span></label>
-                                        <div class="star-rating-input" id="starRating">
-                                            <span class="star" data-rating="1">☆</span>
-                                            <span class="star" data-rating="2">☆</span>
-                                            <span class="star" data-rating="3">☆</span>
-                                            <span class="star" data-rating="4">☆</span>
-                                            <span class="star" data-rating="5">☆</span>
-                                        </div>
-                                        <input type="hidden" id="ratingValue" name="rating" required>
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label>Review content <span class="required">*</span></label>
-                                        <textarea id="reviewComment" name="comment" 
-                                                  placeholder="Share your experience..." 
-                                                  rows="5" 
-                                                  maxlength="500" required></textarea>
-                                        <div class="char-count">
-                                            <span id="charCount">0</span>/500
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-actions">
-                                        <button type="button" class="btn-cancel" onclick="$('#reviewForm')[0].reset(); $('.star').removeClass('selected').text('☆'); $('#charCount').text('0');">Cancel</button>
-                                        <button type="submit" class="btn-submit-review">Submit Review</button>
-                                    </div>
-                                </form>
-                            </div>
-                        `);
-                        
-                        // Star selection events
-                        $('.star').on('click', function() {
-                            const rating = $(this).data('rating');
-                            $('#ratingValue').val(rating);
-                            
-                            $('.star').each(function() {
-                                if ($(this).data('rating') <= rating) {
-                                    $(this).addClass('selected').text('⭐');
-                                } else {
-                                    $(this).removeClass('selected').text('☆');
-                                }
-                            });
-                        });
-                        
-                        // Character count
-                        $('#reviewComment').on('input', function() {
-                            const len = $(this).val().length;
-                            $('#charCount').text(len);
-                            
-                            const $charCount = $('#charCount');
-                            $charCount.removeClass('warning error');
-                            
-                            if (len > 450) {
-                                $charCount.addClass('warning');
-                            }
-                            if (len === 500) {
-                                $charCount.addClass('error');
-                            }
-                        });
-                        
-                        // Submit review
-                        $('#reviewForm').on('submit', function(e) {
-                            e.preventDefault();
-                            
-                            const rating = $('#ratingValue').val();
-                            const comment = $('#reviewComment').val().trim();
-                            
-                            if (!rating) {
-                                alert('⚠️ Please select a rating');
-                                return;
-                            }
-                            
-                            if (!comment) {
-                                alert('⚠️ Please enter your review');
-                                return;
-                            }
-                            
-                            const reviewData = {
-                                rating: rating,
-                                comment: comment
-                            };
-                            
-                            const review = addReview(toyId, reviewData);
-                            
-                            if (review) {
-                                alert('✅ Review submitted successfully! Thank you for your feedback');
-                                // Reset form
-                                $('#reviewForm')[0].reset();
-                                $('.star').removeClass('selected').text('☆');
-                                $('#charCount').text('0');
-                                // Re-render reviews
-                                renderReviews(toyId, 'reviewsList');
-                                renderRatingSummary(toyId, 'ratingSummary');
-                            } else {
-                                alert('❌ Failed to submit review. You may have already reviewed this product');
-                            }
-                        });
-                    }
-                }
-            }
-        });
-    </script>
+ // Dynamic rating display function
+ function loadToyRating(toyId) {
+ const reviews = getReviews(toyId);
+ 
+ if (reviews && reviews.length > 0) {
+ // Calculate average rating
+ const avgRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+ 
+ // Generate star display
+ const fullStars = Math.floor(avgRating);
+ const hasHalfStar = avgRating % 1 >= 0.5;
+ let starsHtml = '';
+ 
+ for (let i = 0; i < fullStars; i++) {
+ starsHtml += '';
+ }
+ if (hasHalfStar) {
+ starsHtml += '';
+ }
+ for (let i = starsHtml.length; i < 5; i++) {
+ starsHtml += '☆';
+ }
+ 
+ // Update display
+ $('#toyRatingStars').html('<span style="color: #d97706; font-size: 1.5rem;">' + starsHtml + '</span>');
+ $('#toyRating').text(avgRating.toFixed(1));
+ $('#reviewCount').text(reviews.length);
+ $('#toyRatingSection').show();
+ } else {
+ // Hide rating section when there are no reviews
+ $('#toyRatingSection').hide();
+ }
+ }
+ 
+ // Review system initialization
+ $(document).ready(function() {
+ const urlParams = new URLSearchParams(window.location.search);
+ const toyId = urlParams.get('id');
+ 
+ if (toyId && typeof renderRatingSummary === 'function') {
+ // Load dynamic rating
+ loadToyRating(toyId);
+ 
+ // Render rating summary
+ renderRatingSummary(toyId, 'ratingSummary');
+ 
+ // Render review list
+ renderReviews(toyId, 'reviewsList');
+ 
+ // Render review form
+ const currentUser = StorageManager.getCurrentUser();
+ const $formContainer = $('#reviewFormContainer');
+ 
+ if (!currentUser) {
+ // Not logged in
+ $formContainer.html(`
+ <div class="review-notice">
+ <p>Please <a href="login.html">log in</a> before leaving a review</p>
+ </div>
+ `);
+ } else if (currentUser.role !== 'customer') {
+ // Not a customer
+ $formContainer.html(`
+ <div class="review-notice">
+ <p>Only customers can leave reviews</p>
+ </div>
+ `);
+ } else {
+ const canReview = canUserReview(currentUser.id, toyId);
+ 
+ if (!canReview.canReview) {
+ // Does not meet review conditions
+ $formContainer.html(`
+ <div class="review-notice">
+ <p>${canReview.reason}</p>
+ </div>
+ `);
+ } else {
+ // Can review, show form
+ $formContainer.html(`
+ <div class="review-form">
+ <h3>Leave Your Review</h3>
+ <form id="reviewForm">
+ <div class="form-group">
+ <label>Rating <span class="required">*</span></label>
+ <div class="star-rating-input" id="starRating">
+ <span class="star" data-rating="1">☆</span>
+ <span class="star" data-rating="2">☆</span>
+ <span class="star" data-rating="3">☆</span>
+ <span class="star" data-rating="4">☆</span>
+ <span class="star" data-rating="5">☆</span>
+ </div>
+ <input type="hidden" id="ratingValue" name="rating" required>
+ </div>
+ 
+ <div class="form-group">
+ <label>Review content <span class="required">*</span></label>
+ <textarea id="reviewComment" name="comment" 
+ placeholder="Share your experience..." 
+ rows="5" 
+ maxlength="500" required></textarea>
+ <div class="char-count">
+ <span id="charCount">0</span>/500
+ </div>
+ </div>
+ 
+ <div class="form-actions">
+ <button type="button" class="btn-cancel" onclick="$('#reviewForm')[0].reset(); $('.star').removeClass('selected').text('☆'); $('#charCount').text('0');">Cancel</button>
+ <button type="submit" class="btn-submit-review">Submit Review</button>
+ </div>
+ </form>
+ </div>
+ `);
+ 
+ // Star selection events
+ $('.star').on('click', function() {
+ const rating = $(this).data('rating');
+ $('#ratingValue').val(rating);
+ 
+ $('.star').each(function() {
+ if ($(this).data('rating') <= rating) {
+ $(this).addClass('selected').text('');
+ } else {
+ $(this).removeClass('selected').text('☆');
+ }
+ });
+ });
+ 
+ // Character count
+ $('#reviewComment').on('input', function() {
+ const len = $(this).val().length;
+ $('#charCount').text(len);
+ 
+ const $charCount = $('#charCount');
+ $charCount.removeClass('warning error');
+ 
+ if (len > 450) {
+ $charCount.addClass('warning');
+ }
+ if (len === 500) {
+ $charCount.addClass('error');
+ }
+ });
+ 
+ // Submit review
+ $('#reviewForm').on('submit', function(e) {
+ e.preventDefault();
+ 
+ const rating = $('#ratingValue').val();
+ const comment = $('#reviewComment').val().trim();
+ 
+ if (!rating) {
+ alert(' Please select a rating');
+ return;
+ }
+ 
+ if (!comment) {
+ alert(' Please enter your review');
+ return;
+ }
+ 
+ const reviewData = {
+ rating: rating,
+ comment: comment
+ };
+ 
+ const review = addReview(toyId, reviewData);
+ 
+ if (review) {
+ alert(' Review submitted successfully! Thank you for your feedback');
+ // Reset form
+ $('#reviewForm')[0].reset();
+ $('.star').removeClass('selected').text('☆');
+ $('#charCount').text('0');
+ // Re-render reviews
+ renderReviews(toyId, 'reviewsList');
+ renderRatingSummary(toyId, 'ratingSummary');
+ } else {
+ alert(' Failed to submit review. You may have already reviewed this product');
+ }
+ });
+ }
+ }
+ }
+ });
+ </script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

@@ -95,7 +95,7 @@ function initToysData() {
     
     // If data already exists, do not initialize again
     if (toys && toys.length > 0) {
-        console.log(`✅ Loaded ${toys.length} toys`);
+        console.log(` Loaded ${toys.length} toys`);
         return toys;
     }
     
@@ -305,7 +305,7 @@ function initToysData() {
     
     // Save to LocalStorage
     StorageManager.setToys(toys);
-    console.log(`✅ Initialized ${toys.length} toys`);
+    console.log(` Initialized ${toys.length} toys`);
     
     return toys;
 }
@@ -506,10 +506,10 @@ function addToy(toyData) {
         toys.push(newToy);
         StorageManager.setToys(toys);
         
-        console.log('✅ Toy added successfully:', newToy.name);
+        console.log(' Toy added successfully:', newToy.name);
         return true;
     } catch (error) {
-        console.error('❌ Failed to add toy:', error);
+        console.error(' Failed to add toy:', error);
         return false;
     }
 }
@@ -526,7 +526,7 @@ function updateToy(toyId, updateData) {
         const index = toys.findIndex(toy => toy.id === toyId);
         
         if (index === -1) {
-            console.error('❌ Toy not found:', toyId);
+            console.error(' Toy not found:', toyId);
             return false;
         }
         
@@ -539,10 +539,10 @@ function updateToy(toyId, updateData) {
         };
         
         StorageManager.setToys(toys);
-        console.log('✅ Toy updated successfully:', toyId);
+        console.log(' Toy updated successfully:', toyId);
         return true;
     } catch (error) {
-        console.error('❌ Failed to update toy:', error);
+        console.error(' Failed to update toy:', error);
         return false;
     }
 }
@@ -558,15 +558,15 @@ function deleteToy(toyId) {
         const filteredToys = toys.filter(toy => toy.id !== toyId);
         
         if (filteredToys.length === toys.length) {
-            console.error('❌ Toy not found:', toyId);
+            console.error(' Toy not found:', toyId);
             return false;
         }
         
         StorageManager.setToys(filteredToys);
-        console.log('✅ Toy deleted successfully:', toyId);
+        console.log(' Toy deleted successfully:', toyId);
         return true;
     } catch (error) {
-        console.error('❌ Failed to delete toy:', error);
+        console.error(' Failed to delete toy:', error);
         return false;
     }
 }
@@ -583,20 +583,20 @@ function updateStock(toyId, quantity) {
         const toy = toys.find(t => t.id === toyId);
         
         if (!toy) {
-            console.error('❌ Toy not found:', toyId);
+            console.error(' Toy not found:', toyId);
             return false;
         }
         
         const newStock = toy.stock + quantity;
         
         if (newStock < 0) {
-            console.error('❌ Insufficient stock');
+            console.error(' Insufficient stock');
             return false;
         }
         
         return updateToy(toyId, { stock: newStock });
     } catch (error) {
-        console.error('❌ Failed to update stock:', error);
+        console.error(' Failed to update stock:', error);
         return false;
     }
 }
@@ -658,5 +658,5 @@ function getBestSellingToys(limit = 5) {
  */
 $(document).ready(function() {
     initToysData();
-    console.log('🧸 Toys-data.js loaded');
+    console.log(' Toys-data.js loaded');
 });

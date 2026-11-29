@@ -24,63 +24,63 @@ function register() {
     
     // 2. Check agreement to terms - MUST be checked before any other validation
     if (!agreeTerms) {
-        showError('❌ You must read and agree to the Terms of Use and Privacy Policy before registering', 'registerError');
+        showError(' You must read and agree to the Terms of Use and Privacy Policy before registering', 'registerError');
         $('html, body').animate({ scrollTop: $('#agreeTerms').offset().top - 100 }, 300);
         return false;
     }
     
     // 3. Basic validation - all fields are required
     if (!name || !email || !password || !confirmPassword) {
-        showError('❌ Please fill in all required fields', 'registerError');
+        showError(' Please fill in all required fields', 'registerError');
         return false;
     }
     
     // 3. Basic validation - all fields are required
     if (!name || !email || !password || !confirmPassword) {
-        showError('❌ Please fill in all required fields', 'registerError');
+        showError(' Please fill in all required fields', 'registerError');
         return false;
     }
     
     // 4. Name validation - 2-50 characters, allow letters, spaces, dot, hyphen
     const nameRegex = /^[\u4e00-\u9fa5a-zA-Z\s.\-]{2,50}$/;
     if (!nameRegex.test(name.trim())) {
-        showError('❌ Invalid name format (2-50 characters, only letters, spaces, dot and hyphen allowed)', 'registerError');
+        showError(' Invalid name format (2-50 characters, only letters, spaces, dot and hyphen allowed)', 'registerError');
         return false;
     }
     
     // 5. Email format validation - must be standard format
     if (!validateEmail(email)) {
-        showError('❌ Invalid email format (e.g. name@example.com)', 'registerError');
+        showError(' Invalid email format (e.g. name@example.com)', 'registerError');
         return false;
     }
     
     // 6. Email length check - no more than 100 characters
     if (email.length > 100) {
-        showError('❌ Email length cannot exceed 100 characters', 'registerError');
+        showError(' Email length cannot exceed 100 characters', 'registerError');
         return false;
     }
     
     // 7. Email duplicate check - case insensitive
     const users = StorageManager.getUsers();
     if (users.some(user => user.email.toLowerCase() === email.toLowerCase())) {
-        showError('❌ This email is already registered, please use another one', 'registerError');
+        showError(' This email is already registered, please use another one', 'registerError');
         return false;
     }
     
     // 8. Password strength validation - at least 6 characters, no more than 50
     if (password.length < 6) {
-        showError('❌ Password must be at least 6 characters', 'registerError');
+        showError(' Password must be at least 6 characters', 'registerError');
         return false;
     }
     
     if (password.length > 50) {
-        showError('❌ Password cannot exceed 50 characters', 'registerError');
+        showError(' Password cannot exceed 50 characters', 'registerError');
         return false;
     }
     
     // 9. Password confirmation - must match exactly
     if (password !== confirmPassword) {
-        showError('❌ The two passwords do not match', 'registerError');
+        showError(' The two passwords do not match', 'registerError');
         return false;
     }
     
@@ -95,7 +95,7 @@ function register() {
         address = $('#registerAddress').val().trim();
         
         if (!phone || !address) {
-            showError('❌ Please enter phone number and address', 'registerError');
+            showError(' Please enter phone number and address', 'registerError');
             return false;
         }
         
@@ -103,13 +103,13 @@ function register() {
         const cleanPhone = phone.replace(/[\s\-]/g, '');
         const phoneRegex = /^[2-9][0-9]{7}$/;
         if (!phoneRegex.test(cleanPhone)) {
-            showError('❌ Please enter a valid Hong Kong phone number (8 digits, cannot start with 0 or 1)', 'registerError');
+            showError(' Please enter a valid Hong Kong phone number (8 digits, cannot start with 0 or 1)', 'registerError');
             return false;
         }
         
         // Address validation - 10-200 characters
         if (address.length < 10 || address.length > 200) {
-            showError('❌ Address length must be between 10 and 200 characters', 'registerError');
+            showError(' Address length must be between 10 and 200 characters', 'registerError');
             return false;
         }
         
@@ -117,15 +117,15 @@ function register() {
         // Sales requires verification key
         salesKey = $('#registerSalesKey').val().trim();
         
-        // ⚠️ Sales key validation (must match exactly, case sensitive)
+        //  Sales key validation (must match exactly, case sensitive)
         if (!salesKey) {
-            showError('❌ Please enter the sales verification key', 'registerError');
+            showError(' Please enter the sales verification key', 'registerError');
             return false;
         }
         
         if (salesKey !== 'SALES2024') {
-            $('#salesKeyError').text('❌ Incorrect sales key! Please make sure you have the correct, case-sensitive key provided by the company.').show();
-            showError('❌ Sales key is incorrect', 'registerError');
+            $('#salesKeyError').text(' Incorrect sales key! Please make sure you have the correct, case-sensitive key provided by the company.').show();
+            showError(' Sales key is incorrect', 'registerError');
             return false;
         }
     }
@@ -165,7 +165,7 @@ function register() {
     }
     
     // 14. Show success message
-    showSuccess('🎉 Registration successful! Redirecting...');
+    showSuccess(' Registration successful! Redirecting...');
     
     // 15. Redirect based on role
     setTimeout(() => {
@@ -225,19 +225,19 @@ function login() {
     
     // 2. Field check - cannot be empty
     if (!email || !password) {
-        $('#loginError').text('❌ Please enter email and password').show();
+        $('#loginError').text(' Please enter email and password').show();
         return false;
     }
     
     // 3. Email format validation - must be valid
     if (!validateEmail(email)) {
-        $('#loginError').text('❌ Invalid email format').show();
+        $('#loginError').text(' Invalid email format').show();
         return false;
     }
     
     // 4. Password length validation - at least 6 characters
     if (password.length < 6) {
-        $('#loginError').text('❌ Password is too short (at least 6 characters)').show();
+        $('#loginError').text(' Password is too short (at least 6 characters)').show();
         return false;
     }
     
@@ -250,7 +250,7 @@ function login() {
     
     // 6. Validation failed - email or password incorrect
     if (!user) {
-        $('#loginError').text('❌ Incorrect email or password, please try again').show();
+        $('#loginError').text(' Incorrect email or password, please try again').show();
         // Clear password field
         $('#loginPassword').val('');
         return false;
@@ -275,7 +275,7 @@ function login() {
     
     // 9. Show success message
     const roleText = user.role === 'customer' ? 'customer' : 'sales staff';
-    showSuccess(`✅ Login successful! Welcome ${roleText} ${user.name}`);
+    showSuccess(` Login successful! Welcome ${roleText} ${user.name}`);
     
     // 10. Redirect based on role
     setTimeout(() => {
@@ -302,7 +302,7 @@ function logout() {
         StorageManager.removeCurrentUser();
         
         // 3. Show message
-        alert('✅ Logged out successfully');
+        alert(' Logged out successfully');
         
         // 4. Check current path and redirect
         // If in subdirectory (pages-customer/, pages-sales/), go up one level
@@ -356,13 +356,7 @@ function showError(message, elementId = 'loginError') {
     const $errorElement = $(`#${elementId}`);
     
     if ($errorElement.length) {
-        $errorElement.text(message).show().css({
-            'color': '#d32f2f',
-            'background-color': '#ffebee',
-            'padding': '10px',
-            'border-radius': '4px',
-            'margin-bottom': '10px'
-        });
+        $errorElement.text(message).show().css({'color': '#d32f2f','background-color': '#ffebee','padding': '10px','border-radius': '4px','margin-bottom': '10px'});
         
         // Auto hide after 3 seconds
         setTimeout(() => {
@@ -382,19 +376,7 @@ function showSuccess(message) {
     // Create success message element
     const $successDiv = $('<div class="alert alert-success">')
         .html(message)
-        .css({
-            'position': 'fixed',
-            'top': '20px',
-            'left': '50%',
-            'transform': 'translateX(-50%)',
-            'background-color': '#4caf50',
-            'color': 'white',
-            'padding': '15px 30px',
-            'border-radius': '4px',
-            'box-shadow': '0 2px 8px rgba(0,0,0,0.2)',
-            'z-index': '9999',
-            'font-size': '16px'
-        })
+        .css({'position': 'fixed','top': '20px','left': '50%','transform': 'translateX(-50%)','background-color': '#059669','color': 'white','padding': '15px 30px','border-radius': '4px','box-shadow': '0 2px 8px rgba(0,0,0,0.2)','z-index': '9999','font-size': '16px'})
         .hide()
         .appendTo('body')
         .fadeIn(300);
@@ -452,7 +434,7 @@ function initLoginPage() {
         window.location.href = 'register.html';
     });
     
-    console.log('✅ Login page initialized');
+    console.log(' Login page initialized');
 }
 
 /**
@@ -502,7 +484,7 @@ function initRegisterPage() {
         const confirmPassword = $('#registerConfirmPassword').val();
         
         if (confirmPassword && password !== confirmPassword) {
-            $('#confirmPasswordError').text('⚠️ Passwords do not match').show().css('color', '#ff9800');
+            $('#confirmPasswordError').text(' Passwords do not match').show().css('color', '#ff9800');
         } else {
             $('#confirmPasswordError').hide();
         }
@@ -516,7 +498,7 @@ function initRegisterPage() {
         }
     });
     
-    console.log('✅ Register page initialized');
+    console.log(' Register page initialized');
 }
 
 // ========== Permission Control ==========
@@ -532,30 +514,30 @@ function checkPagePermission(requiredRole, redirectUrl = '../login.html') {
     
     // Not logged in - redirect to login page
     if (!currentUser) {
-        console.warn('⚠️ Access denied: User not logged in');
-        alert('⚠️ Please login first to access this page');
+        console.warn(' Access denied: User not logged in');
+        alert(' Please login first to access this page');
         window.location.href = redirectUrl;
         return false;
     }
     
     // Role mismatch - redirect to appropriate page
     if (currentUser.role !== requiredRole) {
-        console.warn(`⚠️ Access denied: User role is ${currentUser.role}, required ${requiredRole}`);
+        console.warn(` Access denied: User role is ${currentUser.role}, required ${requiredRole}`);
         
         if (requiredRole === 'sales') {
             // Non-sales user trying to access sales pages
-            alert('⚠️ This is a sales staff only area. You will be redirected to the customer homepage.');
+            alert(' This is a sales staff only area. You will be redirected to the customer homepage.');
             window.location.href = '../index.html';
         } else if (requiredRole === 'customer') {
             // Non-customer user trying to access customer pages
-            alert('⚠️ This is a customer only area. You will be redirected to the sales dashboard.');
+            alert(' This is a customer only area. You will be redirected to the sales dashboard.');
             window.location.href = '../pages-sales/sales-dashboard.html';
         }
         return false;
     }
     
     // Permission verified
-    console.log(`✅ Permission verified: ${currentUser.role} accessing ${requiredRole} page`);
+    console.log(` Permission verified: ${currentUser.role} accessing ${requiredRole} page`);
     return true;
 }
 
@@ -568,7 +550,7 @@ function initSalesPageProtection() {
     
     if (isPermitted) {
         const currentUser = StorageManager.getCurrentUser();
-        console.log(`✅ Sales page loaded: ${currentUser.name} (${currentUser.staffNumber})`);
+        console.log(` Sales page loaded: ${currentUser.name} (${currentUser.staffNumber})`);
         
         // Update user info display
         updateSalesUserDisplay(currentUser);
@@ -584,7 +566,7 @@ function initCustomerPageProtection() {
     
     if (isPermitted) {
         const currentUser = StorageManager.getCurrentUser();
-        console.log(`✅ Customer page loaded: ${currentUser.name}`);
+        console.log(` Customer page loaded: ${currentUser.name}`);
     }
 }
 
@@ -597,7 +579,7 @@ function updateSalesUserDisplay(user) {
     const userInfoElements = document.querySelectorAll('.user-only span');
     userInfoElements.forEach(element => {
         if (element.textContent.includes('SALES')) {
-            element.textContent = `👤 ${user.name.toUpperCase()} (${user.staffNumber})`;
+            element.textContent = ` ${user.name.toUpperCase()} (${user.staffNumber})`;
         }
     });
 }
@@ -630,5 +612,5 @@ $(document).ready(function() {
         initRegisterPage();
     }
     
-    console.log('🔐 Auth.js loaded');
+    console.log(' Auth.js loaded');
 });

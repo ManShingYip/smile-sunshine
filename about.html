@@ -13,6 +13,11 @@
     <link rel="icon" type="image/png" href="image/logo/logo.png">
     <title>About Us -Smile & Sunshine</title>
     <link rel="stylesheet" href="css/main.css">
+    <!-- Design layer: fonts + theme (must load after other stylesheets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -38,7 +43,7 @@
 
     <!-- Main Content -->
     <div class="container">
-        <h1 class="page-title">ℹ️ About Smile & Sunshine</h1>
+        <h1 class="page-title"><i data-lucide="info" class="icon"></i> About Smile & Sunshine</h1>
 
         <!-- Company Introduction -->
         <div class="card">
@@ -56,7 +61,7 @@
         <!-- Mission and Vision -->
         <div class="grid grid-2">
             <div class="card">
-                <h2 class="card-header">🎯 Our Mission</h2>
+                <h2 class="card-header"><i data-lucide="target" class="icon"></i> Our Mission</h2>
                 <ul>
                     <li>Provide high-quality and safe toys for children</li>
                     <li>Inspire children's creativity and imagination</li>
@@ -66,7 +71,7 @@
             </div>
 
             <div class="card">
-                <h2 class="card-header">🌟 Our Vision</h2>
+                <h2 class="card-header"><i data-lucide="sparkles" class="icon"></i> Our Vision</h2>
                 <ul>
                     <li>Become the most trusted toy brand in Hong Kong</li>
                     <li>Make quality toys available to every child</li>
@@ -78,18 +83,18 @@
 
         <!-- Core Values -->
         <div class="card">
-            <h2 class="card-header">💎 Our Core Values</h2>
+            <h2 class="card-header"><i data-lucide="gem" class="icon"></i> Our Core Values</h2>
             <div class="grid grid-3">
                 <div>
-                    <h3>🛡️ Safety First</h3>
+                    <h3><i data-lucide="shield-check" class="icon"></i> Safety First</h3>
                     <p>All toys go through strict safety checks and meet international standards so parents can feel at ease.</p>
                 </div>
                 <div>
-                    <h3>✅ Quality Assurance</h3>
+                    <h3><i data-lucide="circle-check" class="icon"></i> Quality Assurance</h3>
                     <p>We use quality materials and care about every detail to make sure toys are durable and eco-friendly.</p>
                 </div>
                 <div>
-                    <h3>❤️ Customers First</h3>
+                    <h3><i data-lucide="heart" class="icon"></i> Customers First</h3>
                     <p>We offer friendly customer service, fast delivery, and reliable after-sales support.</p>
                 </div>
             </div>
@@ -97,7 +102,7 @@
 
         <!-- Contact Info -->
         <div class="card">
-            <h2 class="card-header">📞 Contact Us</h2>
+            <h2 class="card-header"><i data-lucide="phone" class="icon"></i> Contact Us</h2>
             <p><strong>Address:</strong> 15 Baptist University Road, Kowloon Tong, Hong Kong</p>
             <p><strong>Phone:</strong> +852 3411 2200</p>
             <p><strong>Email:</strong> info@smileandsunshine.com</p>
@@ -121,5 +126,8 @@
     <script src="js/orders.js"></script>
     <script src="js/app.js"></script>
     <script src="js/demo-seed.js"></script>
+    <!-- Icons: Lucide (pinned) -->
+    <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
+    <script src="js/icons.js"></script>
 </body>
 </html>

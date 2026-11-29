@@ -17,20 +17,11 @@ const ORDER_STATUS = {
     CANCELLED: 'cancelled',       // Cancelled
     PENDING_REVIEW: 'pending-review',  // Pending review (custom order)
     APPROVED: 'approved',         // Approved (custom order)
-    REJECTED: 'rejected'          // Rejected (custom order)
+    REJECTED: 'rejected'// Rejected (custom order)
 };
 
 // Order status display text
-const ORDER_STATUS_TEXT = {
-    'pending': 'Pending',
-    'processing': 'Processing',
-    'shipped': 'Shipped',
-    'delivered': 'Delivered',
-    'cancelled': 'Cancelled',
-    'pending-review': '⏳ Pending review',
-    'approved': '✅ Approved',
-    'rejected': '❌ Rejected'
-};
+const ORDER_STATUS_TEXT = {'pending': 'Pending','processing': 'Processing','shipped': 'Shipped','delivered': 'Delivered','cancelled': 'Cancelled','pending-review': ' Pending review','approved': ' Approved','rejected': ' Rejected'};
 
 // ========== Order ID generation ==========
 
@@ -74,8 +65,7 @@ function validateCart() {
             issues.push({
                 toyId: item.toyId,
                 toyName: 'Unknown product',
-                issue: 'Product does not exist'
-            });
+                issue: 'Product does not exist'});
             return;
         }
         
@@ -84,8 +74,7 @@ function validateCart() {
             issues.push({
                 toyId: item.toyId,
                 toyName: toy.name,
-                issue: 'Product is no longer available'
-            });
+                issue: 'Product is no longer available'});
             return;
         }
         
@@ -94,8 +83,7 @@ function validateCart() {
             issues.push({
                 toyId: item.toyId,
                 toyName: toy.name,
-                issue: `Insufficient stock (need ${item.quantity}, only ${toy.stock} left)`
-            });
+                issue: `Insufficient stock (need ${item.quantity}, only ${toy.stock} left)`});
         }
     });
     
@@ -205,8 +193,7 @@ function createOrder(orderData) {
                 timestamp: new Date().toISOString(),
                 changedBy: currentUser.id,
                 changedByName: currentUser.name,
-                note: 'Order placed by customer.'
-            }]
+                note: 'Order placed by customer.'}]
         };
         
         // 5. Deduct stock (use new StorageManager method)
@@ -216,9 +203,7 @@ function createOrder(orderData) {
         order.items.forEach(item => {
             const result = StorageManager.deductStock(
                 item.toyId, 
-                item.quantity, 
-                `Order deduction (${order.id})`
-            );
+                item.quantity,`Order deduction (${order.id})`);
             
             if (!result.success) {
                 stockUpdateFailed = true;
@@ -243,11 +228,11 @@ function createOrder(orderData) {
         // 7. Clear cart
         clearCart();
         
-        console.log('✅ Order created successfully:', order.id);
+        console.log(' Order created successfully:', order.id);
         return order;
         
     } catch (error) {
-        console.error('❌ Failed to create order:', error);
+        console.error(' Failed to create order:', error);
         showToast('Failed to create order', 'error');
         return null;
     }
@@ -367,12 +352,7 @@ function updateOrderStatus(orderId, newStatus) {
         }
         
         // 4. Check status flow constraints
-        const statusFlow = {
-            'pending': ['processing', 'cancelled'],           // Pending → Processing or Cancelled
-            'processing': ['shipped', 'cancelled'],           // Processing → Shipped or Cancelled
-            'shipped': ['delivered'],                         // Shipped → Delivered (final)
-            'delivered': [],                                  // Delivered (final)
-            'cancelled': []                                   // Cancelled (final)
+        const statusFlow = {'pending': ['processing', 'cancelled'],           // Pending → Processing or Cancelled'processing': ['shipped', 'cancelled'],           // Processing → Shipped or Cancelled'shipped': ['delivered'],                         // Shipped → Delivered (final)'delivered': [],                                  // Delivered (final)'cancelled': []                                   // Cancelled (final)
         };
         
         const currentStatus = order.status;
@@ -380,13 +360,13 @@ function updateOrderStatus(orderId, newStatus) {
         
         if (!allowedNextStatuses.includes(newStatus)) {
             if (currentStatus === 'shipped') {
-                showToast('❌ Order has been shipped and can only be changed to "Delivered"', 'error');
+                showToast(' Order has been shipped and can only be changed to "Delivered"', 'error');
             } else if (currentStatus === 'delivered') {
-                showToast('❌ Order is completed and cannot be updated', 'error');
+                showToast(' Order is completed and cannot be updated', 'error');
             } else if (currentStatus === 'cancelled') {
-                showToast('❌ Order has been cancelled and cannot be updated', 'error');
+                showToast(' Order has been cancelled and cannot be updated', 'error');
             } else {
-                showToast(`❌ It is not allowed to change directly from "${ORDER_STATUS_TEXT[currentStatus]}" to "${ORDER_STATUS_TEXT[newStatus]}"`, 'error');
+                showToast(` It is not allowed to change directly from "${ORDER_STATUS_TEXT[currentStatus]}" to "${ORDER_STATUS_TEXT[newStatus]}"`, 'error');
             }
             return false;
         }
@@ -408,9 +388,7 @@ function updateOrderStatus(orderId, newStatus) {
                 order.items.forEach(item => {
                     StorageManager.restoreStock(
                         item.toyId,
-                        item.quantity,
-                        `Order cancelled by sales (${orderId})`
-                    );
+                        item.quantity,`Order cancelled by sales (${orderId})`);
                 });
             }
         }
@@ -422,14 +400,13 @@ function updateOrderStatus(orderId, newStatus) {
             timestamp: now,
             changedBy: currentUser.id,
             changedByName: currentUser.name,
-            note: 'Status updated by sales.'
-        });
+            note: 'Status updated by sales.'});
 
         const success = StorageManager.updateOrder(order);
         
         if (success) {
             showToast(`Order status updated to "${ORDER_STATUS_TEXT[newStatus]}"`, 'success');
-            console.log('✅ Order status updated:', orderId, currentStatus, '→', newStatus);
+            console.log(' Order status updated:', orderId, currentStatus, '→', newStatus);
             return true;
         } else {
             showToast('Update failed', 'error');
@@ -437,7 +414,7 @@ function updateOrderStatus(orderId, newStatus) {
         }
         
     } catch (error) {
-        console.error('❌ Failed to update order status:', error);
+        console.error(' Failed to update order status:', error);
         showToast('Update failed', 'error');
         return false;
     }
@@ -476,14 +453,12 @@ function cancelOrder(orderId) {
             order.items.forEach(item => {
                 const result = StorageManager.restoreStock(
                     item.toyId, 
-                    item.quantity, 
-                    `Order cancelled (${orderId})`
-                );
+                    item.quantity,`Order cancelled (${orderId})`);
                 
                 if (result.success) {
-                    console.log(`✅ Stock restored: ${item.toyName} +${item.quantity}`);
+                    console.log(` Stock restored: ${item.toyName} +${item.quantity}`);
                 } else {
-                    console.error(`❌ Failed to restore stock: ${result.message}`);
+                    console.error(` Failed to restore stock: ${result.message}`);
                 }
             });
         }
@@ -501,14 +476,13 @@ function cancelOrder(orderId) {
             timestamp: cancelledAt,
             changedBy: currentUser.id,
             changedByName: currentUser.name,
-            note: 'Order cancelled by customer.'
-        });
+            note: 'Order cancelled by customer.'});
 
         const success = StorageManager.updateOrder(order);
         
         if (success) {
             showToast('Order has been cancelled', 'success');
-            console.log('✅ Order cancelled:', orderId);
+            console.log(' Order cancelled:', orderId);
             return true;
         } else {
             showToast('Cancellation failed', 'error');
@@ -516,7 +490,7 @@ function cancelOrder(orderId) {
         }
         
     } catch (error) {
-        console.error('❌ Failed to cancel order:', error);
+        console.error(' Failed to cancel order:', error);
         showToast('Cancellation failed', 'error');
         return false;
     }
@@ -563,8 +537,8 @@ function approveCustomizeOrder(orderId) {
         const success = StorageManager.updateOrder(order);
         
         if (success) {
-            showToast('✅ Customized order has been approved', 'success');
-            console.log('✅ Order approved:', orderId);
+            showToast(' Customized order has been approved', 'success');
+            console.log(' Order approved:', orderId);
             return true;
         } else {
             showToast('Approval failed', 'error');
@@ -572,7 +546,7 @@ function approveCustomizeOrder(orderId) {
         }
         
     } catch (error) {
-        console.error('❌ Failed to approve order:', error);
+        console.error(' Failed to approve order:', error);
         showToast('Approval failed', 'error');
         return false;
     }
@@ -621,8 +595,8 @@ function rejectCustomizeOrder(orderId, reason) {
         const success = StorageManager.updateOrder(order);
         
         if (success) {
-            showToast('❌ Customized order has been rejected', 'success');
-            console.log('❌ Order rejected:', orderId);
+            showToast(' Customized order has been rejected', 'success');
+            console.log(' Order rejected:', orderId);
             return true;
         } else {
             showToast('Rejection failed', 'error');
@@ -630,7 +604,7 @@ function rejectCustomizeOrder(orderId, reason) {
         }
         
     } catch (error) {
-        console.error('❌ Failed to reject order:', error);
+        console.error(' Failed to reject order:', error);
         showToast('Rejection failed', 'error');
         return false;
     }
@@ -694,9 +668,7 @@ function showUpdateStatusDialog(orderId) {
     }
     
     // Build options text
-    const optionsText = availableStatuses.map((status, index) => 
-        `${index + 1}. ${status.text}`
-    ).join('\n');
+    const optionsText = availableStatuses.map((status, index) =>`${index + 1}. ${status.text}`).join('\n');
     
     // Use prompt for selection
     const message = `Update order status\n\nOrder ID: ${order.id}\nCurrent status: ${ORDER_STATUS_TEXT[order.status]}\n\nPlease choose new status (enter number):\n${optionsText}`;
@@ -780,8 +752,7 @@ function getOrdersStats() {
  * @returns {string} HTML string
  */
 function renderNormalOrderCard(order, statusClass) {
-    return `
-        <div class="order-card card ${statusClass}" data-order-id="${order.id}">
+    return `<div class="order-card card ${statusClass}" data-order-id="${order.id}">
             <div class="order-header">
                 <h3>Order ID: ${order.id}</h3>
                 <span class="order-status status-${order.status}">
@@ -812,14 +783,10 @@ function renderNormalOrderCard(order, statusClass) {
                             imagePath = fixImagePath(toyImage);
                         }
                         
-                        return `
-                            <li>
-                                <img src="${imagePath}" alt="${item.toyName || item.name}" 
-                                     style="width: 50px; height: 50px; object-fit: cover;"
-                                     onerror="this.onerror=null; this.src='${fixImagePath('image/toys/toy_001.jpg')}';">
+                        return `<li>
+                                <img src="${imagePath}" alt="${item.toyName || item.name}"style="width: 50px; height: 50px; object-fit: cover;"onerror="this.onerror=null; this.src='${fixImagePath('image/toys/toy_001.jpg')}';">
                                 ${item.toyName || item.name} × ${item.quantity} = ${formatPrice(item.subtotal)}
-                            </li>
-                        `;
+                            </li>`;
                     }).join('') : '<li style="color: #999;">No product information</li>'}
                 </ul>
             </div>
@@ -827,11 +794,9 @@ function renderNormalOrderCard(order, statusClass) {
                 <p><strong>Order amount:</strong> ${formatPrice(order.total || order.totalPrice || 0)}</p>
             </div>
             <div class="order-actions">
-                ${(order.items && order.items.length > 0) ? `
-                <button class="btn btn-primary view-order-btn" data-order-id="${order.id}">
+                ${(order.items && order.items.length > 0) ? `<button class="btn btn-primary view-order-btn" data-order-id="${order.id}">
                     View details
-                </button>
-                ` : ''}
+                </button>` : ''}
                 ${(() => {
                     const currentUser = StorageManager.getCurrentUser();
                     const isSales = currentUser && currentUser.role === 'sales';
@@ -839,27 +804,22 @@ function renderNormalOrderCard(order, statusClass) {
                     
                     // Sales-only buttons
                     if (isSales && ['pending', 'processing', 'shipped'].includes(order.status)) {
-                        return `
-                            <button class="btn btn-info update-status-btn" data-order-id="${order.id}">
-                                🔄 Update status
-                            </button>
-                        `;
+                        return `<button class="btn btn-info update-status-btn" data-order-id="${order.id}">
+                                 Update status
+                            </button>`;
                     }
                     
                     // Customer-only buttons
                     if (isCustomer && (order.status === ORDER_STATUS.PENDING || order.status === ORDER_STATUS.PROCESSING)) {
-                        return `
-                            <button class="btn btn-danger cancel-order-btn" data-order-id="${order.id}">
+                        return `<button class="btn btn-danger cancel-order-btn" data-order-id="${order.id}">
                                 Cancel order
-                            </button>
-                        `;
+                            </button>`;
                     }
                     
                     return '';
                 })()}
             </div>
-        </div>
-    `;
+        </div>`;
 }
 
 /**
@@ -893,15 +853,14 @@ function renderCustomizeOrderCard(order, statusClass) {
     const recipientPhone = order.customerPhone || order.contact?.phone || order.shippingAddress?.phone || 'Not provided';
     const recipientAddress = order.deliveryAddress || order.contact?.address || order.shippingAddress?.address || 'Not provided';
     
-    return `
-        <div class="order-card card customize-order ${statusClass}" data-order-id="${order.id}">
+    return `<div class="order-card card customize-order ${statusClass}" data-order-id="${order.id}">
             <div class="order-header">
                 <h3>
                     Order ID: ${order.id}
-                    <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    <span style="background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); 
                                  color: white; padding: 0.25rem 0.75rem; border-radius: 20px; 
                                  font-size: 0.85rem; margin-left: 0.5rem;">
-                        ✨ Customized
+                         Customized
                     </span>
                 </h3>
                 <span class="order-status status-${order.status}">
@@ -919,17 +878,15 @@ function renderCustomizeOrderCard(order, statusClass) {
             <div class="order-items customize-details">
                 <h4>Customized product details:</h4>
                 <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
-                    <p><strong>🧸 Toy type:</strong> ${toyTypeName}</p>
-                    <p><strong>📏 Size:</strong> ${sizeName}</p>
-                    <p><strong>📦 Quantity:</strong> ${order.quantity || 1}</p>
-                    ${customDetails.length > 0 ? `
-                        <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #dee2e6;">
+                    <p><strong> Toy type:</strong> ${toyTypeName}</p>
+                    <p><strong> Size:</strong> ${sizeName}</p>
+                    <p><strong> Quantity:</strong> ${order.quantity || 1}</p>
+                    ${customDetails.length > 0 ? `<div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #dee2e6;">
                             <p><strong>Personalization options:</strong></p>
                             <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
                                 ${customDetails.map(detail => `<li>${detail}</li>`).join('')}
                             </ul>
-                        </div>
-                    ` : ''}
+                        </div>` : ''}
                 </div>
             </div>
             
@@ -938,70 +895,54 @@ function renderCustomizeOrderCard(order, statusClass) {
                     <span>Base price:</span>
                     <span>${formatPrice(order.basePrice || 0)}</span>
                 </div>
-                ${order.sizePrice > 0 ? `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                ${order.sizePrice > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <span>Size fee:</span>
                         <span>+${formatPrice(order.sizePrice)}</span>
-                    </div>
-                ` : ''}
-                ${order.customNamePrice > 0 ? `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    </div>` : ''}
+                ${order.customNamePrice > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <span>Engraving fee:</span>
                         <span>+${formatPrice(order.customNamePrice)}</span>
-                    </div>
-                ` : ''}
-                ${order.colorPrice > 0 ? `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    </div>` : ''}
+                ${order.colorPrice > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <span>Color fee:</span>
                         <span>+${formatPrice(order.colorPrice)}</span>
-                    </div>
-                ` : ''}
-                ${order.specialPrice > 0 ? `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    </div>` : ''}
+                ${order.specialPrice > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <span>Special request fee:</span>
                         <span>+${formatPrice(order.specialPrice)}</span>
-                    </div>
-                ` : ''}
-                <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 2px solid #667eea; font-size: 1.2rem; font-weight: bold; color: #667eea;">
+                    </div>` : ''}
+                <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 2px solid #ea580c; font-size: 1.2rem; font-weight: bold; color: #ea580c;">
                     <span>Total:</span>
                     <span>${formatPrice(order.totalPrice || order.total || 0)}</span>
                 </div>
             </div>
             
-            ${order.status === 'pending-review' ? `
-                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #ffc107;">
+            ${order.status === 'pending-review' ? `<div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #d97706;">
                     <p style="margin: 0; color: #856404;">
-                        <strong>⏳ Order under review</strong><br>
+                        <strong> Order under review</strong><br>
                         Our sales staff will contact you within 1-2 working days to confirm order details.
                     </p>
-                </div>
-            ` : ''}
+                </div>` : ''}
             
-            ${order.status === 'approved' ? `
-                <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+            ${order.status === 'approved' ? `<div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #059669;">
                     <p style="margin: 0; color: #155724;">
-                        <strong>✅ Order approved</strong><br>
+                        <strong> Order approved</strong><br>
                         Your customized toy is about to go into production and is expected to be completed in 7-14 working days.
                     </p>
-                </div>
-            ` : ''}
+                </div>` : ''}
             
-            ${order.status === 'rejected' ? `
-                <div style="background: #f8d7da; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #dc3545;">
+            ${order.status === 'rejected' ? `<div style="background: #f8d7da; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #e11d48;">
                     <p style="margin: 0; color: #721c24;">
-                        <strong>❌ Order rejected</strong><br>
+                        <strong> Order rejected</strong><br>
                         ${order.rejectionReason ? `Reason: ${order.rejectionReason}` : 'Please contact customer service for more details.'}
                     </p>
-                </div>
-            ` : ''}
+                </div>` : ''}
             
-            ${order.notes ? `
-                <div style="background: #e7f3ff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            ${order.notes ? `<div style="background: #e7f3ff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
                     <p style="margin: 0; color: #004085;">
-                        <strong>📝 Notes:</strong> ${order.notes}
+                        <strong> Notes:</strong> ${order.notes}
                     </p>
-                </div>
-            ` : ''}
+                </div>` : ''}
             
             <div class="order-actions">
                 <button class="btn btn-primary view-order-btn" data-order-id="${order.id}">
@@ -1015,37 +956,30 @@ function renderCustomizeOrderCard(order, statusClass) {
                     // Sales-only buttons
                     if (isSales) {
                         if (order.status === 'pending-review') {
-                            return `
-                                <button class="btn btn-success approve-customize-btn" data-order-id="${order.id}">
-                                    ✅ Approve order
+                            return `<button class="btn btn-success approve-customize-btn" data-order-id="${order.id}">
+                                     Approve order
                                 </button>
                                 <button class="btn btn-danger reject-customize-btn" data-order-id="${order.id}">
-                                    ❌ Reject order
-                                </button>
-                            `;
+                                     Reject order
+                                </button>`;
                         } else if (['approved', 'processing', 'shipped'].includes(order.status)) {
-                            return `
-                                <button class="btn btn-info update-status-btn" data-order-id="${order.id}">
-                                    🔄 Update status
-                                </button>
-                            `;
+                            return `<button class="btn btn-info update-status-btn" data-order-id="${order.id}">
+                                     Update status
+                                </button>`;
                         }
                     }
                     
                     // Customer-only buttons
                     if (isCustomer && order.status === 'pending-review') {
-                        return `
-                            <button class="btn btn-danger cancel-order-btn" data-order-id="${order.id}">
+                        return `<button class="btn btn-danger cancel-order-btn" data-order-id="${order.id}">
                                 Cancel order
-                            </button>
-                        `;
+                            </button>`;
                     }
                     
                     return '';
                 })()}
             </div>
-        </div>
-    `;
+        </div>`;
 }
 
 /**
@@ -1057,17 +991,15 @@ function renderOrdersList(containerId, orders) {
     const $container = $(`#${containerId}`);
     
     if (!$container.length) {
-        console.error('❌ Container not found:', containerId);
+        console.error(' Container not found:', containerId);
         return;
     }
     
     if (!orders || orders.length === 0) {
-        $container.html(`
-            <div class="alert alert-info" style="text-align: center; padding: 2rem;">
-                <h3>📦 No orders</h3>
+        $container.html(`<div class="alert alert-info" style="text-align: center; padding: 2rem;">
+                <h3> No orders</h3>
                 <p>There are currently no orders matching the criteria</p>
-            </div>
-        `);
+            </div>`);
         return;
     }
     
@@ -1077,9 +1009,7 @@ function renderOrdersList(containerId, orders) {
     let html = '<div class="orders-list">';
     
     orders.forEach(order => {
-        const statusClass = order.status === ORDER_STATUS.CANCELLED ? 'cancelled' 
-                          : order.status === ORDER_STATUS.DELIVERED ? 'completed'
-                          : 'active';
+        const statusClass = order.status === ORDER_STATUS.CANCELLED ? 'cancelled': order.status === ORDER_STATUS.DELIVERED ? 'completed': 'active';
         
         // Check whether customized order
         const isCustomize = order.type === 'customize';
@@ -1223,7 +1153,7 @@ function initCustomerOrdersPage() {
         renderOrdersList('ordersContainer', filteredOrders);
     });
     
-    console.log('✅ Customer orders page initialized');
+    console.log(' Customer orders page initialized');
 }
 
 /**
@@ -1261,7 +1191,7 @@ function initSalesOrdersPage() {
         renderOrdersList('ordersContainer', filteredOrders);
     });
     
-    console.log('✅ Sales orders management page initialized');
+    console.log(' Sales orders management page initialized');
 }
 
 // ========== Auto initialization ==========
@@ -1275,5 +1205,5 @@ $(document).ready(function() {
         initSalesOrdersPage();
     }
     
-    console.log('📦 Orders.js loaded');
+    console.log(' Orders.js loaded');
 });
