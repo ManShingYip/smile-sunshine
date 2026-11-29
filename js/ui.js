@@ -337,8 +337,11 @@ function showToast(message, type = 'info', duration = 3000) {
     const $toast = $('<div class="toast-message">')
         .css({
             'position': 'fixed',
-            'top': '20px',
+            // Below the navbar: at 20px it sat on top of the language switch
+            // and swallowed the click that followed a form submit.
+            'top': '5rem',
             'right': '20px',
+            'pointer-events': 'none',
             'background': config.bg,
             'color': 'white',
             'padding': '14px 20px',
@@ -624,11 +627,8 @@ function initUI() {
 $(document).ready(function() {
     const currentPath = window.location.pathname;
     
-    // Exclude customer-profile.html - do not initialize navbar
-    if (currentPath.includes('customer-profile.html')) {
-        console.log(' customer-profile.html - skip UI initialization');
-        return;
-    }
+    // customer-profile.html used to skip the navbar entirely (it had its own
+    // red header). It now uses the standard one, so the skip is gone.
     
     // Initialize UI (except login.html and register.html)
     if (!currentPath.includes('login.html') && !currentPath.includes('register.html')) {

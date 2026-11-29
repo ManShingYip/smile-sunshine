@@ -386,21 +386,25 @@
     });
 
     global.SS_I18N.register('zh-HK', 'customer-profile', {
-        "Address": "地址",
-        "Back to Home": "返回首頁",
-        "Change Password": "更改密碼",
-        "Confirm New Password *": "確認新密碼 *",
-        "Current Password *": "目前密碼 *",
-        "Edit Profile": "編輯個人檔案",
-        "Email *": "電郵 *",
-        "Email cannot be changed": "電郵無法更改",
-        "Name *": "姓名 *",
-        "New Password *": "新密碼 *",
-        "Password must be at least 6 characters": "密碼必須至少 6 個字",
+        "Account details": "帳戶資料",
+        "At least 6 characters.": "至少 6 個字。",
+        "Breadcrumb": "導覽路徑",
+        "Change password": "更改密碼",
+        "Confirm new password": "確認新密碼",
+        "Current password": "目前密碼",
+        "Delivery address": "送貨地址",
+        "Email": "電郵",
+        "Email cannot be changed.": "電郵不可更改。",
+        "Keep your contact details up to date and change your password.": "保持聯絡資料最新，並可在此更改密碼。",
+        "My profile": "我的檔案",
+        "Name": "姓名",
+        "New password": "新密碼",
+        "Password": "密碼",
         "Phone": "電話",
         "Profile - Smile & Sunshine": "個人檔案 - Smile & Sunshine",
         "Profile Settings": "個人檔案設定",
-        "Save Changes": "儲存變更",
+        "Save changes": "儲存變更",
+        "Smile & Sunshine Logo": "Smile & Sunshine 標誌",
     });
 
     global.SS_I18N.register('zh-HK', 'customer-wishlist', {
