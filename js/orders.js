@@ -1080,6 +1080,10 @@ function renderOrdersList(containerId, orders) {
                 <h3> No orders</h3>
                 <p>There are currently no orders matching the criteria</p>
             </div>`);
+
+        if (window.SS_I18N) {
+            SS_I18N.apply();
+        }
         return;
     }
     
@@ -1105,9 +1109,14 @@ function renderOrdersList(containerId, orders) {
     
     html += '</div>';
     $container.html(html);
-    
+
     // Bind events
     bindOrdersEvents();
+
+    // Order cards are injected after i18n's first pass
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 /**

@@ -157,7 +157,23 @@
             return pageTable[key];
         }
         var commonTable = packs.common || {};
-        return commonTable[key] || null;
+        if (commonTable[key]) {
+            return commonTable[key];
+        }
+
+        // Labels glued to their value in one text node: "Total: HK$309.00",
+        // "Order Number:ORD123", "Recipient: Alice | 9123 4567". Translate the
+        // label that ends with a colon and leave the value untouched — the
+        // value is data, and splitting it in every renderer would never end.
+        var glued = /^([A-Za-z][A-Za-z \/&'’\-]{1,28}:)\s*(.+)$/.exec(key);
+        if (glued) {
+            var label = pageTable[glued[1]] || commonTable[glued[1]];
+            if (label) {
+                return label + ' ' + glued[2];
+            }
+        }
+
+        return null;
     }
 
     function apply(lang) {
@@ -321,9 +337,43 @@
 
     global.SS_I18N = SS_I18N;
 
+    /**
+     * Re-translate whenever new nodes are inserted.
+     *
+     * Every renderer used to need its own SS_I18N.apply() call, and the ones
+     * that forgot stayed English (orders tables, wishlist cards, sales admin
+     * panels…). Watching childList only — never characterData — means the
+     * writes apply() performs cannot feed the observer and loop.
+     */
+    function watchDom() {
+        if (!global.MutationObserver || !global.document.body) {
+            return;
+        }
+
+        var scheduled = false;
+        var observer = new global.MutationObserver(function (mutations) {
+            if (scheduled) {
+                return;
+            }
+            for (var i = 0; i < mutations.length; i++) {
+                if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
+                    scheduled = true;
+                    global.setTimeout(function () {
+                        scheduled = false;
+                        apply(detectLang());
+                    }, 40);
+                    return;
+                }
+            }
+        });
+
+        observer.observe(global.document.body, { childList: true, subtree: true });
+    }
+
     function boot() {
         mountToggle();
         apply(detectLang());
+        watchDom();
     }
 
     if (global.document.readyState === 'loading') {

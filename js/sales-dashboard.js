@@ -59,7 +59,7 @@ function loadLowStock() {
             encodeURIComponent(toy.id) + '">' +
             '<img src="' + image + '" alt="">' +
             '<span class="low-stock-name">' + toy.name + '</span>' +
-            '<span class="toy-stock ' + level + '">' + stock + ' left</span>' +
+            '<span class="toy-stock ' + level + '"><span>' + stock + '</span> left</span>' +
             '</a>';
     }).join('');
 

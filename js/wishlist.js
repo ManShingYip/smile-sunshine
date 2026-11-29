@@ -262,6 +262,10 @@ function renderWishlist(containerId = 'wishlistItems') {
                 <p>Go pick some toys you like!</p>
                 <a href="toys.html" class="btn btn-primary">Browse toys</a>
             </div>`);
+
+        if (window.SS_I18N) {
+            SS_I18N.apply();
+        }
         return;
     }
     
@@ -298,9 +302,14 @@ function renderWishlist(containerId = 'wishlistItems') {
     
     html += '</div>';
     $container.html(html);
-    
+
     // Bind events
     bindWishlistEvents();
+
+    // Cards are injected after i18n's first pass
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 /**

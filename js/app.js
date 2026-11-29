@@ -667,6 +667,11 @@ function renderActionButtons(toy) {
     }
     
     $container.html(html);
+
+    // Action buttons are injected after i18n's first pass on toy-detail
+    if (window.SS_I18N) {
+        SS_I18N.apply();
+    }
 }
 
 /**
