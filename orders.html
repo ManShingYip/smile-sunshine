@@ -38,7 +38,7 @@
  /* Update demo order button style */
  .btn-update-demo {
  padding: 0.75rem 1.5rem;
- background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+ background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
  color: white;
  border: none;
  border-radius: 8px;
@@ -95,12 +95,12 @@
  }
 
  .filter-tab:hover {
- color: #ea580c;
+ color: #e11d48;
  }
 
  .filter-tab.active {
- color: #ea580c;
- border-bottom-color: #ea580c;
+ color: #e11d48;
+ border-bottom-color: #e11d48;
  font-weight: 600;
  }
 
@@ -252,7 +252,7 @@
  }
 
  .customize-details h4 {
- color: #ea580c;
+ color: #e11d48;
  margin-bottom: 1rem;
  }
 
@@ -273,7 +273,7 @@
  .order-total {
  font-size: 1.5rem;
  font-weight: 700;
- color: #ea580c;
+ color: #e11d48;
  }
 
  .order-actions {
@@ -293,18 +293,18 @@
  }
 
  .btn-primary {
- background: #ea580c;
+ background: #e11d48;
  color: white;
  }
 
  .btn-primary:hover {
- background: #c2410c;
+ background: #be123c;
  }
 
  .btn-secondary {
  background: white;
- color: #ea580c;
- border: 2px solid #ea580c;
+ color: #e11d48;
+ border: 2px solid #e11d48;
  }
 
  .btn-secondary:hover {
@@ -750,7 +750,7 @@
  <div>
  <div class="order-id">
  Order Number:${order.id || order.orderId}
- <span style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); 
+ <span style="background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%); 
  color: white; padding: 0.25rem 0.75rem; border-radius: 20px; 
  font-size: 0.85rem; margin-left: 0.5rem;">
  Custom
@@ -765,7 +765,7 @@
  
  <div class="order-body">
  <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
- <h4 style="margin-top: 0; color: #ea580c;">Custom Product Details:</h4>
+ <h4 style="margin-top: 0; color: #e11d48;">Custom Product Details:</h4>
  <p><strong> Toy Type:</strong>${customization.toyName || 'Not specified'}</p>
  <p><strong> Size:</strong>${customization.sizeName || customization.size || 'Not specified'}</p>
  ${customDetails.length > 0 ? `
@@ -880,7 +880,7 @@
  */
  function reorderItems(orderId) {
  const orders = StorageManager.getAllOrders();
- const order = orders.find(o => o.orderId === orderId);
+ const order = orders.find(o => o.id === orderId || o.orderId === orderId);
  
  if (!order) {
  alert(' Order not found');

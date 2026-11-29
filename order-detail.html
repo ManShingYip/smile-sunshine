@@ -41,12 +41,12 @@
 
  .btn-back {
  background: white;
- color: #ea580c;
- border: 2px solid #ea580c;
+ color: #e11d48;
+ border: 2px solid #e11d48;
  }
 
  .btn-back:hover {
- background: #ea580c;
+ background: #e11d48;
  color: white;
  }
 
@@ -67,7 +67,7 @@
  }
 
  .order-header {
- background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+ background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
  color: white;
  padding: 2rem;
  }
@@ -207,7 +207,7 @@
  .item-subtotal {
  font-size: 1.2rem;
  font-weight: 700;
- color: #ea580c;
+ color: #e11d48;
  margin-top: 0.5rem;
  }
 
@@ -241,7 +241,7 @@
  .summary-total {
  font-size: 1.5rem;
  font-weight: 700;
- color: #ea580c !important;
+ color: #e11d48 !important;
  }
 
  .tracking-timeline {
@@ -419,7 +419,7 @@
  padding: 1rem;
  border-radius: 8px;
  margin-bottom: 1rem;
- border-left: 4px solid #ea580c;
+ border-left: 4px solid #e11d48;
  }
 
  .action-buttons {
@@ -496,7 +496,7 @@
  }
 
  .comment-item.customer-comment {
- border-left: 4px solid #ea580c;
+ border-left: 4px solid #e11d48;
  }
 
  .comment-item.sales-comment {
@@ -588,12 +588,12 @@
 
  .comment-textarea:focus {
  outline: none;
- border-color: #ea580c;
+ border-color: #e11d48;
  }
 
  .btn-send-comment {
  margin-top: 1rem;
- background: #ea580c;
+ background: #e11d48;
  color: white;
  padding: 0.75rem 2rem;
  border: none;
@@ -606,7 +606,7 @@
  }
 
  .btn-send-comment:hover {
- background: #c2410c;
+ background: #be123c;
  transform: translateY(-2px);
  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
  }
@@ -688,7 +688,7 @@
 
  .btn-primary {
  flex: 1;
- background: #ea580c;
+ background: #e11d48;
  color: white;
  padding: 0.75rem;
  border: none;
@@ -698,7 +698,7 @@
  }
 
  .btn-primary:hover {
- background: #c2410c;
+ background: #be123c;
  }
 
  .form-group {
@@ -725,7 +725,7 @@
  .form-group input:focus,
  .form-group textarea:focus {
  outline: none;
- border-color: #ea580c;
+ border-color: #e11d48;
  }
 
  /* Status history */
@@ -749,7 +749,7 @@
  }
 
  .status-arrow {
- color: #ea580c;
+ color: #e11d48;
  font-weight: bold;
  }
 
@@ -781,7 +781,7 @@
         <div class="order-detail-container">
             <!-- Action bar -->
             <div class="action-bar">
-                <a href="orders.html" class="btn btn-back">← Back to Order List</a>
+                <a href="orders.html" class="btn btn-back" id="backToOrders"><i data-lucide="arrow-left" class="icon"></i> Back to Order List</a>
                 <button class="btn btn-print" onclick="window.print()">><i data-lucide="printer" class="icon"></i> Print Order</button>
             </div>
 
@@ -862,7 +862,7 @@
                                 <td>Discount</td>
                                 <td style="color: #e11d48;">-HK$<span id="discountAmount">0.00</span></td>
                             </tr>
-                            <tr style="border-top: 2px solid #ea580c;">
+                            <tr style="border-top: 2px solid #e11d48;">
                                 <td style="font-size: 1.2rem; font-weight: 700;">Order Total</td>
                                 <td class="summary-total">HK$<span id="totalAmount">0.00</span></td>
                             </tr>
@@ -1010,6 +1010,18 @@
  // Check permissions
  const isSales = currentUser && currentUser.role === 'sales';
  const isOrderOwner = order.userId === currentUser?.id;
+
+ // Role-aware back link: sales return to order management, customers to their list
+ if (isSales) {
+ $('#backToOrders')
+ .attr('href', 'pages-sales/sales-orders-manage.html')
+ .html('<i data-lucide="arrow-left" class="icon"></i> Back to Order Management');
+ } else {
+ $('#backToOrders')
+ .attr('href', 'orders.html')
+ .html('<i data-lucide="arrow-left" class="icon"></i> Back to My Orders');
+ }
+ if (typeof refreshIcons === 'function') refreshIcons();
  
  if (!isSales && !isOrderOwner) {
  alert(' You do not have permission to view this order!');

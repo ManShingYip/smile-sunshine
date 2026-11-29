@@ -21,7 +21,52 @@ $(document).ready(function() {
     
     // Load recent orders
     loadRecentOrders();
+
+    // Load low stock warning
+    loadLowStock();
 });
+
+/**
+ * Render the low-stock warning card (link into inventory management)
+ */
+function loadLowStock() {
+    const $container = $('#lowStockList');
+    if (!$container.length) return;
+
+    const toys = StorageManager.getToys() || [];
+    const low = toys
+        .filter(function (toy) { return Number(toy.stock) <= 10; })
+        .sort(function (a, b) { return Number(a.stock) - Number(b.stock); });
+
+    // 若冇真正低庫存，就顯示最低的三個，令這個區塊喺 demo 都發揮作用
+    const list = low.length
+        ? low
+        : toys.slice().sort(function (a, b) { return Number(a.stock) - Number(b.stock); }).slice(0, 3);
+
+    if (list.length === 0) {
+        $container.html('<p style="color: var(--muted); margin: 0;">No products yet.</p>');
+        return;
+    }
+
+    const note = low.length
+        ? ''
+        : '<p style="color: var(--muted); margin: 0 0 .6rem; font-size: .85rem;">' +
+          'No product is below the reorder point — showing the three lowest.</p>';
+
+    const html = list.map(function (toy) {
+        const stock = Number(toy.stock);
+        const level = stock === 0 ? 'out' : stock <= 10 ? 'low' : '';
+        const image = typeof fixImagePath === 'function' ? fixImagePath(toy.image) : '../' + toy.image;
+        return '<a class="low-stock-item" href="sales-stock-manage.html?highlight=' +
+            encodeURIComponent(toy.id) + '">' +
+            '<img src="' + image + '" alt="">' +
+            '<span class="low-stock-name">' + toy.name + '</span>' +
+            '<span class="toy-stock ' + level + '">' + stock + ' left</span>' +
+            '</a>';
+    }).join('');
+
+    $container.html(note + '<div class="low-stock-grid">' + html + '</div>');
+}
 
 /**
  * Load statistics
@@ -81,7 +126,7 @@ function loadRecentOrders() {
         .slice(0, 5);
     
     // Generate order table
-    let tableHtml = `<table class="data-table">
+    let tableHtml = `<table class="table">
             <thead>
                 <tr>
                     <th>Order ID</th>

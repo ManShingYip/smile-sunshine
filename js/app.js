@@ -629,7 +629,7 @@ function renderActionButtons(toy) {
         html = `<div class="alert alert-info">
                 <p>‍ You are a sales staff member and can manage this product</p>
                 <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                    <a href="sales/toys-manage.html" class="btn btn-primary" style="flex: 1;">
+                    <a href="pages-sales/sales-toys-manage.html" class="btn btn-primary" style="flex: 1;">
                          Manage products
                     </a>
                     <button class="btn btn-secondary" onclick="window.location.href='toys.html'" style="flex: 1;">
@@ -868,7 +868,7 @@ function initOrderConfirmationPage() {
     if (!orderId) {
         showToast('Order does not exist', 'error');
         setTimeout(() => {
-            window.location.href = 'customer-orders.html';
+            window.location.href = 'orders.html';
         }, 2000);
         return;
     }
@@ -879,7 +879,7 @@ function initOrderConfirmationPage() {
     if (!order) {
         showToast('Order does not exist', 'error');
         setTimeout(() => {
-            window.location.href = 'customer-orders.html';
+            window.location.href = 'orders.html';
         }, 2000);
         return;
     }

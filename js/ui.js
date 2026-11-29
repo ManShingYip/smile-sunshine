@@ -92,7 +92,7 @@ function generateNavbar() {
             <li><a href="sales-stock-manage.html">Inventory</a></li>
             <li><a href="sales-orders-manage.html">Order Management</a></li>
             <li><a href="sales-reports.html">Sales Reports</a></li>
-            <li><span style="color: white; padding: 0.5rem 1rem;"> ${currentUser.name} (${currentUser.staffNumber})</span></li>
+            <li><span class="staff-badge"> ${currentUser.name} (${currentUser.staffNumber})</span></li>
             <li><a href="#" id="logoutBtn" class="logout-btn"> Logout</a></li>`;
         $nav.html(salesNavHtml);
     }
@@ -251,7 +251,7 @@ function showLoading(message = 'Loading...') {
     const $content = $('<div>')
         .css({'background': 'white','padding': '30px','border-radius': '8px','text-align': 'center','box-shadow': '0 4px 12px rgba(0,0,0,0.3)'})
         .html(`<div class="loading-spinner" style="border: 4px solid #f3f3f3;
-                border-top: 4px solid #ea580c;
+                border-top: 4px solid var(--brand);
                 border-radius: 50%;
                 width: 40px;
                 height: 40px;

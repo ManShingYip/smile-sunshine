@@ -667,41 +667,121 @@ function showUpdateStatusDialog(orderId) {
         return;
     }
     
-    // Build options text
-    const optionsText = availableStatuses.map((status, index) =>`${index + 1}. ${status.text}`).join('\n');
-    
-    // Use prompt for selection
-    const message = `Update order status\n\nOrder ID: ${order.id}\nCurrent status: ${ORDER_STATUS_TEXT[order.status]}\n\nPlease choose new status (enter number):\n${optionsText}`;
-    
-    const choice = prompt(message, '1');
-    
-    if (choice === null) {
-        return; // User cancelled
-    }
-    
-    const choiceIndex = parseInt(choice) - 1;
-    
-    if (choiceIndex >= 0 && choiceIndex < availableStatuses.length) {
-        const newStatus = availableStatuses[choiceIndex].value;
+    // Replace window.prompt with a small in-page modal
+    openStatusModal(order, availableStatuses, function (newStatus) {
         const success = updateOrderStatus(orderId, newStatus);
         if (success) {
             // Re-render the order list (no need to reload the page).
             setTimeout(() => {
                 const currentPath = window.location.pathname;
                 if (currentPath.includes('sales-orders-manage.html')) {
-                    // Sales orders management page
                     const statusFilter = $('#statusFilter').val();
                     const orders = statusFilter === 'all' ? getAllOrders() : getOrdersByStatus(statusFilter, true);
                     renderOrdersList('ordersContainer', orders);
                 } else {
-                    // Other pages: reload
                     location.reload();
                 }
-            }, 500);
+            }, 400);
         }
-    } else {
-        showToast('Invalid choice', 'error');
+    });
+}
+
+/**
+ * Generic text prompt modal (replaces window.prompt)
+ * @param {Object} options {title, message, defaultValue, confirmText}
+ * @param {function(string)} onConfirm
+ */
+function openTextModal(options, onConfirm) {
+    $('#textPromptModal').remove();
+
+    const $modal = $(
+        '<div id="textPromptModal" class="modal-overlay" role="dialog" aria-modal="true">' +
+        '  <div class="modal-content" style="max-width: 460px;">' +
+        '    <h3 style="margin:0 0 .35rem;">' + (options.title || 'Enter a value') + '</h3>' +
+        (options.message
+            ? '    <p style="margin:0 0 .9rem; color: var(--muted); font-size:.9rem;">' + options.message + '</p>'
+            : '') +
+        '    <textarea class="form-control" id="textPromptValue" rows="3" style="width:100%;"></textarea>' +
+        '    <div style="display:flex; justify-content:flex-end; gap:.5rem; margin-top:1rem;">' +
+        '      <button type="button" class="btn btn-secondary" data-close>Cancel</button>' +
+        '      <button type="button" class="btn btn-primary" data-confirm>' +
+        (options.confirmText || 'Confirm') + '</button>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>'
+    );
+
+    $modal.appendTo('body');
+    $modal.find('#textPromptValue').val(options.defaultValue || '').trigger('focus');
+
+    function close() {
+        $modal.remove();
     }
+
+    $modal.on('click', function (event) {
+        if (event.target === this || $(event.target).is('[data-close]')) close();
+    });
+
+    $modal.on('click', '[data-confirm]', function () {
+        const value = $modal.find('#textPromptValue').val();
+        close();
+        onConfirm(value);
+    });
+
+    $(document).one('keydown.textPrompt', function (event) {
+        if (event.key === 'Escape') close();
+    });
+}
+
+/**
+ * Status picker modal (replaces the native prompt dialog)
+ * @param {Object} order
+ * @param {Array<{value:string,text:string}>} options
+ * @param {function(string)} onConfirm
+ */
+function openStatusModal(order, options, onConfirm) {
+    $('#statusPickerModal').remove();
+
+    const buttons = options.map(function (option) {
+        return '<button type="button" class="status-option" data-status="' + option.value + '">' +
+            '<span class="status-option-value">' + ORDER_STATUS_TEXT[option.value] + '</span>' +
+            '<span class="status-option-text">' + option.text + '</span>' +
+            '</button>';
+    }).join('');
+
+    const $modal = $(
+        '<div id="statusPickerModal" class="modal-overlay" role="dialog" aria-modal="true">' +
+        '  <div class="modal-content" style="max-width: 460px;">' +
+        '    <h3 style="margin:0 0 .25rem;">Update order status</h3>' +
+        '    <p style="margin:0 0 1rem; color: var(--muted); font-size:.9rem;">' +
+        '      ' + order.id + ' · currently ' + ORDER_STATUS_TEXT[order.status] +
+        '    </p>' +
+        '    <div class="status-option-list">' + buttons + '</div>' +
+        '    <div style="display:flex; justify-content:flex-end; margin-top:1rem;">' +
+        '      <button type="button" class="btn btn-secondary" data-close>Cancel</button>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>'
+    );
+
+    $modal.appendTo('body');
+    if (typeof refreshIcons === 'function') refreshIcons($modal[0]);
+
+    $modal.on('click', function (event) {
+        if (event.target === this || $(event.target).is('[data-close]')) {
+            $modal.remove();
+        }
+    });
+
+    $modal.on('click', '.status-option', function () {
+        const value = $(this).data('status');
+        $modal.remove();
+        onConfirm(value);
+    });
+
+    $(document).one('keydown.statusPicker', function (event) {
+        if (event.key === 'Escape') $modal.remove();
+    });
 }
 
 // ========== Order statistics ==========
@@ -857,7 +937,7 @@ function renderCustomizeOrderCard(order, statusClass) {
             <div class="order-header">
                 <h3>
                     Order ID: ${order.id}
-                    <span style="background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); 
+                    <span style="background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%); 
                                  color: white; padding: 0.25rem 0.75rem; border-radius: 20px; 
                                  font-size: 0.85rem; margin-left: 0.5rem;">
                          Customized
@@ -911,7 +991,7 @@ function renderCustomizeOrderCard(order, statusClass) {
                         <span>Special request fee:</span>
                         <span>+${formatPrice(order.specialPrice)}</span>
                     </div>` : ''}
-                <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 2px solid #ea580c; font-size: 1.2rem; font-weight: bold; color: #ea580c;">
+                <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid var(--line); font-size: 1.15rem; font-weight: 700; color: var(--ink);">
                     <span>Total:</span>
                     <span>${formatPrice(order.totalPrice || order.total || 0)}</span>
                 </div>
@@ -1098,28 +1178,28 @@ function bindOrdersEvents() {
         const orderId = $(this).data('order-id');
         const order = getOrderById(orderId);
         
-        const reason = prompt(`Please enter the rejection reason (will be sent to the customer):\nOrder ID: ${order.id}`, 'Does not meet customization requirements');
-        
-        if (reason !== null && reason.trim() !== '') {
+        openTextModal({
+            title: 'Reject customisation request',
+            message: 'Order ' + order.id + '. The reason will be sent to the customer.',
+            defaultValue: 'Does not meet customization requirements',
+            confirmText: 'Reject order'
+        }, function (reason) {
+            if (!reason || !reason.trim()) return;
+
             const success = rejectCustomizeOrder(orderId, reason);
-            if (success) {
-                // Re-render orders list (without reloading page)
-                setTimeout(() => {
-                    const currentPath = window.location.pathname;
-                    if (currentPath.includes('sales-orders-manage.html')) {
-                        // Sales orders management page
-                        const statusFilter = $('#statusFilter').val();
-                        const orders = statusFilter === 'all' ? getAllOrders() : getOrdersByStatus(statusFilter, true);
-                        renderOrdersList('ordersContainer', orders);
-                    } else {
-                        // Other pages: reload
-                        location.reload();
-                    }
-                }, 500);
-            }
-        } else if (reason !== null) {
-            showToast('Please enter a rejection reason', 'warning');
-        }
+            if (!success) return;
+
+            setTimeout(() => {
+                const currentPath = window.location.pathname;
+                if (currentPath.includes('sales-orders-manage.html')) {
+                    const statusFilter = $('#statusFilter').val();
+                    const orders = statusFilter === 'all' ? getAllOrders() : getOrdersByStatus(statusFilter, true);
+                    renderOrdersList('ordersContainer', orders);
+                } else {
+                    location.reload();
+                }
+            }, 400);
+        });
     });
     
     // Update order status (for sales)
@@ -1190,6 +1270,36 @@ function initSalesOrdersPage() {
         const filteredOrders = searchOrders(keyword, true);
         renderOrdersList('ordersContainer', filteredOrders);
     });
+
+    // Deep link support: ?status=pending 或 ?id=ORD...
+    const params = new URLSearchParams(window.location.search);
+    const statusParam = params.get('status');
+    const idParam = params.get('id');
+
+    if (statusParam && statusParam !== 'all') {
+        $('#statusFilter').val(statusParam);
+        renderOrdersList('ordersContainer', getOrdersByStatus(statusParam, true));
+    }
+
+    if (idParam) {
+        if (!statusParam || statusParam === 'all') {
+            $('#statusFilter').val('all');
+            renderOrdersList('ordersContainer', orders);
+        }
+        // 等 DOM 落地後高亮並捲到該筆訂單
+        setTimeout(function() {
+            const $button = $('.view-order-btn[data-order-id="' + idParam + '"]').first();
+            if (!$button.length) {
+                showToast('Order not found in the current list', 'warning');
+                return;
+            }
+            const $card = $button.closest('.order-card, .orders-list > *').first();
+            $card.addClass('order-highlight');
+            if ($card[0] && $card[0].scrollIntoView) {
+                $card[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 150);
+    }
     
     console.log(' Sales orders management page initialized');
 }

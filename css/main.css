@@ -18,7 +18,7 @@ body {
 
 /* === Navbar === */
 .navbar {
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
     color: white;
     padding: 1rem 2rem;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -177,7 +177,7 @@ body.logged-in .user-only {
     text-align: center;
     margin: 2rem 0;
     font-size: 2.5rem;
-    color: #ea580c;
+    color: var(--brand);
 }
 
 /* === Card Style === */
@@ -193,7 +193,7 @@ body.logged-in .user-only {
     font-size: 1.5rem;
     font-weight: bold;
     margin-bottom: 1rem;
-    color: #ea580c;
+    color: var(--brand);
     border-bottom: 2px solid #e0e0e0;
     padding-bottom: 0.5rem;
 }
@@ -212,12 +212,12 @@ body.logged-in .user-only {
 }
 
 .btn-primary {
-    background-color: #ea580c;
+    background-color: var(--brand);
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: #c2410c;
+    background-color: var(--brand-hover);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
 }
@@ -289,7 +289,7 @@ body.logged-in .user-only {
 }
 
 .table thead {
-    background-color: #ea580c;
+    background-color: var(--brand);
     color: white;
 }
 
@@ -327,7 +327,7 @@ body.logged-in .user-only {
 
 .form-control:focus {
     outline: none;
-    border-color: #ea580c;
+    border-color: var(--brand);
 }
 
 .form-control.error {
@@ -511,7 +511,7 @@ body.logged-in .user-only {
 
 .toy-price {
     font-size: 1.3rem;
-    color: #ea580c;
+    color: var(--brand);
     font-weight: bold;
     margin-bottom: 0.4rem;
 }
@@ -580,7 +580,7 @@ body.logged-in .user-only {
 }
 
 .cart-item-price {
-    color: #ea580c;
+    color: var(--brand);
     font-size: 1.2rem;
 }
 
@@ -594,7 +594,7 @@ body.logged-in .user-only {
     width: 30px;
     height: 30px;
     border: none;
-    background-color: #ea580c;
+    background-color: var(--brand);
     color: white;
     border-radius: 5px;
     cursor: pointer;
@@ -626,13 +626,13 @@ body.logged-in .user-only {
     border-bottom: none;
     font-size: 1.3rem;
     font-weight: bold;
-    color: #ea580c;
+    color: var(--brand);
     padding-top: 1rem;
 }
 
 /* === Dashboard Stats Card === */
 .stat-card {
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
     color: white;
     padding: 2rem;
     border-radius: 10px;
@@ -724,7 +724,7 @@ body.logged-in .user-only {
 }
 
 .breadcrumb a {
-    color: #ea580c;
+    color: var(--brand);
     text-decoration: none;
 }
 
@@ -750,7 +750,7 @@ body.logged-in .user-only {
     border-bottom: none;
     margin-top: 0.5rem;
     padding-top: 1rem;
-    border-top: 2px solid #ea580c;
+    border-top: 2px solid var(--brand);
 }
 
 /* === Order Card Style === */
@@ -847,7 +847,7 @@ body.logged-in .user-only {
 
 .order-item .item-price {
     font-weight: bold;
-    color: #ea580c;
+    color: var(--brand);
 }
 
 /* === Order Summary Inline Style === */
@@ -864,7 +864,7 @@ body.logged-in .user-only {
 
 .order-total {
     font-size: 1.5rem;
-    color: #ea580c;
+    color: var(--brand);
 }
 
 /* === Order Status Timeline === */
@@ -925,7 +925,7 @@ body.logged-in .user-only {
 }
 
 .timeline-item.active .timeline-marker {
-    background: #ea580c;
+    background: var(--brand);
     color: white;
     animation: pulse 2s infinite;
 }
@@ -961,7 +961,7 @@ body.logged-in .user-only {
 }
 
 .timeline-item.active .timeline-title {
-    color: #ea580c;
+    color: var(--brand);
 }
 
 .timeline-item.pending .timeline-title {
@@ -1084,7 +1084,7 @@ body.logged-in .user-only {
         width: 70%;
         max-width: 300px;
         height: calc(100vh - 70px);
-        background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
         flex-direction: column;
         gap: 0;
         padding: 2rem 0;

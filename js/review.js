@@ -250,15 +250,15 @@ function getAverageRating(toyId) {
  * @returns {boolean} Whether the toy has been purchased
  */
 function hasUserPurchased(userId, toyId) {
-    const users = StorageManager.getUsers();
-    const user = users.find(u => u.id === userId);
-    
-    if (!user || !user.orders) {
-        return false;
-    }
-    
-    return user.orders.some(order => 
-        order.items && order.items.some(item => item.toyId === toyId)
+    // Orders live in the shared orders list, not on the user record,
+    // and only a delivered order counts as a verified purchase.
+    const orders = StorageManager.getAllOrders() || [];
+
+    return orders.some(order =>
+        order.userId === userId &&
+        order.status === 'delivered' &&
+        Array.isArray(order.items) &&
+        order.items.some(item => item.toyId === toyId)
     );
 }
 

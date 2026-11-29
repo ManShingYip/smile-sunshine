@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body>
+<body class="admin">
     <!-- Navbar - sales version -->
     <nav class="navbar">
         <div class="navbar-container">
@@ -44,7 +44,7 @@
                 
                 <!-- Sales staff info -->
                 <li class="user-only">
-                    <span style="color: white; padding: 0.5rem 1rem;"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
+                    <span class="staff-badge"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
                 </li>
                 <li class="user-only">
                     <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
@@ -60,10 +60,11 @@
         <!-- Time range filter -->
         <div class="card">
             <h2 class="card-header">Report Time Range</h2>
-            <div class="grid grid-3">
-                <button class="btn btn-primary" id="todayBtn">Today</button>
-                <button class="btn btn-primary" id="weekBtn">This Week</button>
-                <button class="btn btn-primary" id="monthBtn">This Month</button>
+            <div class="grid grid-4">
+                <button class="btn btn-primary" id="allBtn">All Time</button>
+                <button class="btn btn-secondary" id="todayBtn">Today</button>
+                <button class="btn btn-secondary" id="weekBtn">This Week</button>
+                <button class="btn btn-secondary" id="monthBtn">This Month</button>
             </div>
         </div>
 
@@ -115,6 +116,14 @@
                     <div>
                         <strong>Cancelled:</strong>
                         <span id="cancelledCount">0</span>
+                    </div>
+                    <div>
+                        <strong>Custom (review / approved):</strong>
+                        <span id="customReviewCount">0</span>
+                    </div>
+                    <div>
+                        <strong>Custom (rejected):</strong>
+                        <span id="customRejectedCount">0</span>
                     </div>
                 </div>
             </div>
@@ -168,10 +177,14 @@
  return;
  }
  
- // Load monthly report by default
- loadReport('month');
- 
+ // Default range: All Time so the headline matches the dashboard
+ loadReport('all');
+
  // Bind button events
+ $('#allBtn').click(function() {
+ loadReport('all');
+ });
+
  $('#todayBtn').click(function() {
  loadReport('today');
  });
@@ -188,7 +201,7 @@
  $('#logoutBtn').click(function(e) {
  e.preventDefault();
  if (confirm('Are you sure you want to logout?')) {
- StorageManager.logout();
+ logout();
  window.location.href = '../login.html';
  }
  });
@@ -232,6 +245,9 @@
  const orderDate = new Date(order.createdAt);
  
  switch(period) {
+ case 'all':
+ return true;
+
  case 'today':
  return orderDate >= today;
  
@@ -256,28 +272,36 @@
  * Calculate statistics
  */
  function calculateStatistics(orders) {
- const completedOrders = orders.filter(o => o.status !== 'cancelled');
- 
- const totalOrders = completedOrders.length;
+ const activeOrders = orders.filter(o => o.status !== 'cancelled');
+ const deliveredOrders = orders.filter(o => o.status === 'delivered');
+
+ const totalOrders = activeOrders.length;
  $('#reportTotalOrders').text(totalOrders);
- 
+
+ // Revenue is recognised only when an order is delivered —
+ // the same rule sales-dashboard.js uses, so both pages agree.
  let totalRevenue = 0;
- completedOrders.forEach(order => {
+ deliveredOrders.forEach(order => {
  const amount = order.total || order.totalPrice || order.totalAmount || 0;
- totalRevenue += parseFloat(amount);
+ totalRevenue += parseFloat(amount) || 0;
  });
  $('#reportTotalRevenue').text('HK$' + totalRevenue.toFixed(2));
- 
- const avgOrder = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+
+ // Average value of a completed (delivered) order
+ const avgOrder = deliveredOrders.length > 0 ? totalRevenue / deliveredOrders.length : 0;
  $('#reportAvgOrder').text('HK$' + avgOrder.toFixed(2));
- 
+
  const uniqueCustomers = new Set();
- completedOrders.forEach(order => {
+ activeOrders.forEach(order => {
  if (order.userId) uniqueCustomers.add(order.userId);
  });
  $('#reportTotalCustomers').text(uniqueCustomers.size);
- 
- console.log(' Stats:', { orders: totalOrders, totalRevenue: totalRevenue });
+
+ console.log(' Stats:', {
+ orders: totalOrders,
+ delivered: deliveredOrders.length,
+ revenue: totalRevenue
+ });
  }
 	
  /**
@@ -289,7 +313,10 @@
  processing: 0,
  shipped: 0,
  delivered: 0,
- cancelled: 0
+ cancelled: 0,
+ 'pending-review': 0,
+ approved: 0,
+ rejected: 0
  };
  
  orders.forEach(order => {
@@ -304,6 +331,8 @@
  $('#shippedCount').text(statusCount.shipped);
  $('#deliveredCount').text(statusCount.delivered);
  $('#cancelledCount').text(statusCount.cancelled);
+ $('#customReviewCount').text(statusCount['pending-review'] + statusCount.approved);
+ $('#customRejectedCount').text(statusCount.rejected);
  }
 	
  /**

@@ -57,17 +57,28 @@ end note
 
 | Token | 值 | 用途 |
 |---|---|---|
-| `--bg` | `#fafaf9` | 畫布（stone-50） |
+| `--bg` | `#f8f7f4` | 暖雪花石白畫布 |
 | `--surface` | `#ffffff` | 卡片 |
 | `--line` | `#e7e5e4` | 1px 邊框（取代重陰影） |
-| `--brand` | `#ea580c` | 主要 CTA（orange-600） |
-| `--brand-soft` | `#f59e0b` | 價格、重點（amber-500） |
+| `--brand` | `#e11d48` | 顧客前台 CTA（rose-600） |
+| `--brand-soft` | `#f59e0b` | 價格、星等（amber-500） |
+| `--admin` | `#18181b` | 銷售後台主按鈕（zinc-900） |
+| `--admin-tint` | `#f4f4f5` | 後台徽章、hover（zinc-100） |
 | `--accent` | `#0f766e` | 分類、次要動作（teal-700） |
 | `--ink` | `#1c1917` | 標題 |
 | `--muted` | `#57534e` | 內文 |
 | `--ok` / `--warn` / `--danger` | `#059669` / `#d97706` / `#e11d48` | 統一語意色 |
 | `--radius` | `0.9rem` | 卡片圓角 |
 | `--shadow-sm` | `0 1px 2px rgba(28,25,23,.04)` | 幾乎無感的陰影 |
+
+### 前台 vs 後台
+
+| 區域 | 主按鈕 | 表格操作 | 狀態標籤 |
+|---|---|---|---|
+| 顧客前台 | 玫瑰紅實心 | — | 柔和 pill |
+| 銷售後台（`body.admin`） | 墨黑實心 | 白底細框 pill | 柔和 pill |
+
+後台用 `body.admin` 這個 scope 控制，所以同一份 `theme.css` 可以服務兩種風格。
 
 字體：`Plus Jakarta Sans`（英文／數字）＋ `Noto Sans TC`（繁中），
 價格與統計數字加 `font-variant-numeric: tabular-nums` 對齊。
@@ -170,3 +181,51 @@ theme.css 只改顏色與形狀，**沒有**改上述任何 display 邏輯。
 | 25 個 HTML | 加入字體、theme.css、lucide、icons.js；emoji 轉圖示 |
 | 15 個 JS | 移除 emoji；`showToast` 改用圖示 |
 | `orders.html` | 訂製訂單改讀 flat 欄位（修正「Not specified」） |
+
+---
+
+## 9.9 第二輪：12 個歷史 Bug 修復
+
+第一次只做視覺層，但實際上有 12 個功能缺陷留在線上，所以第二輪逐個修。
+
+| 編號 | 檔案 | 問題 | 修法 |
+|---|---|---|---|
+| B01 | `pages-sales/*.html`、`js/ui.js` | 員工標籤 `color: white` 在白底導覽列隱形 | 改為 `.staff-badge` 淡灰膠囊 |
+| B02 | `js/sales-dashboard.js` | 表格用 `class="data-table"`，全站 CSS 只有 `.table` | 改為 `class="table"` |
+| B03 | `sales-toys-manage.html` | 圖片預覽破圖（相對路徑缺 `../`） | `updateImagePreview()` 先過 `fixImagePath()`，並加 onerror fallback |
+| B04 | `js/app.js` | 銷售「管理商品」連到不存在的 `sales/toys-manage.html` | 改為 `pages-sales/sales-toys-manage.html` |
+| B05 | `js/app.js`、`order-success.html` | 跳轉 `customer-orders.html`（根目錄無此檔） | 改為 `orders.html` |
+| B06 | `sales-reports.html` | 呼叫不存在的 `StorageManager.logout()` | 改用全域 `logout()` |
+| B07 | `sales-reports.html` | 營收把未送達訂單都算進去；而且預設「本月」，與儀表板的「全部時間」對不上 | 只計 `delivered`；新增 **All Time** 並設為預設；另加分佈統計 `pending-review` / `approved` / `rejected` |
+| B08 | `orders.html` | Buy Again 只比對 `orderId`，永遠找不到 | 改為 `o.id === orderId \|\| o.orderId === orderId` |
+| B09 | `js/review.js` | `hasUserPurchased()` 讀永遠空的 `user.orders` | 改查 `getAllOrders()`，並要求 `delivered` |
+| B10 | `customer-profile.html` | 兩個表單完全沒有 handler | 綁 `#profileForm` / `#passwordForm`，寫入 `StorageManager.updateUser()` |
+| B11 | `js/orders.js` | 改狀態用原生 `window.prompt()` | 改為 `openStatusModal()` 卡片式選單 |
+| B12 | `sales-toys-manage.html` | 新商品 ID 是 `toy<timestamp>` | 改為 `generateToyId()` → `TOY021` 格式 |
+
+另外把剩下兩個 `prompt()`（拒絕訂製、停用商品）也換成 `openTextModal()`。
+
+---
+
+## 9.10 第二輪：頁面互通
+
+| 編號 | 改動 | 效果 |
+|---|---|---|
+| N1 | `sales-orders-manage.html` 讀 `?id=` 與 `?status=` | 儀表板點「View details」會直接高亮並捲到該訂單 |
+| N2 | 儀表板統計卡變成連結；新增「Low Stock」卡 | 一 click 跳到已篩選的訂單／庫存頁 |
+| N3 | `order-detail.html` 返回按鈕依角色 | sales → `sales-orders-manage.html`；customer → `orders.html` |
+| N4 | `index.html` 加 `#featuredToys` 容器 | 首頁真正顯示 6 個精選商品（之前 `loadFeaturedToys()` 因找不到容器而跳過） |
+| N5 | `pages-customer/customer-{home,orders,wishlist}.html` | 自動導向新版頁面，避免展示時誤入舊資料 |
+
+---
+
+## 9.11 為什麼仍然沒有引入 Flowbite runtime
+
+評估過，但這個專案有 27 個用 jQuery `show()/hide()` 控制的彈窗，
+Flowbite 用 `data-modal-target` + 自己的 JS；兩者並存會互相搶事件。
+加上 Tailwind Browser CDN 是 runtime JIT，而且它的 preflight 會重設
+`h1-h6` margin、`ul` list-style、`button` background —— 25 頁會同時走位。
+
+折衷做法：**照 Flowbite 的設計語言實作**（zinc/rose、outline pill、粉彩 badge、
+`body.admin` scope），但不引入它的 CSS/JS。若日後要真正上 Tailwind，
+建議加一個 build step（Vite 或 Tailwind CLI），而不是 CDN。

@@ -196,7 +196,7 @@
 
 .btn-submit-review {
     padding: 0.75rem 2rem;
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
     color: white;
     border: none;
     border-radius: 8px;
@@ -267,7 +267,7 @@
 .user-avatar {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -503,7 +503,7 @@
 
 .modal-content .form-group textarea:focus {
     outline: none;
-    border-color: #ea580c;
+    border-color: var(--brand);
 }
 
 .modal-content .rating-input {
@@ -546,7 +546,7 @@
 }
 
 .modal-content .btn-primary {
-    background: #ea580c;
+    background: var(--brand);
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -557,7 +557,7 @@
 }
 
 .modal-content .btn-primary:hover {
-    background: #c2410c;
+    background: var(--brand-hover);
 }
 
 /* Required field indicator */

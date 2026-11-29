@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body>
+<body class="admin">
     <!-- Navbar - sales version -->
     <nav class="navbar">
         <div class="navbar-container">
@@ -36,7 +36,7 @@
                 
                 <!-- Sales staff info -->
                 <li class="user-only">
-                    <span style="color: white; padding: 0.5rem 1rem;"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
+                    <span class="staff-badge"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
                 </li>
                 <li class="user-only">
                     <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
@@ -51,8 +51,8 @@
 
         <!-- Action buttons area -->
         <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <button class="btn btn-success" id="addToyBtn"><i data-lucide="plus" class="icon"></i> Add new toy product</button>
-            <button class="btn btn-primary" id="refreshBtn"><i data-lucide="refresh-cw" class="icon"></i> Refresh list</button>
+            <button class="btn btn-primary" id="addToyBtn"><i data-lucide="plus" class="icon"></i> Add new toy product</button>
+            <button class="btn btn-secondary" id="refreshBtn"><i data-lucide="refresh-cw" class="icon"></i> Refresh list</button>
         </div>
 
         <!-- Search and filter area -->
@@ -111,6 +111,9 @@
                 <div style="font-size: 2rem; color: #e11d48;"><i data-lucide="triangle-alert" class="icon"></i> </div>
                 <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;" id="lowStockProducts">0</div>
                 <div style="color: #666;">Low stock products</div>
+                <div style="color: #78716c; font-size: 0.8rem; margin-top: 0.25rem;">
+                    Out of stock: <span id="outOfStockProducts">0</span>
+                </div>
             </div>
             <div class="card" style="text-align: center; padding: 1.5rem;">
                 <div style="font-size: 2rem; color: #d97706;"><i data-lucide="banknote" class="icon"></i> </div>
@@ -132,7 +135,7 @@
                                 <th style="width: 80px;">Price</th>
                                 <th style="width: 80px;">Stock</th>
                                 <th style="width: 80px;">Status</th>
-                                <th style="width: 280px;">Actions</th>
+                                <th style="width: 330px;">Actions</th>
                             </tr>
                     </thead>
                     <tbody id="toysTableBody">
@@ -437,7 +440,8 @@
 
  $('#totalProducts').text(total.toLocaleString());
  $('#activeProducts').text(active.toLocaleString());
- $('#lowStockProducts').text(lowStock.toLocaleString() + ' / Out of stock: ' + outOfStock.toLocaleString());
+ $('#lowStockProducts').text(lowStock.toLocaleString());
+ $('#outOfStockProducts').text(outOfStock.toLocaleString());
  $('#totalValue').text('$' + totalValue.toLocaleString());
  }
 
@@ -498,8 +502,8 @@
  const stockClass = toy.stock === 0 ? 'danger' : (toy.stock < 20 ? 'warning' : 'success'); // Low stock: <20
  const stockText = toy.stock === 0 ? 'Out of stock' : (toy.stock < 20 ? 'Low stock' : 'Normal');
  const statusBadge = toy.status === 'active' ? 
- '<span style="background: #059669; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Active</span>' :
- '<span style="background: #78716c; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Inactive</span>';
+ '<span class="pill pill-ok">Active</span>' :
+ '<span class="pill pill-muted">Inactive</span>';
 
  const row = `
  <tr>
@@ -527,7 +531,7 @@
  Edit
  </button>
  <button class="btn btn-sm" onclick="adjustStock('${toy.id}')" 
- style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #9b59b6; color: white;" title="Adjust stock">
+ title="Adjust stock">
  Stock
  </button>
  <button class="btn btn-sm ${toy.status === 'active' ? '' : 'btn-success'}" 
@@ -536,8 +540,7 @@
  title="${toy.status === 'active' ? 'Deactivate product' : 'Activate product'}">
  ${toy.status === 'active' ? ' Deactivate' : ' Activate'}
  </button>
- <button class="btn btn-sm" onclick="deleteToy('${toy.id}')" 
- style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #e11d48; color: white;" title="Delete product">
+ <button class="btn btn-sm btn-danger-outline" onclick="deleteToy('${toy.id}')" title="Delete product">
  Delete
  </button>
  </div>
@@ -718,14 +721,36 @@
 
  // Update image preview
  function updateImagePreview() {
- const imageUrl = $('#toyImage').val();
- if (imageUrl) {
- $('#previewImg').attr('src', imageUrl).show();
- $('#previewPlaceholder').hide();
- } else {
+ const rawUrl = $('#toyImage').val().trim();
+ if (!rawUrl) {
  $('#previewImg').hide();
  $('#previewPlaceholder').show();
+ return;
  }
+ // Stored paths are relative to the site root (e.g. image/toys/toy_001.jpg),
+ // but this page lives in pages-sales/, so they need the ../ prefix.
+ const src = typeof fixImagePath === 'function' ? fixImagePath(rawUrl) : rawUrl;
+ $('#previewImg')
+ .off('error')
+ .on('error', function () {
+ $(this).hide();
+ $('#previewPlaceholder').show();
+ })
+ .attr('src', src)
+ .show();
+ $('#previewPlaceholder').hide();
+ }
+
+ /**
+ * Next free TOYxxx id, consistent with the seeded catalogue.
+ */
+ function generateToyId() {
+ const toys = StorageManager.getToys() || [];
+ const max = toys.reduce(function (highest, toy) {
+ const match = /^TOY(\d+)$/i.exec(toy.id || '');
+ return match ? Math.max(highest, parseInt(match[1], 10)) : highest;
+ }, 0);
+ return 'TOY' + String(max + 1).padStart(3, '0');
  }
 
  // Handle image upload
@@ -838,7 +863,7 @@
  }
  } else {
  // Add new product
- const newId = 'toy' + Date.now();
+ const newId = generateToyId();
  formData.id = newId;
  
  const toys = StorageManager.getToys() || [];
@@ -968,14 +993,23 @@
 
  if (newStatus === 'active') {
  StorageManager.activateToy(toyId);
- } else {
- const reason = prompt('Please enter the reason for deactivation:', 'Temporarily deactivated');
- if (reason === null) return; // Cancel
- StorageManager.inactivateToy(toyId, reason || 'Temporarily deactivated');
- }
-
  alert(` Product ${action}d successfully!`);
  loadProducts();
+ return;
+ }
+
+ openTextModal({
+ title: 'Deactivate product',
+ message: 'The product will be hidden from the storefront.',
+ defaultValue: 'Temporarily deactivated',
+ confirmText: 'Deactivate'
+ }, function (reason) {
+ if (reason === null) return;
+ StorageManager.inactivateToy(toyId, (reason || '').trim() || 'Temporarily deactivated');
+ alert(' Product deactivated successfully!');
+ loadProducts();
+ });
+ return;
  }
 
  // Delete product

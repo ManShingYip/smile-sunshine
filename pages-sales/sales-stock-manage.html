@@ -235,7 +235,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="admin">
     <!-- Navbar - sales inventory -->
     <nav class="navbar">
         <div class="navbar-container">
@@ -687,6 +687,25 @@
  closeHistoryModal();
  }
  });
+
+ // Deep link from the dashboard: ?highlight=TOY012
+ (function () {
+ var params = new URLSearchParams(window.location.search);
+ var target = params.get('highlight');
+ if (!target) return;
+
+ $(document).ready(function () {
+ $('#searchInput').val(target).trigger('input');
+ setTimeout(function () {
+ var $row = $('.stock-table tbody tr').first();
+ if (!$row.length) return;
+ $row.addClass('order-highlight');
+ if ($row[0].scrollIntoView) {
+ $row[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+ }
+ }, 200);
+ });
+ })();
  </script>
     <script src="../js/demo-seed.js"></script>
     <!-- Icons: Lucide (pinned) -->

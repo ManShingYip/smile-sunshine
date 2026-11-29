@@ -21,7 +21,7 @@
 </head>
 <body>
     <!-- Simple top back bar -->
-    <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%); padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
         <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
             <a href="../index.html" style="color: white; text-decoration: none; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
                 <span style="font-size: 1.5rem;"><i data-lucide="house" class="icon"></i> </span>
@@ -114,6 +114,95 @@
     <script src="../js/orders.js"></script>
     <script src="../js/app.js"></script>
     <script src="../js/demo-seed.js"></script>
+    <!-- Profile + password forms (this page previously had no handlers) -->
+    <script>
+        $(document).ready(function () {
+            var currentUser = StorageManager.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // Prefill
+            $('#profileName').val(currentUser.name || '');
+            $('#profileEmail').val(currentUser.email || '');
+            $('#profilePhone').val(currentUser.phone || '');
+            $('#profileAddress').val(currentUser.address || '');
+
+            function flash(message, type) {
+                if (typeof showToast === 'function') {
+                    showToast(message, type || 'success');
+                } else {
+                    alert(message);
+                }
+            }
+
+            // Save profile
+            $('#profileForm').on('submit', function (event) {
+                event.preventDefault();
+
+                var name = $('#profileName').val().trim();
+                var phone = $('#profilePhone').val().trim();
+                var address = $('#profileAddress').val().trim();
+
+                if (!name) {
+                    flash('Please enter your name', 'error');
+                    return;
+                }
+                if (phone && !/^[0-9]{8}$/.test(phone.replace(/[\s-]/g, ''))) {
+                    flash('Phone number must be 8 digits', 'error');
+                    return;
+                }
+
+                var updated = $.extend({}, currentUser, {
+                    name: name,
+                    phone: phone,
+                    address: address
+                });
+
+                if (StorageManager.updateUser(updated)) {
+                    StorageManager.setCurrentUser(updated);
+                    currentUser = updated;
+                    flash('Profile updated', 'success');
+                } else {
+                    flash('Update failed, please try again', 'error');
+                }
+            });
+
+            // Change password
+            $('#passwordForm').on('submit', function (event) {
+                event.preventDefault();
+
+                var current = $('#currentPassword').val();
+                var next = $('#newPassword').val();
+                var confirmValue = $('#confirmPassword').val();
+
+                if (current !== currentUser.password) {
+                    flash('Current password is incorrect', 'error');
+                    return;
+                }
+                if (!next || next.length < 6) {
+                    flash('New password must be at least 6 characters', 'error');
+                    return;
+                }
+                if (next !== confirmValue) {
+                    flash('The two new passwords do not match', 'error');
+                    return;
+                }
+
+                var updated = $.extend({}, currentUser, { password: next });
+
+                if (StorageManager.updateUser(updated)) {
+                    StorageManager.setCurrentUser(updated);
+                    currentUser = updated;
+                    $('#passwordForm')[0].reset();
+                    flash('Password changed', 'success');
+                } else {
+                    flash('Password change failed', 'error');
+                }
+            });
+        });
+    </script>
     <!-- Icons: Lucide (pinned) -->
     <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
     <script src="../js/icons.js"></script>

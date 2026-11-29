@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body>
+<body class="admin">
     <!-- Navbar - sales version -->
     <nav class="navbar">
         <div class="navbar-container">
@@ -44,7 +44,7 @@
                 
                 <!-- Sales staff info -->
                 <li class="user-only">
-                    <span style="color: white; padding: 0.5rem 1rem;"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
+                    <span class="staff-badge"><i data-lucide="user" class="icon"></i> SALES (STAFF001)</span>
                 </li>
                 <li class="user-only">
                     <a href="#" id="logoutBtn" class="logout-btn"><i data-lucide="log-out" class="icon"></i> Logout</a>
@@ -57,27 +57,27 @@
     <div class="container">
         <h1 class="page-title"><i data-lucide="chart-column" class="icon"></i> Sales Dashboard</h1>
 
-        <!-- Statistic cards -->
+        <!-- Statistic cards (clickable deep links) -->
         <div class="grid grid-4">
-            <div class="stat-card stat-card-primary">
+            <a class="stat-card stat-card-primary" href="sales-orders-manage.html?status=all">
                 <div class="stat-value" id="totalOrders">0</div>
                 <div class="stat-label">Total Orders</div>
-            </div>
+            </a>
 
-            <div class="stat-card stat-card-success">
+            <a class="stat-card stat-card-success" href="sales-orders-manage.html?status=delivered">
                 <div class="stat-value" id="totalRevenue">$0</div>
                 <div class="stat-label">Total Revenue</div>
-            </div>
+            </a>
 
-            <div class="stat-card stat-card-warning">
+            <a class="stat-card stat-card-warning" href="sales-orders-manage.html?status=pending">
                 <div class="stat-value" id="pendingOrders">0</div>
                 <div class="stat-label">Pending Orders</div>
-            </div>
+            </a>
 
-            <div class="stat-card stat-card-info">
+            <a class="stat-card stat-card-info" href="sales-toys-manage.html">
                 <div class="stat-value" id="totalProducts">12</div>
                 <div class="stat-label">Total Toys</div>
-            </div>
+            </a>
         </div>
 
         <!-- Quick actions -->
@@ -98,6 +98,14 @@
                 <h3 class="card-header"><i data-lucide="trending-up" class="icon"></i> Sales Reports</h3>
                 <p>View detailed sales analysis</p>
                 <a href="sales-reports.html" class="btn btn-primary">View reports</a>
+            </div>
+        </div>
+
+        <!-- Low stock warning -->
+        <div class="card">
+            <h2 class="card-header"><i data-lucide="triangle-alert" class="icon"></i> Low Stock (under 10)</h2>
+            <div id="lowStockList">
+                <!-- JavaScript renders the list -->
             </div>
         </div>
 
