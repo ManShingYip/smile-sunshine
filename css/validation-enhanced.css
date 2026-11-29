@@ -1,0 +1,480 @@
+/* ========================================
+    Enhanced Validation Styles
+    ======================================== */
+
+/* Form input field styles */
+.form-input,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group textarea,
+.form-group select {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Validation state - success */
+.form-input.valid,
+input.valid,
+textarea.valid {
+    border-color: #27ae60 !important;
+    background-color: #f0fdf4;
+}
+
+.form-input.valid:focus,
+input.valid:focus,
+textarea.valid:focus {
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+/* Validation state - error */
+.form-input.invalid,
+input.invalid,
+textarea.invalid {
+    border-color: #e74c3c !important;
+    background-color: #fef2f2;
+}
+
+.form-input.invalid:focus,
+input.invalid:focus,
+textarea.invalid:focus {
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* Validation icon container */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input,
+.input-wrapper textarea {
+    flex: 1;
+    padding-right: 3rem !important;
+}
+
+/* Validation icon */
+.validation-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.25rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.validation-icon.show {
+    opacity: 1;
+}
+
+.validation-icon.success {
+    color: #27ae60;
+    animation: iconBounce 0.5s;
+}
+
+.validation-icon.error {
+    color: #e74c3c;
+    animation: iconShake 0.5s;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.2); }
+}
+
+@keyframes iconShake {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    25% { transform: translateY(-50%) translateX(-5px); }
+    75% { transform: translateY(-50%) translateX(5px); }
+}
+
+/* Validation message */
+.validation-message {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.validation-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.validation-message.success {
+    color: #27ae60;
+}
+
+.validation-message.error {
+    color: #e74c3c;
+}
+
+.validation-message.warning {
+    color: #f39c12;
+}
+
+.validation-message.info {
+    color: #3498db;
+}
+
+/* Validation message icon */
+.validation-message-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Hint text */
+.hint-text {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    line-height: 1.4;
+}
+
+/* Password strength indicator */
+.password-strength {
+    margin-top: 0.75rem;
+}
+
+.password-strength-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.strength-text {
+    font-weight: 600;
+}
+
+.strength-text.weak {
+    color: #e74c3c;
+}
+
+.strength-text.medium {
+    color: #f39c12;
+}
+
+.strength-text.strong {
+    color: #27ae60;
+}
+
+.password-strength-bar {
+    height: 6px;
+    background: #ecf0f1;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.password-strength-fill {
+    height: 100%;
+    transition: width 0.3s, background-color 0.3s;
+    border-radius: 3px;
+}
+
+.password-strength-fill.weak {
+    width: 33%;
+    background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.password-strength-fill.medium {
+    width: 66%;
+    background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+}
+
+.password-strength-fill.strong {
+    width: 100%;
+    background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+}
+
+/* Password requirements list */
+.password-requirements {
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.password-requirements-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 0.35rem;
+    transition: color 0.3s;
+}
+
+.requirement-item:last-child {
+    margin-bottom: 0;
+}
+
+.requirement-item.met {
+    color: #27ae60;
+}
+
+.requirement-item .icon {
+    font-size: 1rem;
+}
+
+.requirement-item .icon.unchecked {
+    color: #bdc3c7;
+}
+
+.requirement-item .icon.checked {
+    color: #27ae60;
+    animation: checkPop 0.3s;
+}
+
+@keyframes checkPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Live validation hint */
+.live-validation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    background: white;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.3s;
+}
+
+.live-validation.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.live-validation::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #3498db;
+}
+
+/* Form submitting state */
+.form-submitting {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.form-submitting button[type="submit"] {
+    position: relative;
+}
+
+.form-submitting button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success message */
+.form-success-message {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 2px solid #28a745;
+    border-radius: 12px;
+    color: #155724;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.5s;
+}
+
+.form-success-message .icon {
+    font-size: 2rem;
+    animation: successPulse 1s;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Error summary box */
+.form-error-summary {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border: 2px solid #dc3545;
+    border-radius: 12px;
+    color: #721c24;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.5s;
+}
+
+.form-error-summary .title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.form-error-summary .title .icon {
+    font-size: 1.5rem;
+}
+
+.form-error-summary ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.form-error-summary li {
+    margin-bottom: 0.5rem;
+}
+
+/* Tooltip hint */
+.validation-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 0.75rem;
+    background: #2c3e50;
+    color: white;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 100;
+}
+
+.validation-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #2c3e50;
+}
+
+.input-wrapper:hover .validation-tooltip {
+    opacity: 1;
+}
+
+/* Animation effects */
+.fade-in {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .live-validation {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0;
+        border-radius: 12px 12px 0 0;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+    
+    .live-validation::before {
+        display: none;
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    .form-input.valid,
+    input.valid,
+    textarea.valid {
+        background-color: #0f2a1f;
+    }
+    
+    .form-input.invalid,
+    input.invalid,
+    textarea.invalid {
+        background-color: #2a0f0f;
+    }
+    
+    .password-requirements {
+        background: #2c3e50;
+        border-color: #34495e;
+    }
+    
+    .validation-tooltip {
+        background: #ecf0f1;
+        color: #2c3e50;
+    }
+}

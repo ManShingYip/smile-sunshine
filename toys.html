@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse the full Smile & Sunshine toy catalogue: plush toys, educational puzzles, building blocks, remote control cars and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Toy List -Smile & Sunshine">
+    <meta property="og:description" content="Browse the full Smile & Sunshine toy catalogue: plush toys, educational puzzles, building blocks, remote control cars and more.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Toy List -Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Navbar - will change dynamically based on login status -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            
+            <!-- Hamburger menu button (mobile) -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <!-- JavaScript will dynamically generate the menu based on login status -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="page-title">🧸 Toy Product List</h1>
+        
+        <!-- User status notice - dynamically shown by JavaScript -->
+        <div id="userStatusAlert"></div>
+
+        <!-- Search and Sort toolbar -->
+        <div class="card">
+            <div class="grid grid-2">
+                <!-- Search box -->
+                <div class="form-group">
+                    <label>🔍 Search Toys</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="text" id="searchInput" class="form-control" 
+                               placeholder="Enter toy name or keyword...">
+                        <button class="btn btn-primary" id="searchBtn">Search</button>
+                    </div>
+                </div>
+
+                <!-- Sort options -->
+                <div class="form-group">
+                    <label for="sortSelect">🔽 Sort By</label>
+                    <select id="sortSelect" class="form-control" aria-label="Sort products">
+                        <option value="default">Default Sort</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                        <option value="name-desc">Name: Z-A</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main area: Filter sidebar + toy grid -->
+        <div class="grid grid-4">
+            <!-- Filter sidebar -->
+            <div class="card" style="grid-column: span 1;">
+                <h3 class="card-header">🎯 Filter Options</h3>
+                
+                <!-- Category filter -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4>Toy Category</h4>
+                    <div class="filter-group">
+                        <label><input type="checkbox" class="category-filter" value="Plush toy"> Plush Toys</label>
+                        <label><input type="checkbox" class="category-filter" value="Blocks"> Blocks / Puzzles</label>
+                        <label><input type="checkbox" class="category-filter" value="Electronic toy"> Electronic Toys</label>
+                        <label><input type="checkbox" class="category-filter" value="Role play"> Role Play</label>
+                        <label><input type="checkbox" class="category-filter" value="Sports toy"> Sports Toys</label>
+                        <label><input type="checkbox" class="category-filter" value="Educational toy"> Educational Toys</label>
+                        <label><input type="checkbox" class="category-filter" value="Model toy"> Model Toys</label>
+                    </div>
+                </div>
+
+                <!-- Price range filter -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4>Price Range</h4>
+                    <div class="filter-group">
+                        <label><input type="radio" name="priceRange" class="price-filter" value="all" checked> All Prices</label>
+                        <label><input type="radio" name="priceRange" class="price-filter" value="0-300"> $0 - $300</label>
+                        <label><input type="radio" name="priceRange" class="price-filter" value="300-600"> $300 - $600</label>
+                        <label><input type="radio" name="priceRange" class="price-filter" value="600-1000"> $600 - $1000</label>
+                        <label><input type="radio" name="priceRange" class="price-filter" value="1000+"> $1000 and above</label>
+                    </div>
+                </div>
+
+                <!-- Reset button -->
+                <button class="btn btn-secondary" id="resetFiltersBtn" style="width: 100%;">
+                    🔄 Reset Filters
+                </button>
+            </div>
+
+            <!-- Toy grid - spans 3 columns -->
+            <div style="grid-column: span 3;">
+                <!-- Result count -->
+                <div style="margin-bottom: 1rem; color: #666;">
+                    Found <strong id="resultCount">0</strong> products
+                </div>
+
+                <!-- Toy grid container (dynamically generated by JavaScript) -->
+                <div class="grid grid-3" id="toysGrid">
+                    <!-- JavaScript will dynamically generate toy cards here -->
+                </div>
+
+                <!-- No results message -->
+                <div id="noResultsMessage" style="display: none; text-align: center; padding: 3rem;">
+                    <h3>❌ No products match your filters</h3>
+                    <p style="color: #666;">Please try adjusting the search or filter options</p>
+                    <button class="btn btn-primary" onclick="location.reload()">Browse all products again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+     <!-- JavaScript will be added later; currently only HTML structure -->
+     <!-- 
+     In the future, JavaScript will handle:
+    
+     1. User role management:
+         - Check localStorage userRole (guest/customer/sales)
+         - Dynamically generate navbar based on role
+         - Dynamically generate buttons for each toy:
+            * Guest: only "View Details" + "Add to Cart"
+            * Customer: "View Details" + "Add to Cart" + "Add to Wishlist"
+            * Sales: "View Details" + "Edit Toy"
+         - Show corresponding user status notice
+    
+     2. Search feature:
+         - Listen to search input and search button
+         - Perform fuzzy search on toy name and description
+         - Update displayed results in real time
+         - Allow pressing Enter to trigger search
+    
+     3. Filter feature:
+         - Category filter: multi-select (can choose multiple categories)
+         - Price range filter: single-select (only one price range at a time)
+         - Listen to changes on all filters
+         - Combine multiple conditions (Search + Category + Price)
+         - Show/hide toy cards in real time
+    
+     4. Sort feature:
+         - Price: low to high / high to low
+         - Name: A-Z / Z-A
+         - Reorder toy cards
+    
+     5. UI updates:
+         - Update "Found X products" count
+         - Show no-results message when nothing matches
+         - Reset button: clear all filter conditions
+    
+     6. Toy data structure (stored in localStorage "toys"):
+         {
+            id: "TOY001",
+            name: "Classic Teddy Bear",
+            price: 299,
+            category: "Plush Toys",
+            description: "A soft and adorable classic teddy bear to accompany your child",
+            image: "https://via.placeholder.com/300x200?text=Teddy+Bear",
+            stock: 50,
+            rating: 4.5,
+            reviewCount: 28
+         }
+    
+     7. Toy card click behavior:
+         - Clicking the card or "View Details" button ? navigate to toy-detail.html?id=TOY001
+         - Pass the toy ID to the detail page
+     -->
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

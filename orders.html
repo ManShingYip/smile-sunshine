@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track every Smile & Sunshine order: pending, processing, shipped, delivered or cancelled.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="My Orders - Smile & Sunshine">
+    <meta property="og:description" content="Track every Smile & Sunshine order: pending, processing, shipped, delivered or cancelled.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>My Orders - Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .orders-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .orders-header h1 {
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        /* Update demo order button style */
+        .btn-update-demo {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-update-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-update-demo:active {
+            transform: translateY(0);
+        }
+
+        .btn-update-demo:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-update-demo.loading::before {
+            content: '🔄';
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .filter-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover {
+            color: #667eea;
+        }
+
+        .filter-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .order-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .order-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .order-body {
+            padding: 1.5rem;
+        }
+
+        .order-items {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-item-details {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending-review {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Custom order special styles */
+        .customize-order {
+            border: 2px solid #667eea;
+        }
+
+        .customize-order .order-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .customize-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .customize-details h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .customize-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .customize-details li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .customize-details li:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f2ff;
+        }
+
+        /* Demo order update button style */
+        .btn-demo-update {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn-demo-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(245, 87, 108, 0.5);
+        }
+
+        .btn-demo-update:active {
+            transform: translateY(0);
+        }
+
+        .btn-demo-update:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Demo order reset button style */
+        .btn-demo-reset {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(168, 237, 234, 0.3);
+        }
+
+        .btn-demo-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(168, 237, 234, 0.5);
+        }
+
+        .btn-demo-reset:active {
+            transform: translateY(0);
+        }
+
+        .btn-demo-reset:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .empty-message {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .order-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .filter-tabs {
+                flex-wrap: wrap;
+            }
+
+            .filter-tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            <ul class="navbar-menu" id="mainNav">
+                <!-- Navigation will be generated dynamically by JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="orders-container">
+            <!-- Title -->
+            <div class="orders-header">
+                <div>
+                    <h1>📦 My Orders</h1>
+                    <div id="orderStats" style="color: #666;">
+                        Total <span id="totalOrders">0</span> orders
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-status="all">All Orders</button>
+                <button class="filter-tab" data-status="pending">Pending</button>
+                <button class="filter-tab" data-status="pending-review">Under Review</button>
+                <button class="filter-tab" data-status="approved">Approved</button>
+                <button class="filter-tab" data-status="processing">Processing</button>
+                <button class="filter-tab" data-status="shipped">Shipped</button>
+                <button class="filter-tab" data-status="delivered">Delivered</button>
+                <button class="filter-tab" data-status="rejected">Rejected</button>
+                <button class="filter-tab" data-status="cancelled">Cancelled</button>
+            </div>
+
+            <!-- Orders list -->
+            <div id="ordersList">
+                <!-- Orders will be generated dynamically by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+    let currentFilter = 'all';
+    
+    $(document).ready(function() {
+        console.log('📦 Orders list page loaded');
+        
+        // Initialize navigation bar
+        updateNavbar();
+        
+        // 1. Check login status
+        const currentUser = StorageManager.getCurrentUser();
+        if (!currentUser) {
+            alert('⚠️ Please login first!');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // 2. Render orders list
+        renderOrders();
+        
+        // 3. Bind filter tabs
+        $('.filter-tab').on('click', function() {
+            $('.filter-tab').removeClass('active');
+            $(this).addClass('active');
+            
+            currentFilter = $(this).data('status');
+            renderOrders();
+        });
+        
+        console.log('✅ Orders list page initialization completed');
+    });
+    
+    /**
+     * Handle demo Order Status update
+     */
+    function handleDemoOrderUpdate(orderId) {
+        console.log(`🔄 Preparing to update order: ${orderId}`);
+        
+        // Show loading state
+        const $btn = $(event.target);
+        const originalText = $btn.html();
+        $btn.prop('disabled', true).html('🔄 Updating...');
+        
+        // Delay execution so user can see loading animation
+        setTimeout(() => {
+            const success = updateDemoOrderStatus(orderId);
+            
+            if (success) {
+                // Re-render orders list
+                renderOrders();
+            } else {
+                // Restore button state
+                $btn.prop('disabled', false).html(originalText);
+            }
+        }, 500);
+    }
+    
+    /**
+     * Handle demo order reset
+     */
+    function handleDemoOrderReset(orderId) {
+        console.log(`🔄 Preparing to reset demo order: ${orderId}`);
+        
+        // Show loading state
+        const $btn = $(event.target);
+        const originalText = $btn.html();
+        $btn.prop('disabled', true).html('🔄 Resetting...');
+        
+        // Delay execution
+        setTimeout(() => {
+            const success = resetDemoOrder(orderId);
+            
+            if (success) {
+                // Re-render orders list
+                renderOrders();
+            } else {
+                // Restore button state
+                $btn.prop('disabled', false).html(originalText);
+            }
+        }, 500);
+    }
+    
+    /**
+        * Render orders list
+     */
+    function renderOrders() {
+        const currentUser = StorageManager.getCurrentUser();
+        const allOrders = StorageManager.getAllOrders();
+        
+        // Filter orders for the current user
+        let userOrders = allOrders.filter(order => order.userId === currentUser.id);
+        
+        // Sort by date (newest first) - support orderDate or createdAt
+        userOrders.sort((a, b) => {
+            const dateA = new Date(a.orderDate || a.createdAt);
+            const dateB = new Date(b.orderDate || b.createdAt);
+            return dateB - dateA;
+        });
+        
+        // Filter by status - support custom order special statuses
+        if (currentFilter !== 'all') {
+            userOrders = userOrders.filter(order => order.status === currentFilter);
+        }
+        
+        // Update statistics
+        $('#totalOrders').text(userOrders.length);
+        
+        const $container = $('#ordersList');
+        
+        if (userOrders.length === 0) {
+            $container.html(`
+                <div class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h2 class="empty-title">No orders yet</h2>
+                    <p class="empty-message">
+                        ${currentFilter === 'all' 
+                            ? 'You do not have any orders yet. Go choose your favorite toys!' 
+                            : `There are currently no orders with status "${getStatusText(currentFilter)}".`}
+                    </p>
+                    <a href="toys.html" class="btn btn-primary">Start Shopping</a>
+                </div>
+            `);
+            return;
+        }
+        
+        let html = '';
+        
+        userOrders.forEach(order => {
+            const statusClass = `status-${order.status}`;
+            const statusText = getStatusText(order.status);
+            const statusIcon = getStatusIcon(order.status);
+            
+            // Check if this is a custom order
+            const isCustomize = order.type === 'customize' || order.customization;
+            
+            if (isCustomize) {
+                // Render custom order
+                html += renderCustomizeOrder(order, statusClass, statusText, statusIcon);
+            } else {
+                // Render normal order
+                html += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-id">Order Number:${order.orderId || order.id}</div>
+                                <div class="order-date">${new Date(order.orderDate || order.createdAt).toLocaleString('en-US')}</div>
+                            </div>
+                            <div class="order-status ${statusClass}">
+                                ${statusIcon} ${statusText}
+                            </div>
+                        </div>
+                        
+                        <div class="order-body">
+                            <div class="order-items">
+                `;
+                
+                // Render the order items (maximum 3 items to display)
+                const itemsToShow = order.items.slice(0, 3);
+                itemsToShow.forEach(item => {
+                    const toy = getToyById(item.toyId);
+                    if (toy) {
+                        html += `
+                            <div class="order-item">
+                                <img src="${toy.image}" alt="${toy.name}" class="order-item-image"
+                                     onerror="this.src='image/placeholder/toy-placeholder.jpg'">
+                                <div class="order-item-info">
+                                    <div class="order-item-name">${toy.name}</div>
+                                    <div class="order-item-details">
+                                        Unit Price: HK$${item.price.toFixed(2)} × ${item.quantity}
+                                        = HK$${(item.price * item.quantity).toFixed(2)}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (order.items.length > 3) {
+                    html += `
+                        <div style="text-align: center; padding: 0.5rem; color: #666; font-size: 0.9rem;">
+                            And ${order.items.length - 3} more item(s)...
+                        </div>
+                    `;
+                }
+                
+                html += `
+                            </div>
+                            
+                            <div class="order-footer">
+                                <div>
+                                    <div style="color: #666; margin-bottom: 0.5rem;">
+                                        Recipient: ${order.shippingAddress?.name || order.receiverName || 'Not provided'} | ${order.shippingAddress?.phone || order.receiverPhone || 'Not provided'}
+                                    </div>
+                                    <div class="order-total">Total: HK$${(order.total || order.totalAmount || 0).toFixed(2)}</div>
+                                </div>
+                                
+                                <div class="order-actions">
+                                    <a href="order-detail.html?id=${order.id || order.orderId}" class="btn btn-primary">
+                                        View Details
+                                    </a>
+                                    ${order.orderId && order.orderId.includes('DEMO') && order.status !== 'delivered' 
+                                        ? `<button class="btn btn-demo-update" onclick="handleDemoOrderUpdate('${order.orderId}')">
+                                            🔄 Update Status
+                                           </button>` 
+                                        : ''}
+                                    ${order.orderId && order.orderId.includes('DEMO') && order.status === 'delivered' 
+                                        ? `<button class="btn btn-demo-reset" onclick="handleDemoOrderReset('${order.orderId}')">
+                                            🔄 Reset Demo
+                                           </button>` 
+                                        : ''}
+                                    ${order.status === 'delivered' && (!order.orderId || !order.orderId.includes('DEMO'))
+                                        ? `<button class="btn btn-secondary" onclick="reorderItems('${order.orderId || order.id}')">
+                                            Buy Again
+                                           </button>` 
+                                        : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        $container.html(html);
+    }
+    
+    /**
+     * Render custom order card
+     */
+    function renderCustomizeOrder(order, statusClass, statusText, statusIcon) {
+        const customization = order.customization || {};
+        
+        // Build customization details
+        let customDetails = [];
+        if (customization.customName) {
+            customDetails.push(`Engraving: ${customization.customName}`);
+        }
+        if (customization.customColor && customization.customColor !== 'default') {
+            customDetails.push(`Color: ${customization.colorName || customization.customColor}`);
+        }
+        if (customization.specialRequest) {
+            customDetails.push(`Special Request: ${customization.specialRequest}`);
+        }
+        
+        return `
+            <div class="order-card customize-order ${statusClass}">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">
+                            Order Number:${order.id || order.orderId}
+                            <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                         color: white; padding: 0.25rem 0.75rem; border-radius: 20px; 
+                                         font-size: 0.85rem; margin-left: 0.5rem;">
+								✏️ Custom
+                            </span>
+                        </div>
+                        <div class="order-date">${new Date(order.orderDate || order.createdAt).toLocaleString('en-US')}</div>
+                    </div>
+                    <div class="order-status ${statusClass}">
+                        ${statusIcon} ${statusText}
+                    </div>
+                </div>
+                
+                <div class="order-body">
+                    <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="margin-top: 0; color: #667eea;">Custom Product Details:</h4>
+                            <p><strong>🧸 Toy Type:</strong>${customization.toyName || 'Not specified'}</p>
+                            <p><strong>📏 Size:</strong>${customization.sizeName || customization.size || 'Not specified'}</p>
+                        ${customDetails.length > 0 ? `
+                            <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #dee2e6;">
+                                    <p><strong>Personalization options:</strong></p>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    ${customDetails.map(detail => `<li>${detail}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="order-footer">
+                        <div>
+                            <div style="color: #666; margin-bottom: 0.5rem;">
+                                Recipient: ${order.contact ? order.contact.name : (order.shippingAddress ? order.shippingAddress.name : order.userName)} | 
+                                ${order.contact ? order.contact.phone : (order.shippingAddress ? order.shippingAddress.phone : 'Not provided')}
+                            </div>
+                            <div style="margin-bottom: 0.5rem;">
+								<div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+									<span>Base Price:</span>
+                                    <span>HK$${(order.basePrice || 0).toFixed(2)}</span>
+                                </div>
+                                ${order.sizeFee > 0 ? `
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+										<span>Size Fee:</span>
+                                        <span>+HK$${order.sizeFee.toFixed(2)}</span>
+                                    </div>
+                                ` : ''}
+                                ${order.customizationFee > 0 ? `
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+										<span>Customization Fee:</span>
+                                        <span>+HK$${order.customizationFee.toFixed(2)}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+							<div class="order-total">Total: HK$${(order.totalPrice || order.total || 0).toFixed(2)}</div>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <a href="order-detail.html?orderId=${order.id || order.orderId}" class="btn btn-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                    
+                    ${order.status === 'pending-review' ? `
+                        <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #ffc107;">
+                            <p style="margin: 0; color: #856404;">
+								<strong>⏳ Order under review</strong><br>
+								Our sales team will contact you within 1–2 working days to confirm the order details.
+                            </p>
+                        </div>
+                    ` : ''}
+                    
+                    ${order.status === 'approved' ? `
+                        <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                            <p style="margin: 0; color: #155724;">
+								<strong>✅ Order approved</strong><br>
+								Your custom toy will start production soon; estimated 7–14 working days to complete.
+                            </p>
+                        </div>
+                    ` : ''}
+                    
+                    ${order.status === 'rejected' ? `
+                        <div style="background: #f8d7da; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #dc3545;">
+                            <p style="margin: 0; color: #721c24;">
+								<strong>❌ Order rejected</strong><br>
+								${order.rejectionReason ? `Reason: ${order.rejectionReason}` : 'Please contact customer service for details.'}
+                            </p>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    }
+    
+    /**
+     * Get order status text
+     */
+    function getStatusText(status) {
+        const statusMap = {
+            'pending': 'Pending',
+            'processing': 'Processing',
+            'shipped': 'Shipped',
+            'delivered': 'Delivered',
+            'cancelled': 'Cancelled',
+            'pending-review': 'Under Review',
+            'approved': 'Approved',
+            'rejected': 'Rejected'
+        };
+        return statusMap[status] || 'Unknown';
+    }    /**
+     * Get order status icon
+     */
+    function getStatusIcon(status) {
+        const iconMap = {
+            'pending': '⏳',
+            'processing': '🔄',
+            'shipped': '🚚',
+            'delivered': '✅',
+            'cancelled': '❌',
+            'pending-review': '📋',
+            'approved': '✅',
+            'rejected': '❌'
+        };
+        return iconMap[status] || '📦';
+    }
+    
+    /**
+     * Buy again (add order items to cart)
+     */
+    function reorderItems(orderId) {
+        const orders = StorageManager.getAllOrders();
+        const order = orders.find(o => o.orderId === orderId);
+        
+        if (!order) {
+            alert('⚠️ Order not found');
+            return;
+        }
+        
+        let successCount = 0;
+        order.items.forEach(item => {
+            if (typeof addToCart === 'function') {
+                const success = addToCart(item.toyId, item.quantity);
+                if (success) successCount++;
+            }
+        });
+        
+        if (successCount > 0) {
+            alert(`? Added ${successCount} item(s) to cart`);
+            updateCartBadge();
+            window.location.href = 'cart.html';
+        } else {
+            alert('⚠️ Failed to add to cart');
+        }
+    }
+    </script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

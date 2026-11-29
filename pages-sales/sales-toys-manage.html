@@ -1,0 +1,998 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toy Management - Smile & Sunshine</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Navbar - sales version -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <img src="../image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo" style="height: 40px; margin-right: 10px;">
+                <span>Smile & Sunshine</span>
+            </div>
+            
+            <!-- Hamburger button (mobile) -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="sales-dashboard.html">Sales Dashboard</a></li>
+                <li><a href="sales-toys-manage.html" class="active">Toy Management</a></li>
+                <li><a href="sales-stock-manage.html">Inventory Management</a></li>
+                <li><a href="sales-orders-manage.html">Order Management</a></li>
+                <li><a href="sales-reports.html">Sales Reports</a></li>
+                
+                <!-- Sales staff info -->
+                <li class="user-only">
+                    <span style="color: white; padding: 0.5rem 1rem;">👤 SALES (STAFF001)</span>
+                </li>
+                <li class="user-only">
+                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="page-title">🧸 Product Management System</h1>
+
+        <!-- Action buttons area -->
+        <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-success" id="addToyBtn">➕ Add new toy product</button>
+            <button class="btn btn-primary" id="refreshBtn">🔄 Refresh list</button>
+        </div>
+
+        <!-- Search and filter area -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2 class="card-header">🔍 Search & Filter</h2>
+            <div style="padding: 1.5rem;">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <input type="text" id="searchInput" class="form-control" 
+                               placeholder="Search by product name or ID..." aria-label="Search products">
+                    </div>
+                    <div style="flex: 0 0 150px;">
+                        <select id="categoryFilter" class="form-control" aria-label="Filter by category">
+                            <option value="">All categories</option>
+                            <option value="Plush toy">Plush toy</option>
+                            <option value="Educational toy">Educational toy</option>
+                            <option value="Blocks">Blocks</option>
+                            <option value="Electronic toy">Electronic toy</option>
+                            <option value="Sports toy">Sports toy</option>
+                            <option value="Model toy">Model toy</option>
+                            <option value="Role play">Role play</option>
+                        </select>
+                    </div>
+                    <div style="flex: 0 0 150px;">
+                        <select id="statusFilter" class="form-control" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div style="flex: 0 0 150px;">
+                        <select id="stockFilter" class="form-control" aria-label="Filter by stock level">
+                            <option value="">All stock</option>
+                            <option value="in-stock">In stock</option>
+                            <option value="low-stock">Low stock (&lt;10)</option>
+                            <option value="out-of-stock">Out of stock</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product statistics summary -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2rem; color: #3498db;">📦</div>
+                <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;" id="totalProducts">0</div>
+                <div style="color: #666;">Total products</div>
+            </div>
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2rem; color: #2ecc71;">✅</div>
+                <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;" id="activeProducts">0</div>
+                <div style="color: #666;">Active products</div>
+            </div>
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2rem; color: #e74c3c;">⚠️</div>
+                <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;" id="lowStockProducts">0</div>
+                <div style="color: #666;">Low stock products</div>
+            </div>
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2rem; color: #f39c12;">💰</div>
+                <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;" id="totalValue">$0</div>
+                <div style="color: #666;">Total stock value</div>
+            </div>
+        </div>
+
+        <!-- Product list -->
+        <div class="card">
+            <h2 class="card-header">Product list</h2>
+            <div style="overflow-x: auto;">
+                    <table class="table" id="toysManageTable">
+                    <thead>
+                            <tr>
+                                <th style="width: 80px;">Image</th>
+                                <th>Product name</th>
+                                <th style="width: 80px;">Category</th>
+                                <th style="width: 80px;">Price</th>
+                                <th style="width: 80px;">Stock</th>
+                                <th style="width: 80px;">Status</th>
+                                <th style="width: 280px;">Actions</th>
+                            </tr>
+                    </thead>
+                    <tbody id="toysTableBody">
+                        <!-- JavaScript will dynamically generate -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit toy modal -->
+    <div id="toyModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999;">
+        <div class="modal-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
+        <div class="card" style="max-width: 700px; margin: 3rem auto; position: relative; z-index: 10000; max-height: 90vh; overflow-y: auto; background: white;">
+            <h2 class="card-header" id="modalTitle">Add new toy product</h2>
+            
+            <form id="toyForm" style="padding: 2rem;">
+                <input type="hidden" id="toyId" name="id">
+                
+                <!-- Basic information -->
+                    <fieldset style="border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px;">
+                        <legend style="font-weight: bold; color: #3498db; padding: 0 0.5rem;">Basic information</legend>
+                    
+                        <div class="form-group">
+                            <label for="toyName">Product name <span style="color: red;">*</span></label>
+                            <input type="text" id="toyName" name="name" class="form-control" 
+                                   placeholder="e.g. Remote control dinosaur toy" required>
+                    </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="toyCategory">Category <span style="color: red;">*</span></label>
+                                <select id="toyCategory" name="category" class="form-control" required>
+                                    <option value="">Please select a category</option>
+                                    <option value="Plush toy">Plush toy</option>
+                                    <option value="Educational toy">Educational toy</option>
+                                    <option value="Blocks">Blocks</option>
+                                    <option value="Electronic toy">Electronic toy</option>
+                                    <option value="Sports toy">Sports toy</option>
+                                    <option value="Model toy">Model toy</option>
+                                    <option value="Role play">Role play</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="toyPrice">Price (HKD) <span style="color: red;">*</span></label>
+                                <input type="number" id="toyPrice" name="price" class="form-control" 
+                                       min="0" step="1" placeholder="e.g. 299" required>
+                            </div>
+                    </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="toyStock">Stock quantity <span style="color: red;">*</span></label>
+                                <input type="number" id="toyStock" name="stock" class="form-control" 
+                                       min="0" placeholder="e.g. 50" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="toyStatus">Status <span style="color: red;">*</span></label>
+                                <select id="toyStatus" name="status" class="form-control" required>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                </fieldset>
+
+                    <!-- Image information -->
+                    <fieldset style="border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px;">
+                        <legend style="font-weight: bold; color: #3498db; padding: 0 0.5rem;">Product image</legend>
+                    
+                        <div class="form-group">
+                            <label for="toyImage">Image URL <span style="color: red;">*</span></label>
+                        <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="toyImage" name="image" class="form-control" 
+                                       placeholder="https://example.com/image.jpg or ../img/toy.jpg" required
+                                   style="flex: 1;">
+                                <button type="button" class="btn btn-primary" id="selectImageBtn" 
+                                        style="white-space: nowrap;">
+                                    📁 Choose local image
+                                </button>
+                        </div>
+                        <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+                        <small style="color: #999; display: block; margin-top: 0.5rem;">
+                            💡 Tip: You can use external image URLs, relative paths, or click the button to choose a local image
+                        </small>
+                    </div>
+
+                        <div class="form-group">
+                            <label>Image preview</label>
+                            <div id="imagePreview" style="border: 2px dashed #ddd; padding: 1rem; text-align: center; border-radius: 8px; min-height: 150px; transition: all 0.3s;">
+                                <img id="previewImg" src="" alt="Preview" style="max-width: 100%; max-height: 200px; display: none;">
+                                <p id="previewPlaceholder" style="color: #999; margin: 3rem 0;">
+                                    🖼️ The preview will appear after you enter an image URL<br>
+                                    <small style="font-size: 0.9rem;">Or drag and drop an image into this area</small>
+                                </p>
+                            </div>
+                        </div>
+
+                    
+                </fieldset>
+
+                    <!-- Product description -->
+                    <fieldset style="border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px;">
+                        <legend style="font-weight: bold; color: #3498db; padding: 0 0.5rem;">Product description</legend>
+                    
+                        <div class="form-group">
+                            <label for="toyDescription">Product description</label>
+                            <textarea id="toyDescription" name="description" class="form-control" 
+                                      rows="5" placeholder="Enter detailed description, features, recommended age, etc..."></textarea>
+                            <div style="text-align: right; color: #999; font-size: 0.9rem; margin-top: 0.5rem;">
+                                <span id="charCount">0</span> / 500 characters
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description templates (click to insert)</label>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-sm" style="background: #ecf0f1; color: #333;" 
+                                        onclick="insertTemplate('Recommended age: 3+ years\n')">📅 Recommended age</button>
+                                <button type="button" class="btn btn-sm" style="background: #ecf0f1; color: #333;" 
+                                        onclick="insertTemplate('Material: Eco-friendly ABS plastic\n')">🧱 Material</button>
+                                <button type="button" class="btn btn-sm" style="background: #ecf0f1; color: #333;" 
+                                        onclick="insertTemplate('Dimensions: Lxx x Wxx x Hxx cm\n')">📏 Dimensions</button>
+                                <button type="button" class="btn btn-sm" style="background: #ecf0f1; color: #333;" 
+                                        onclick="insertTemplate('Safety certification: CE, EN71\n')">✅ Safety certification</button>
+                            </div>
+                        </div>
+                </fieldset>
+
+                <!-- Submit buttons -->
+                <div class="form-group" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <span id="submitBtnText">💾 Save product</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn" style="flex: 1;">
+                        ❌ Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock adjustment modal -->
+    <div id="stockModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999;">
+        <div class="modal-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
+        <div class="card" style="max-width: 500px; margin: 5rem auto; position: relative; z-index: 10000; background: white;">
+            <h2 class="card-header">📦 Adjust stock</h2>
+            
+            <div style="padding: 2rem;">
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">Product info</div>
+                    <div>Product name: <span id="stockToyName"></span></div>
+                    <div>Current stock: <span id="currentStock" style="font-weight: bold; color: #3498db;"></span> pcs</div>
+                </div>
+
+                <form id="stockForm">
+                    <input type="hidden" id="stockToyId">
+                    
+                    <div class="form-group">
+                        <label>Adjustment type</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <label style="flex: 1; cursor: pointer;">
+                                <input type="radio" name="adjustType" value="add" checked> 
+                                <span style="color: #2ecc71;">➕ Increase stock</span>
+                            </label>
+                            <label style="flex: 1; cursor: pointer;">
+                                <input type="radio" name="adjustType" value="reduce"> 
+                                <span style="color: #e74c3c;">➖ Decrease stock</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stockAmount">Adjustment quantity <span style="color: red;">*</span></label>
+                        <input type="number" id="stockAmount" class="form-control" 
+                               min="1" placeholder="Enter quantity" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quick select</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="button" class="btn btn-sm" onclick="setStockAmount(10)" 
+                                    style="flex: 1; background: #ecf0f1; color: #333;">+10</button>
+                            <button type="button" class="btn btn-sm" onclick="setStockAmount(20)" 
+                                    style="flex: 1; background: #ecf0f1; color: #333;">+20</button>
+                            <button type="button" class="btn btn-sm" onclick="setStockAmount(50)" 
+                                    style="flex: 1; background: #ecf0f1; color: #333;">+50</button>
+                            <button type="button" class="btn btn-sm" onclick="setStockAmount(100)" 
+                                    style="flex: 1; background: #ecf0f1; color: #333;">+100</button>
+                        </div>
+                    </div>
+
+                            <div class="form-group">
+                                <label for="stockReason">Adjustment reason</label>
+                                <select id="stockReason" class="form-control">
+                                    <option value="Purchase inbound">Purchase inbound</option>
+                                    <option value="Inventory adjustment">Inventory adjustment</option>
+                                    <option value="Return inbound">Return inbound</option>
+                                    <option value="Damage / scrap">Damage / scrap</option>
+                                    <option value="Other">Other reason</option>
+                                </select>
+                            </div>                    <div class="form-group">
+                        <label for="stockNote">Notes</label>
+                        <textarea id="stockNote" class="form-control" rows="2" 
+                                  placeholder="Optional: additional details..."></textarea>
+                    </div>
+
+                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; border-left: 4px solid #ffc107; margin-bottom: 1rem;">
+                        <div style="font-weight: bold; margin-bottom: 0.5rem;">Stock after adjustment</div>
+                        <div style="font-size: 1.5rem; color: #3498db;">
+                            <span id="newStockPreview">-</span> pcs
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">
+                            ✅ Confirm adjustment
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelStockBtn" style="flex: 1;">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+		<p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+        </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/toys-data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/app.js"></script>
+    
+    <script>
+        // Flag: use custom management system, disable app.js default logic
+        window.useCustomToysManage = true;
+        
+        // Global variables
+        let allToys = [];
+        let filteredToys = [];
+
+        // Initialize when page loads
+        $(document).ready(function() {
+            // Check login status and permissions
+            const currentUser = StorageManager.getCurrentUser();
+            if (!currentUser || currentUser.role !== 'sales') {
+                alert('This page is for sales staff only!');
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // Load product list
+            loadProducts();
+
+            // Bind events
+            bindEvents();
+        });
+
+        // Load product list
+        function loadProducts() {
+            allToys = StorageManager.getToys() || [];
+            
+            // Add default status for products without status
+            allToys = allToys.map(toy => {
+                if (!toy.status) {
+                    toy.status = 'active';
+                }
+                return toy;
+            });
+            
+            // Save updated product list
+            StorageManager.setToys(allToys);
+            
+            filteredToys = [...allToys];
+            
+            // Update statistics
+            updateStatistics();
+            
+            // Render table
+            renderTable();
+        }
+
+        // Update statistics summary
+        function updateStatistics() {
+            const total = allToys.length;
+            const active = allToys.filter(t => t.status === 'active').length;
+            const outOfStock = allToys.filter(t => t.stock === 0).length;
+            const lowStock = allToys.filter(t => t.stock > 0 && t.stock < 20).length; // Low stock definition: <20
+            const totalValue = allToys.reduce((sum, t) => sum + (t.price * t.stock), 0);
+
+            $('#totalProducts').text(total.toLocaleString());
+            $('#activeProducts').text(active.toLocaleString());
+            $('#lowStockProducts').text(lowStock.toLocaleString() + ' / Out of stock: ' + outOfStock.toLocaleString());
+            $('#totalValue').text('$' + totalValue.toLocaleString());
+        }
+
+        // Fix image path based on type
+        function fixImagePath(toy) {
+            // Handle string format (legacy data)
+            if (typeof toy === 'string') {
+                const imagePath = toy;
+                
+                // Return Base64 or full URL directly
+                if (imagePath.startsWith('data:image') || imagePath.startsWith('http')) {
+                    return imagePath;
+                }
+                
+                // Handle relative path (builtin images)
+                if (!imagePath.startsWith('../')) {
+                    return '../' + imagePath;
+                }
+                return imagePath;
+            }
+            
+            // Handle object format (new data structure)
+            const imageType = toy.imageType || 'builtin';
+            const imagePath = toy.image;
+            
+            if (imageType === 'uploaded') {
+                // Return Base64 directly
+                return imagePath;
+            } else if (imageType === 'url') {
+                // Return external URL directly
+                return imagePath;
+            } else {
+                // Builtin image: fix relative path
+                if (!imagePath.startsWith('../')) {
+                    return '../' + imagePath;
+                }
+                return imagePath;
+            }
+        }
+
+        // Render product table
+        function renderTable() {
+            const tbody = $('#toysTableBody');
+            tbody.empty();
+
+            if (filteredToys.length === 0) {
+                tbody.append(`
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 3rem; color: #999;">
+                            📭 No products match the filter conditions
+                        </td>
+                    </tr>
+                `);
+                return;
+            }
+
+            filteredToys.forEach(toy => {
+                const stockClass = toy.stock === 0 ? 'danger' : (toy.stock < 20 ? 'warning' : 'success'); // Low stock: <20
+                const stockText = toy.stock === 0 ? 'Out of stock' : (toy.stock < 20 ? 'Low stock' : 'Normal');
+                const statusBadge = toy.status === 'active' ? 
+                    '<span style="background: #2ecc71; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Active</span>' :
+                    '<span style="background: #95a5a6; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Inactive</span>';
+
+                const row = `
+                    <tr>
+                        <td>
+                            <img src="${fixImagePath(toy)}" alt="${toy.name}" 
+                                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+                        </td>
+                        <td>
+                            <div style="font-weight: bold;">${toy.name}</div>
+                            <div style="color: #999; font-size: 0.9rem;">ID: ${toy.id}</div>
+                        </td>
+                        <td>${toy.category || '-'}</td>
+                        <td style="font-weight: bold; color: #3498db;">$${toy.price.toLocaleString()}</td>
+                        <td>
+                            <div style="font-weight: bold; color: ${stockClass === 'danger' ? '#e74c3c' : (stockClass === 'warning' ? '#f39c12' : '#2ecc71')};">
+                                ${toy.stock.toLocaleString()}
+                            </div>
+                            <div style="font-size: 0.85rem; color: #999;">${stockText}</div>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div style="display: flex; gap: 0.25rem; flex-wrap: wrap;">
+                                <button class="btn btn-sm btn-primary" onclick="editToy('${toy.id}')" 
+                                        style="padding: 0.25rem 0.5rem; font-size: 0.85rem;" title="Edit product">
+                                    ✏️ Edit
+                                </button>
+                                <button class="btn btn-sm" onclick="adjustStock('${toy.id}')" 
+                                        style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #9b59b6; color: white;" title="Adjust stock">
+                                    📦 Stock
+                                </button>
+                                <button class="btn btn-sm ${toy.status === 'active' ? '' : 'btn-success'}" 
+                                        onclick="toggleStatus('${toy.id}')" 
+                                        style="padding: 0.25rem 0.5rem; font-size: 0.85rem;" 
+                                        title="${toy.status === 'active' ? 'Deactivate product' : 'Activate product'}">
+                                    ${toy.status === 'active' ? '📥 Deactivate' : '📤 Activate'}
+                                </button>
+                                <button class="btn btn-sm" onclick="deleteToy('${toy.id}')" 
+                                        style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: #e74c3c; color: white;" title="Delete product">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+        }
+
+        // Bind events
+        function bindEvents() {
+            // Add product button
+            $('#addToyBtn').click(() => openToyModal());
+
+            // Refresh button
+            $('#refreshBtn').click(() => {
+                loadProducts();
+                alert('✅ List refreshed!');
+            });
+
+            // Search and filters
+            $('#searchInput').on('input', filterProducts);
+            $('#categoryFilter, #statusFilter, #stockFilter').change(filterProducts);
+
+            // Modal cancel buttons
+            $('#cancelBtn').click(() => closeToyModal());
+            $('#cancelStockBtn').click(() => closeStockModal());
+
+            // Click overlay to close modal
+            $('.modal-overlay').click(function(e) {
+                if (e.target === this) {
+                    closeToyModal();
+                    closeStockModal();
+                }
+            });
+
+            // Product form submit
+            $('#toyForm').submit(handleToyFormSubmit);
+
+            // Stock form submit
+            $('#stockForm').submit(handleStockFormSubmit);
+
+            // Image preview
+            $('#toyImage').on('input', updateImagePreview);
+
+            // Select local image button
+            $('#selectImageBtn').click(function() {
+                $('#imageFileInput').click();
+            });
+
+            // Handle file selection
+            $('#imageFileInput').change(function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleImageUpload(file);
+                }
+            });
+
+            // Drag-and-drop upload on image preview area
+            const $imagePreview = $('#imagePreview');
+            
+            $imagePreview.on('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css('border-color', '#3498db');
+                $(this).css('background-color', '#f0f8ff');
+            });
+
+            $imagePreview.on('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css('border-color', '#ddd');
+                $(this).css('background-color', 'transparent');
+            });
+
+            $imagePreview.on('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css('border-color', '#ddd');
+                $(this).css('background-color', 'transparent');
+                
+                const files = e.originalEvent.dataTransfer.files;
+                if (files.length > 0) {
+                    handleImageUpload(files[0]);
+                }
+            });
+
+            // Description character count
+            $('#toyDescription').on('input', function() {
+                const length = $(this).val().length;
+                $('#charCount').text(length);
+                if (length > 500) {
+                    $(this).val($(this).val().substring(0, 500));
+                    $('#charCount').text(500);
+                }
+            });
+
+            // Stock adjustment preview
+            $('#stockAmount, input[name="adjustType"]').on('input change', updateStockPreview);
+        }
+
+        // Filter products
+        function filterProducts() {
+            const search = $('#searchInput').val().toLowerCase();
+            const category = $('#categoryFilter').val();
+            const status = $('#statusFilter').val();
+            const stock = $('#stockFilter').val();
+
+            filteredToys = allToys.filter(toy => {
+                // Search filter
+                const matchSearch = !search || 
+                    toy.name.toLowerCase().includes(search) || 
+                    toy.id.toLowerCase().includes(search);
+
+                // Category filter
+                const matchCategory = !category || toy.category === category;
+
+                // Status filter
+                const matchStatus = !status || toy.status === status;
+
+                // Stock filter
+                let matchStock = true;
+                if (stock === 'in-stock') matchStock = toy.stock > 0;
+                else if (stock === 'low-stock') matchStock = toy.stock > 0 && toy.stock < 20; // Low stock: <20
+                else if (stock === 'out-of-stock') matchStock = toy.stock === 0;
+
+                return matchSearch && matchCategory && matchStatus && matchStock;
+            });
+
+            renderTable();
+        }
+
+        // Open product modal (add/edit)
+        function openToyModal(toyId = null) {
+            if (toyId) {
+                // Edit mode
+                const toy = allToys.find(t => t.id === toyId);
+                if (!toy) return;
+
+                $('#modalTitle').text('✏️ Edit product');
+                $('#submitBtnText').text('💾 Save changes');
+                $('#toyId').val(toy.id);
+                $('#toyName').val(toy.name);
+                $('#toyCategory').val(toy.category || '');
+                $('#toyPrice').val(toy.price);
+                $('#toyStock').val(toy.stock);
+                $('#toyStatus').val(toy.status || 'active');
+                $('#toyImage').val(toy.image);
+                // Preserve existing imageType
+                $('#toyImage').data('existingType', toy.imageType || 'builtin');
+                $('#toyDescription').val(toy.description || '');
+                $('#charCount').text((toy.description || '').length);
+                updateImagePreview();
+            } else {
+                // Add mode
+                $('#modalTitle').text('➕ Add new toy product');
+                $('#submitBtnText').text('💾 Save product');
+                $('#toyForm')[0].reset();
+                $('#toyId').val('');
+                $('#toyImage').removeData('existingType');
+                $('#charCount').text(0);
+                $('#previewImg').hide();
+                $('#previewPlaceholder').show();
+            }
+
+            // Ensure modal shows correctly
+            $('#toyModal').show().css('opacity', 0).animate({opacity: 1}, 300);
+        }
+
+        // Close product modal
+        function closeToyModal() {
+            $('#toyModal').animate({opacity: 0}, 300, function() {
+                $(this).hide();
+            });
+            $('#toyForm')[0].reset();
+        }
+
+        // Update image preview
+        function updateImagePreview() {
+            const imageUrl = $('#toyImage').val();
+            if (imageUrl) {
+                $('#previewImg').attr('src', imageUrl).show();
+                $('#previewPlaceholder').hide();
+            } else {
+                $('#previewImg').hide();
+                $('#previewPlaceholder').show();
+            }
+        }
+
+        // Handle image upload
+        function handleImageUpload(file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('❌ Please select an image file!');
+                return;
+            }
+
+            // Validate file size (limit 5MB)
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            if (file.size > maxSize) {
+                alert('❌ Image file is too large! Please choose an image smaller than 5MB.');
+                return;
+            }
+
+            // Read file and convert to Base64
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const base64Image = e.target.result;
+                
+                // Update image URL field to Base64
+                $('#toyImage').val(base64Image);
+                
+                // Update preview
+                $('#previewImg').attr('src', base64Image).show();
+                $('#previewPlaceholder').hide();
+                
+                // Show hint
+                const fileSize = (file.size / 1024).toFixed(2);
+                alert(`✅ Image loaded!\n\nFile name: ${file.name}\nSize: ${fileSize} KB\n\nThe image has been converted to Base64 and embedded into the product data.`);
+            };
+            
+            reader.onerror = function() {
+                alert('❌ Failed to read image, please try again!');
+            };
+            
+            // Start reading file
+            reader.readAsDataURL(file);
+        }
+
+        // Insert description template
+        function insertTemplate(text) {
+            const $desc = $('#toyDescription');
+            const current = $desc.val();
+            $desc.val(current + text).trigger('input');
+        }
+
+        // Handle product form submit
+        function handleToyFormSubmit(e) {
+            e.preventDefault();
+
+            const toyId = $('#toyId').val();
+            const imageInput = $('#toyImage').val().trim();
+            const existingType = $('#toyImage').data('existingType');
+            
+            // Determine image type
+            const isBase64 = imageInput.startsWith('data:image');
+            const isUrl = imageInput.startsWith('http://') || imageInput.startsWith('https://');
+            const isPath = !isBase64 && !isUrl;
+            
+            // If editing and image unchanged, preserve original type
+            let imageType;
+            if (toyId && existingType) {
+                const originalToy = allToys.find(t => t.id === toyId);
+                if (originalToy && originalToy.image === imageInput) {
+                    imageType = existingType;
+                } else {
+                    imageType = isBase64 ? 'uploaded' : (isUrl ? 'url' : 'builtin');
+                }
+            } else {
+                imageType = isBase64 ? 'uploaded' : (isUrl ? 'url' : 'builtin');
+            }
+            
+            const formData = {
+                name: $('#toyName').val().trim(),
+                category: $('#toyCategory').val(),
+                price: parseInt($('#toyPrice').val()),
+                stock: parseInt($('#toyStock').val()),
+                status: $('#toyStatus').val(),
+                // 🔧 分開儲存：根據類型標記
+                image: imageInput,
+                imageType: imageType,
+                description: $('#toyDescription').val().trim()
+            };
+
+            // Validation
+            if (!formData.name || !formData.category || !formData.image) {
+                alert('❌ Please fill in all required fields!');
+                return;
+            }
+
+            if (formData.price < 0 || formData.stock < 0) {
+                alert('❌ Price and stock cannot be negative!');
+                return;
+            }
+
+            if (toyId) {
+                // Update existing product
+                formData.id = toyId;
+                const success = StorageManager.updateToy(formData);
+                if (success) {
+                    alert('✅ Product updated successfully!');
+                    closeToyModal();
+                    loadProducts();
+                } else {
+                    alert('❌ Update failed, please try again later!');
+                }
+            } else {
+                // Add new product
+                const newId = 'toy' + Date.now();
+                formData.id = newId;
+                
+                const toys = StorageManager.getToys() || [];
+                toys.push(formData);
+                StorageManager.setToys(toys);
+                
+                alert('✅ Product added successfully!');
+                closeToyModal();
+                loadProducts();
+            }
+        }
+
+        // Edit product
+        function editToy(toyId) {
+            openToyModal(toyId);
+        }
+
+        // Adjust stock
+        function adjustStock(toyId) {
+            const toy = allToys.find(t => t.id === toyId);
+            if (!toy) return;
+
+            $('#stockToyId').val(toy.id);
+            $('#stockToyName').text(toy.name);
+            $('#currentStock').text(toy.stock);
+            $('#stockAmount').val('');
+            $('#stockNote').val('');
+            updateStockPreview();
+
+            // Ensure modal shows correctly
+            $('#stockModal').show().css('opacity', 0).animate({opacity: 1}, 300);
+        }
+
+        // Close stock modal
+        function closeStockModal() {
+            $('#stockModal').animate({opacity: 0}, 300, function() {
+                $(this).hide();
+            });
+            $('#stockForm')[0].reset();
+        }
+
+        // Update stock preview
+        function updateStockPreview() {
+            const toyId = $('#stockToyId').val();
+            const toy = allToys.find(t => t.id === toyId);
+            if (!toy) return;
+
+            const amount = parseInt($('#stockAmount').val()) || 0;
+            const type = $('input[name="adjustType"]:checked').val();
+            
+            let newStock = toy.stock;
+            if (type === 'add') {
+                newStock += amount;
+            } else {
+                newStock -= amount;
+                if (newStock < 0) newStock = 0;
+            }
+
+            $('#newStockPreview').text(newStock);
+        }
+
+        // Set stock amount (quick buttons)
+        function setStockAmount(amount) {
+            $('#stockAmount').val(amount).trigger('input');
+        }
+
+        // Handle stock form submit
+        function handleStockFormSubmit(e) {
+            e.preventDefault();
+
+            const toyId = $('#stockToyId').val();
+            const toy = allToys.find(t => t.id === toyId);
+            if (!toy) return;
+
+            const amount = parseInt($('#stockAmount').val());
+            const type = $('input[name="adjustType"]:checked').val();
+            const reason = $('#stockReason').val();
+            const note = $('#stockNote').val().trim();
+
+            if (!amount || amount <= 0) {
+                alert('❌ Please enter a valid adjustment quantity!');
+                return;
+            }
+
+            let newStock = toy.stock;
+            let change = 0;
+            let reasonText = reason + (note ? ` (${note})` : '');
+
+            if (type === 'add') {
+                newStock += amount;
+                change = amount;
+                reasonText = 'Increase stock - ' + reasonText;
+            } else {
+                if (amount > toy.stock) {
+                    if (!confirm(`⚠️ The decrease amount (${amount}) exceeds current stock (${toy.stock}), stock will be cleared. Continue?`)) {
+                        return;
+                    }
+                }
+                newStock = Math.max(0, toy.stock - amount);
+                change = -(toy.stock - newStock);
+                reasonText = 'Decrease stock - ' + reasonText;
+            }
+
+            // Update stock
+            const success = StorageManager.updateStock(toyId, newStock, reasonText);
+            
+            if (success) {
+                alert(`✅ Stock adjusted successfully!\n\nOriginal stock: ${toy.stock}\nAdjustment: ${change > 0 ? '+' : ''}${change}\nNew stock: ${newStock}`);
+                closeStockModal();
+                loadProducts();
+            } else {
+                alert('❌ Stock adjustment failed, please try again later!');
+            }
+        }
+
+        // Toggle product status (activate/deactivate)
+        function toggleStatus(toyId) {
+            const toy = allToys.find(t => t.id === toyId);
+            if (!toy) return;
+
+            const newStatus = toy.status === 'active' ? 'inactive' : 'active';
+            const action = newStatus === 'active' ? 'activate' : 'deactivate';
+
+            if (!confirm(`Are you sure you want to ${action} product "${toy.name}"?`)) {
+                return;
+            }
+
+            if (newStatus === 'active') {
+                StorageManager.activateToy(toyId);
+            } else {
+                const reason = prompt('Please enter the reason for deactivation:', 'Temporarily deactivated');
+                if (reason === null) return; // Cancel
+                StorageManager.inactivateToy(toyId, reason || 'Temporarily deactivated');
+            }
+
+            alert(`✅ Product ${action}d successfully!`);
+            loadProducts();
+        }
+
+        // Delete product
+        function deleteToy(toyId) {
+            const toy = allToys.find(t => t.id === toyId);
+            if (!toy) return;
+
+            if (!confirm(`⚠️ Are you sure you want to delete product "${toy.name}"?\n\nThis action cannot be undone!`)) {
+                return;
+            }
+
+            const secondConfirm = confirm('🚨 Confirm again: do you really want to permanently delete this product?');
+            if (!secondConfirm) return;
+
+            const toys = StorageManager.getToys() || [];
+            const filtered = toys.filter(t => t.id !== toyId);
+            StorageManager.setToys(filtered);
+
+            alert('✅ Product deleted successfully!');
+            loadProducts();
+        }
+    </script>
+    <script src="../js/demo-seed.js"></script>
+</body>
+</html>

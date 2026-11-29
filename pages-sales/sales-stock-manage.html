@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stock levels, low-stock alerts and stock movement history.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Inventory Management - Smile & Sunshine Sales Backend">
+    <meta property="og:description" content="Stock levels, low-stock alerts and stock movement history.">
+    <meta property="og:image" content="../image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../image/logo/logo.png">
+    <title>Inventory Management - Smile & Sunshine Sales Backend</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .stock-status-normal {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .stock-status-low {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .stock-status-empty {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .stock-table th,
+        .stock-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .stock-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .stock-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .btn-adjust {
+            background-color: #3498db;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        
+        .btn-adjust:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-history {
+            background-color: #95a5a6;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-history:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .modal-close:hover {
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group input:read-only {
+            background-color: #f5f5f5;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel {
+            background-color: #95a5a6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-submit:hover {
+            background-color: #229954;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .history-table th,
+        .history-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        
+        .history-table th {
+            background-color: #ecf0f1;
+        }
+        
+        .stock-increase {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .stock-decrease {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .summary-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar - sales inventory -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="sales-dashboard.html" class="navbar-brand">
+                🌟 Smile & Sunshine - Sales Backend
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="sales-dashboard.html">Dashboard</a></li>
+                <li><a href="sales-orders-manage.html">Order Management</a></li>
+                <li><a href="sales-toys-manage.html">Product Management</a></li>
+                <li><a href="sales-stock-manage.html" class="active">Inventory Management</a></li>
+                <li><a href="sales-reports.html">Sales Reports</a></li>
+                <li id="userMenuArea"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📦 Inventory Management</h1>
+            <p class="text-muted">View and adjust product stock</p>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="summary-cards" id="summaryCards">
+            <!-- Dynamically generated -->
+        </div>
+
+        <!-- Filters and search -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-body">
+                <div class="grid grid-3">
+                    <div class="form-group">
+                        <label>Search products</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Enter product name or ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">All categories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock status</label>
+                        <select id="stockStatusFilter" class="form-control">
+                            <option value="">All statuses</option>
+                            <option value="normal">Normal (≥10)</option>
+                            <option value="low">Low stock (1-9)</option>
+                            <option value="empty">Out of stock (0)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory table -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Product stock list</h3>
+            </div>
+            <div class="card-body">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                                <th>Product ID</th>
+                                <th>Product name</th>
+                                <th>Category</th>
+                                <th>Current stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                            <!-- Dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adjust stock modal -->
+    <div id="adjustStockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adjust stock</h2>
+                <span class="modal-close" onclick="closeAdjustModal()">&times;</span>
+            </div>
+            <form id="adjustStockForm">
+                <input type="hidden" id="adjustToyId">
+                
+                <div class="form-group">
+                    <label>Product name</label>
+                    <input type="text" id="adjustToyName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Current stock</label>
+                    <input type="text" id="adjustCurrentStock" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Adjustment quantity *</label>
+                    <input type="number" id="adjustQuantity" placeholder="Positive = increase, Negative = decrease" required>
+                    <small class="text-muted">Example: +50 means add 50 units, -10 means reduce 10 units</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Adjustment reason *</label>
+                    <select id="adjustReason" required>
+                        <option value="">Please select a reason</option>
+                        <option value="Purchase Inbound">Purchase inbound</option>
+                        <option value="Inventory Adjustment">Inventory adjustment</option>
+                        <option value="Damage Scrap">Damage / scrap</option>
+                        <option value="Return Inbound">Return inbound</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="adjustNotes" rows="3" placeholder="Optional"></textarea>
+                </div>
+                
+				<div class="form-buttons">
+					<button type="button" class="btn-cancel" onclick="closeAdjustModal()">Cancel</button>
+					<button type="submit" class="btn-submit">Confirm adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock history modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Stock change history</h2>
+                <span class="modal-close" onclick="closeHistoryModal()">&times;</span>
+            </div>
+            <div id="historyContent">
+                <!-- Dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/toys-data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+    $(document).ready(function() {
+        // Check permissions
+        const currentUser = StorageManager.getCurrentUser();
+        if (!currentUser || currentUser.role !== 'sales') {
+            alert('⚠️ Only sales staff can access this page!');
+            window.location.href = '../login.html';
+            return;
+        }
+
+        // Initialization
+        loadCategoryFilter();
+        loadSummary();
+        loadStockTable();
+
+        // Search and filters
+        $('#searchInput').on('input', function() {
+            loadStockTable();
+        });
+
+        $('#categoryFilter, #stockStatusFilter').on('change', function() {
+            loadStockTable();
+        });
+
+        // Adjust stock form submit
+        $('#adjustStockForm').on('submit', function(e) {
+            e.preventDefault();
+            submitStockAdjustment();
+        });
+    });
+
+    /**
+     * Load category filter options
+     */
+    function loadCategoryFilter() {
+        const toys = StorageManager.getToys();
+        const categories = [...new Set(toys.map(toy => toy.category))];
+		
+        categories.forEach(category => {
+            $('#categoryFilter').append(`<option value="${category}">${category}</option>`);
+        });
+    }
+
+    /**
+     * Load summary info
+     */
+    function loadSummary() {
+        const toys = StorageManager.getToys();
+		
+        // Calculate statistics
+        const totalProducts = toys.length;
+        const totalStock = toys.reduce((sum, toy) => sum + (toy.stock || 0), 0);
+        const lowStockCount = toys.filter(toy => toy.stock > 0 && toy.stock < 10).length;
+        const emptyStockCount = toys.filter(toy => toy.stock === 0).length;
+		
+        const summaryHTML = `
+            <div class="summary-card">
+                <h3>Total products</h3>
+                <div class="number">${totalProducts}</div>
+            </div>
+            <div class="summary-card">
+                <h3>Total stock</h3>
+                <div class="number">${totalStock}</div>
+            </div>
+            <div class="summary-card" style="border-left: 4px solid #f39c12;">
+                <h3>Low stock</h3>
+                <div class="number" style="color: #f39c12;">${lowStockCount}</div>
+            </div>
+            <div class="summary-card" style="border-left: 4px solid #e74c3c;">
+                <h3>Out of stock</h3>
+                <div class="number" style="color: #e74c3c;">${emptyStockCount}</div>
+            </div>
+        `;
+		
+        $('#summaryCards').html(summaryHTML);
+    }
+
+    /**
+     * Load inventory table
+     */
+    function loadStockTable() {
+        let toys = StorageManager.getToys();
+		
+        // Filtering
+        const searchTerm = $('#searchInput').val().toLowerCase();
+        const categoryFilter = $('#categoryFilter').val();
+        const statusFilter = $('#stockStatusFilter').val();
+		
+        if (searchTerm) {
+            toys = toys.filter(toy => 
+                toy.name.toLowerCase().includes(searchTerm) ||
+                toy.id.toLowerCase().includes(searchTerm)
+            );
+        }
+		
+        if (categoryFilter) {
+            toys = toys.filter(toy => toy.category === categoryFilter);
+        }
+		
+        if (statusFilter) {
+            toys = toys.filter(toy => {
+                if (statusFilter === 'normal') return toy.stock >= 10;
+                if (statusFilter === 'low') return toy.stock > 0 && toy.stock < 10;
+                if (statusFilter === 'empty') return toy.stock === 0;
+                return true;
+            });
+        }
+		
+        // Render table
+        const tbody = $('#stockTableBody');
+        tbody.empty();
+		
+        if (toys.length === 0) {
+            tbody.append(`
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px;">
+                        😕 No products match the filter conditions
+                    </td>
+                </tr>
+            `);
+            return;
+        }
+		
+        toys.forEach(toy => {
+            // Stock status
+            let stockClass, stockStatus;
+            if (toy.stock === 0) {
+                stockClass = 'stock-status-empty';
+                stockStatus = '⚠️ Out of stock';
+            } else if (toy.stock < 10) {
+                stockClass = 'stock-status-low';
+                stockStatus = '⚠️ Low stock';
+            } else {
+                stockClass = 'stock-status-normal';
+                stockStatus = '✅ Normal';
+            }
+			
+            const row = `
+                <tr>
+                    <td>${toy.id}</td>
+                    <td>${toy.name}</td>
+                    <td>${toy.category}</td>
+                    <td class="${stockClass}">${toy.stock}</td>
+                    <td>${stockStatus}</td>
+                    <td>
+                        <button class="btn-adjust" onclick="openAdjustModal('${toy.id}')">Adjust stock</button>
+                        <button class="btn-history" onclick="openHistoryModal('${toy.id}')">View history</button>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+    }
+
+    /**
+     * Open adjust stock modal
+     */
+    function openAdjustModal(toyId) {
+        const toy = StorageManager.getToyById(toyId);
+        if (!toy) {
+            alert('Product does not exist!');
+            return;
+        }
+		
+        $('#adjustToyId').val(toy.id);
+        $('#adjustToyName').val(toy.name);
+        $('#adjustCurrentStock').val(toy.stock);
+        $('#adjustQuantity').val('');
+        $('#adjustReason').val('');
+        $('#adjustNotes').val('');
+		
+        $('#adjustStockModal').show();
+    }
+
+    /**
+     * Close adjust stock modal
+     */
+    function closeAdjustModal() {
+        $('#adjustStockModal').hide();
+    }
+
+    /**
+     * Submit stock adjustment
+     */
+    function submitStockAdjustment() {
+        const toyId = $('#adjustToyId').val();
+        const quantity = parseInt($('#adjustQuantity').val());
+        const reason = $('#adjustReason').val();
+        const notes = $('#adjustNotes').val();
+		
+        if (!quantity || quantity === 0) {
+            alert('❌ Please enter an adjustment quantity!');
+            return;
+        }
+		
+        if (!reason) {
+            alert('❌ Please select an adjustment reason!');
+            return;
+        }
+		
+        const toy = StorageManager.getToyById(toyId);
+        const newStock = toy.stock + quantity;
+		
+        // Check if stock would become negative
+        if (newStock < 0) {
+            alert(`❌ Adjustment failed: stock cannot be negative!\nCurrent stock: ${toy.stock}\nAdjustment quantity: ${quantity}\nAfter adjustment: ${newStock}`);
+            return;
+        }
+		
+        // Apply stock adjustment
+        const fullReason = notes ? `${reason} (${notes})` : reason;
+        const result = StorageManager.updateStock(toyId, newStock, fullReason);
+		
+        if (result.success) {
+            alert(`✅ Stock adjusted successfully!\n\nProduct: ${toy.name}\nOriginal stock: ${toy.stock}\nAdjustment: ${quantity > 0 ? '+' : ''}${quantity}\nNew stock: ${result.newStock}`);
+			
+            // Close modal and refresh
+            closeAdjustModal();
+            loadSummary();
+            loadStockTable();
+        } else {
+            alert(`❌ Adjustment failed: ${result.message}`);
+        }
+    }
+
+    /**
+     * Open stock history modal
+     */
+    function openHistoryModal(toyId) {
+        const toy = StorageManager.getToyById(toyId);
+        if (!toy) {
+            alert('Product does not exist!');
+            return;
+        }
+		
+        const history = StorageManager.getStockHistory(toyId);
+		
+        let html = `
+            <h3 style="margin-bottom: 20px;">${toy.name} - Stock change history</h3>
+            <p class="text-muted">Current stock: <strong>${toy.stock}</strong> pcs</p>
+        `;
+		
+        if (history.length === 0) {
+            html += '<p style="text-align: center; padding: 40px; color: #7f8c8d;">😕 No stock change records yet</p>';
+        } else {
+            html += '<table class="history-table">';
+            html += `
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Change</th>
+                        <th>Reason</th>
+                        <th>Operator</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+            `;
+			
+            // Reverse sort (latest first)
+            history.slice().reverse().forEach(record => {
+                const changeClass = record.change > 0 ? 'stock-increase' : 'stock-decrease';
+                const changeText = record.change > 0 ? '+' + record.change : record.change;
+                const date = new Date(record.createdAt);
+                const dateStr = date.toLocaleString('en-US');
+				
+                html += `
+                    <tr>
+                        <td>${dateStr}</td>
+                        <td class="${changeClass}">${changeText}</td>
+                        <td>${record.reason}</td>
+                        <td>${record.operatorName}</td>
+                        <td>${record.oldStock} → ${record.newStock}</td>
+                    </tr>
+                `;
+            });
+			
+            html += '</tbody></table>';
+        }
+		
+        $('#historyContent').html(html);
+        $('#historyModal').show();
+    }
+
+    /**
+     * Close stock history modal
+     */
+    function closeHistoryModal() {
+        $('#historyModal').hide();
+    }
+
+    // Close modals when clicking outside
+    $(window).on('click', function(e) {
+        if (e.target.id === 'adjustStockModal') {
+            closeAdjustModal();
+        }
+        if (e.target.id === 'historyModal') {
+            closeHistoryModal();
+        }
+    });
+    </script>
+    <script src="../js/demo-seed.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review the toys in your Smile & Sunshine shopping cart before checkout.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Cart -Smile & Sunshine">
+    <meta property="og:description" content="Review the toys in your Smile & Sunshine shopping cart before checkout.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Cart -Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Navigation bar - dynamically changes based on login status -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            <ul class="navbar-menu" id="mainNav">
+                <!-- JavaScript dynamically generates the menu based on login status -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">🛒 My Cart</h1>
+
+        <!-- User status notice - displayed dynamically by JavaScript -->
+        <div id="userStatusAlert"></div>
+
+        <div class="grid grid-2">
+            <!-- Left: Cart item list -->
+            <div class="card">
+                <h2 class="card-header">Cart Items</h2>
+                
+                <div id="cartItemsList">
+                    <!-- JavaScript reads cart data from localStorage and generates items -->
+                    <!-- If the cart is empty, show a reminder message -->
+                </div>
+
+                <div class="cart-actions">
+                    <button class="btn btn-secondary" id="clearCartBtn">Clear Cart</button>
+                    <button class="btn btn-primary" id="continueShopping">Continue Shopping</button>
+                </div>
+            </div>
+
+            <!-- Right: Order summary -->
+            <div class="card">
+                <h2 class="card-header">Order Summary</h2>
+                
+                <div class="order-summary" id="orderSummary">
+                    <!-- JavaScript dynamically calculates and displays the summary -->
+                </div>
+
+                <div class="checkout-section">
+                    <button class="btn btn-success" id="checkoutBtn">
+                        Go to Checkout
+                    </button>
+                </div>
+
+                <div id="checkoutAlert"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+     <!-- JavaScript will be added later; currently only HTML structure -->
+     <!-- 
+     Future JavaScript tasks:
+     1. Read cart data from localStorage
+     2. Dynamically build the cart item list (each item has: image, name, price, quantity controls, delete button)
+     3. Calculate the order summary (subtotal, shipping, total)
+     4. Handle the "Go to Checkout" button:
+         - Guest: show message "Please log in first" and redirect to login.html
+         - Customer: redirect to pages-customer/customer-checkout.html
+         - Sales staff: show "Sales staff cannot place orders"
+     5. Handle the "Clear Cart" button
+     6. Handle quantity increase/decrease and deleting a single item
+     -->
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

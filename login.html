@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to Smile & Sunshine, or use one of the one-click demo accounts.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Login - Smile & Sunshine">
+    <meta property="og:description" content="Sign in to Smile & Sunshine, or use one of the one-click demo accounts.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Login - Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/validation-enhanced.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            
+            <!-- Hamburger menu button - mobile -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <!-- Navigation generated dynamically by JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Member Login</h1>
+
+        <div class="card" style="max-width: 500px; margin: 0 auto;">
+            <form id="loginForm" novalidate>
+                <!-- Error message area -->
+                <div class="error-message" id="loginError" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email *</label>
+                          <input type="email" id="loginEmail" class="form-control" 
+                              placeholder="Please enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password *</label>
+                          <input type="password" id="loginPassword" class="form-control" 
+                              placeholder="Please enter your password" required minlength="6">
+                </div>
+
+                <!-- Remember Me checkbox -->
+                <div class="form-group" style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <input type="checkbox" id="rememberMe" style="margin-right: 8px; width: auto; cursor: pointer;">
+                    <label for="rememberMe" style="margin: 0; cursor: pointer; font-weight: normal;">
+                        Remember my email address
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button type="button" id="loginBtn" class="btn btn-primary" style="width: 100%;">Login</button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem;">
+                    <p style="color: #666;">
+                        Don't have an account yet? <a href="register.html" id="showRegister" style="color: #667eea;">Register Now</a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Demo accounts (one-click login for reviewers) -->
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed #d5d9e6; text-align: center;">
+                <p style="margin: 0 0 0.75rem; color: #555; font-weight: 600;">Just browsing? Try a demo account</p>
+                <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-primary" style="flex: 1 1 180px;" onclick="DemoSeed.loginAs('customer')">👤 Demo Customer</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1 1 180px; background: #34495e; color: #fff;" onclick="DemoSeed.loginAs('sales')">🧑‍💼 Demo Sales</button>
+                </div>
+                <p style="margin: 0.75rem 0 0; font-size: 0.85rem; color: #777;">
+                    customer@demo.com &middot; sales@demo.com &middot; password <code>demo123</code>
+                </p>
+                <p style="margin: 0.4rem 0 0; font-size: 0.85rem;">
+                    <a href="#" style="color: #8e9bb3;" onclick="if (confirm('Reset all demo data in this browser?')) { DemoSeed.reset(); location.reload(); } return false;">Reset demo data</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/validation-enhanced.js"></script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

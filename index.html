@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smile & Sunshine is a Hong Kong toy store demo built with HTML, jQuery and localStorage. Browse toys, personalise a plush, place an order and follow it from payment to delivery.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Smile & Sunshine Toy Store - Home">
+    <meta property="og:description" content="Smile & Sunshine is a Hong Kong toy store demo built with HTML, jQuery and localStorage. Browse toys, personalise a plush, place an order and follow it from payment to delivery.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Smile & Sunshine Toy Store - Home</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            
+            <!-- Hamburger menu button - mobile -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="toys.html">Browse Toys</a></li>
+                <li class="customer-only"><a href="wishlist.html">❤️ Wishlist</a></li>
+                <li><a href="cart.html" class="cart-icon">
+                    🛒 Cart
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a></li>
+                <li class="customer-only"><a href="orders.html">📦 My Orders</a></li>
+                <li><a href="about.html">About Us</a></li>
+                
+                <!-- Guest state - dynamically switched by JavaScript -->
+                <li class="guest-only"><a href="login.html">Login</a></li>
+                <li class="guest-only"><a href="register.html">Register</a></li>
+                
+                <!-- Logged-in state - hidden by default -->
+                <li class="user-only" style="display: none;">
+                    <a href="pages-customer/customer-profile.html" id="userGreeting">👤 Member</a>
+                </li>
+                <li class="user-only" style="display: none;">
+                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 4rem 2rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Welcome to Smile & Sunshine 🎉</h1>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">
+                The best toy store to bring joy and smiles to your children!
+            </p>
+            <a href="toys.html" class="btn btn-warning" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                🧸 Start Browsing Toys
+            </a>
+        </div>
+
+        <!-- Quick Actions -->
+        <h2 class="page-title">Quick Actions</h2>
+        <div class="grid grid-4">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🧸</div>
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Browse Toys</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Explore our selected toy collections with a wide variety of choices
+                </p>
+                <a href="toys.html" class="btn btn-primary">View Products</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎨</div>
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Custom Toys</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Create unique personalized toys and turn creativity into reality
+                </p>
+                <!-- Guest view -->
+                <a href="login.html" class="btn btn-warning guest-only">Please login first</a>
+                <!-- Member view -->
+                <a href="pages-customer/customer-customize.html" class="btn btn-warning user-only customer-only" style="display: none;">Customize Now</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Cart</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Check your selected items and adjust quantities anytime
+                </p>
+                <a href="cart.html" class="btn btn-primary">View Cart</a>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">👤</div>
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Profile</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Manage your personal information, address and account settings
+                </p>
+                <!-- Guest view -->
+                <a href="login.html" class="btn btn-primary guest-only">Please login first</a>
+                <!-- Member view -->
+                <a href="pages-customer/customer-profile.html" class="btn btn-primary user-only customer-only" style="display: none;">Edit Profile</a>
+            </div>
+        </div>
+
+        <!-- About Us -->
+        <div class="card">
+            <h2 class="card-header">About Smile & Sunshine</h2>
+            <div class="grid grid-2">
+                <div>
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Our Mission</h3>
+                    <p style="color: #666; line-height: 1.8;">
+                        Smile & Sunshine is committed to providing every family with high-quality and safe toys.
+                        We believe every child deserves a happy childhood, and toys are important companions as they grow.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Why Choose Us?</h3>
+                    <ul style="color: #666; line-height: 2;">
+                        <li>✓ Carefully selected quality toy brands</li>
+                        <li>✓ Safety certifications</li>
+                        <li>✓ Fast delivery service</li>
+                        <li>✓ Reliable after-sales support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

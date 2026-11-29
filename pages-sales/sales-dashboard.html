@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sales dashboard: revenue, order counts and low-stock alerts for Smile & Sunshine.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Sales Dashboard - Smile & Sunshine">
+    <meta property="og:description" content="Sales dashboard: revenue, order counts and low-stock alerts for Smile & Sunshine.">
+    <meta property="og:image" content="../image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../image/logo/logo.png">
+    <title>Sales Dashboard - Smile & Sunshine</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Navbar - sales version -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <img src="../image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo" style="height: 40px; margin-right: 10px;">
+                <span>Smile & Sunshine</span>
+            </div>
+            
+            <!-- Hamburger button (mobile) -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="sales-dashboard.html" class="active">Sales Dashboard</a></li>
+                <li><a href="sales-toys-manage.html">Toy Management</a></li>
+                <li><a href="sales-stock-manage.html">Inventory Management</a></li>
+                <li><a href="sales-orders-manage.html">Order Management</a></li>
+                <li><a href="sales-reports.html">Sales Reports</a></li>
+                
+                <!-- Sales staff info -->
+                <li class="user-only">
+                    <span style="color: white; padding: 0.5rem 1rem;">👤 SALES (STAFF001)</span>
+                </li>
+                <li class="user-only">
+                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="page-title">📊 Sales Dashboard</h1>
+
+        <!-- Statistic cards -->
+        <div class="grid grid-4">
+            <div class="stat-card stat-card-primary">
+                <div class="stat-value" id="totalOrders">0</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+
+            <div class="stat-card stat-card-success">
+                <div class="stat-value" id="totalRevenue">$0</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+
+            <div class="stat-card stat-card-warning">
+                <div class="stat-value" id="pendingOrders">0</div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+
+            <div class="stat-card stat-card-info">
+                <div class="stat-value" id="totalProducts">12</div>
+                <div class="stat-label">Total Toys</div>
+            </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="grid grid-3">
+            <div class="card">
+                <h3 class="card-header">🧸 Manage Toys</h3>
+                <p>Add, edit, or delete toy products</p>
+                <a href="sales-toys-manage.html" class="btn btn-primary">Go to manage</a>
+            </div>
+
+            <div class="card">
+                <h3 class="card-header">📦 Manage Orders</h3>
+                <p>View and update order status</p>
+                <a href="sales-orders-manage.html" class="btn btn-primary">Go to manage</a>
+            </div>
+
+            <div class="card">
+                <h3 class="card-header">📈 Sales Reports</h3>
+                <p>View detailed sales analysis</p>
+                <a href="sales-reports.html" class="btn btn-primary">View reports</a>
+            </div>
+        </div>
+
+        <!-- Recent orders -->
+        <div class="card">
+            <h2 class="card-header">📦 Recent Orders (Top 5)</h2>
+            <div id="recentOrdersTable">
+                <!-- JavaScript will dynamically generate the orders table -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/toys-data.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/sales-dashboard.js"></script>
+    <script src="../js/demo-seed.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 這個資料夾的內容會直接部署到 Vercel（repo root）
+# 所以任何敏感設定都要在這裡排除。
+
+# 算力工具的 token（正常情況下工具在 ~/.colab-agent，唔會出現在這裡）
+.colab-agent/
+endpoints.json
+opencode.colab.json
+secrets/
+*.key
+
+# 環境變數
+.env
+.env.*
+
+# 本地工具產物
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+
+# 系統
+.DS_Store
+Thumbs.db

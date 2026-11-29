@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Smile & Sunshine order has been placed. Keep the order number to track its progress.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Order Success -Smile & Sunshine">
+    <meta property="og:description" content="Your Smile & Sunshine order has been placed. Keep the order number to track its progress.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Order Success -Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .success-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #27ae60;
+            margin-bottom: 1rem;
+            animation: successPop 0.5s ease-out;
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .order-summary-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .order-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-info-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .order-info-value {
+            color: #666;
+        }
+
+        .order-id {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .next-steps {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .next-steps li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .countdown {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <img src="image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo">
+                <span>Smile & Sunshine</span>
+            </a>
+            <ul class="navbar-menu" id="mainNav">
+                <!-- Navigation will be generated dynamically by JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="success-container">
+            <!-- Success icon -->
+            <div class="success-icon">✅</div>
+            
+            <!-- Success message -->
+            <h1 class="success-title">Order submitted successfully!</h1>
+            <p class="success-message">
+                Thank you for your purchase! We have received your order and will process it as soon as possible.
+            </p>
+
+            <!-- Order summary -->
+            <div class="order-summary-card">
+                <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">📋 Order Information</h2>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Order Number:</span>
+                    <span class="order-id" id="orderIdDisplay">loading...</span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Order Date:</span>
+                    <span class="order-info-value" id="orderDateDisplay">loading...</span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Order Status:</span>
+                    <span class="order-info-value">
+                        <span style="color: #f39c12; font-weight: 600;">⏳ Processing</span>
+                    </span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Order Total:</span>
+                    <span class="order-info-value" style="font-size: 1.5rem; font-weight: 700; color: #667eea;">
+                        HK$<span id="orderTotalDisplay">0</span>
+                    </span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Payment Method:</span>
+                    <span class="order-info-value" id="paymentMethodDisplay">loading...</span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Recipient:</span>
+                    <span class="order-info-value" id="receiverNameDisplay">loading...</span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Contact Phone:</span>
+                    <span class="order-info-value" id="receiverPhoneDisplay">loading...</span>
+                </div>
+                
+                <div class="order-info-row">
+                    <span class="order-info-label">Shipping Address:</span>
+                    <span class="order-info-value" id="shippingAddressDisplay">loading...</span>
+                </div>
+            </div>
+
+            <!-- Next steps -->
+            <div class="next-steps">
+                <h3>📋 What happens next?</h3>
+                <ul>
+                    <li>We will confirm your order as soon as possible.</li>
+                    <li>After confirmation, we will arrange shipment immediately.</li>
+                    <li>Before delivery, we will contact you by phone to confirm the delivery time.</li>
+                    <li>Estimated delivery within 3-5 working days.</li>
+                    <li>You can check the order status anytime in "My Orders".</li>
+                </ul>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <a href="order-detail.html" id="viewOrderBtn" class="btn btn-primary">
+                    📄 View Order Details
+                </a>
+                <a href="orders.html" class="btn btn-secondary">
+                    📦 My Orders
+                </a>
+                <a href="toys.html" class="btn btn-success">
+                    🛍️ Continue Shopping
+                </a>
+            </div>
+
+            <!-- Auto redirect countdown -->
+            <div class="countdown" id="countdown">
+                You will be redirected to the order list in <span id="countdownSeconds">10</span> seconds...
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+    $(document).ready(function() {
+        console.log('✅ Order Success page loaded');
+        
+        // Initialize navigation bar
+        updateNavbar();
+        
+        // 1. Check login status
+        const currentUser = StorageManager.getCurrentUser();
+        if (!currentUser) {
+            alert('⚠️ Please login first!');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // 2. Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        
+        if (!orderId) {
+            alert('⚠️ Cannot find order information!');
+            window.location.href = 'orders.html';
+            return;
+        }
+        
+        // 3. Load order data
+        const orders = StorageManager.getAllOrders();
+        const order = orders.find(o => (o.id || o.orderId) === orderId);
+        
+        if (!order) {
+            alert('⚠️ Order not found!');
+            console.error('Order not found:', orderId);
+            console.log('All orders:', orders);
+            window.location.href = 'customer-orders.html';
+            return;
+        }
+        
+        // 4. Display order information
+        $('#orderIdDisplay').text(order.id || order.orderId);
+        
+        // Handle date (support orderDate or createdAt)
+        const orderDateStr = order.orderDate || order.createdAt;
+        $('#orderDateDisplay').text(new Date(orderDateStr).toLocaleString('en-US'));
+        
+        // Handle amount (support totalAmount or total)
+        const totalAmount = order.total || order.totalPrice || order.totalAmount || 0;
+        $('#orderTotalDisplay').text('HK$' + totalAmount.toFixed(2));
+        
+        // Handle payment method
+        const paymentMethodMap = {
+            'credit_card': '💳 Credit Card',
+            'debit_card': '💳 Debit Card',
+            'cash': '💵 Cash on Delivery',
+            'bank_transfer': '🏦 Bank Transfer',
+            'alipay': '💰 Alipay',
+            'wechat_pay': '💚 WeChat Pay'
+        };
+        const paymentMethod = order.paymentMethod || '';
+        const paymentMethodText = paymentMethodMap[paymentMethod] || paymentMethod || 'Not specified';
+        $('#paymentMethodDisplay').text(paymentMethodText);
+        
+        // Handle recipient info (support different data structures)
+        const receiverName = order.shippingAddress?.name || order.receiverName || 'Not provided';
+        const receiverPhone = order.shippingAddress?.phone || order.receiverPhone || 'Not provided';
+        const shippingAddress = order.shippingAddress?.address || order.shippingAddress || 'Not provided';
+        
+        $('#receiverNameDisplay').text(receiverName);
+        $('#receiverPhoneDisplay').text(receiverPhone);
+        $('#shippingAddressDisplay').text(shippingAddress);
+        
+        // 5. Set "View Order Details" button link
+        $('#viewOrderBtn').attr('href', `order-detail.html?id=${orderId}`);
+        
+        // 6. Countdown auto redirect
+        let countdown = 10;
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            $('#countdownSeconds').text(countdown);
+            
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                window.location.href = 'orders.html';
+            }
+        }, 1000);
+        
+        // 7. Stop countdown when any button is clicked
+        $('.action-buttons a').on('click', function() {
+            clearInterval(countdownInterval);
+        });
+        
+        console.log('✅ Order data loaded successfully');
+    });
+    </script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

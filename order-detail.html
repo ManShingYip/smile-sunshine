@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full order details including items, delivery address, payment, status history and messages.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Order Details -Smile & Sunshine">
+    <meta property="og:description" content="Full order details including items, delivery address, payment, status history and messages.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Order Details -Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .order-detail-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-back:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-print {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #229954;
+        }
+
+        .order-detail-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .order-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+        }
+
+        .order-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .order-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-body {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .order-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-item-details {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .order-item-price {
+            text-align: right;
+        }
+
+        .item-unit-price {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .item-subtotal {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-top: 0.5rem;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .summary-table tr {
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .summary-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .summary-table td {
+            padding: 1rem;
+        }
+
+        .summary-table td:first-child {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .summary-table td:last-child {
+            text-align: right;
+            color: #2c3e50;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea !important;
+        }
+
+        .tracking-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .tracking-step {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .tracking-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .tracking-step::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #ecf0f1;
+            border: 3px solid #bdc3c7;
+        }
+
+        .tracking-step.completed::before {
+            background: #27ae60;
+            border-color: #27ae60;
+        }
+
+        .tracking-step::after {
+            content: '';
+            position: absolute;
+            left: -1.05rem;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: #ecf0f1;
+        }
+
+        .tracking-step:last-child::after {
+            display: none;
+        }
+
+        .tracking-step.completed::after {
+            background: #27ae60;
+        }
+
+        .tracking-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .tracking-time {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .navbar,
+            .footer,
+            .action-bar,
+            .btn {
+                display: none !important;
+            }
+
+            .order-detail-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .order-detail-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .order-header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 2px solid #ddd;
+            }
+
+            .order-status {
+                border: 2px solid currentColor;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-header-info {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .order-item {
+                flex-direction: column;
+            }
+
+            .order-item-image {
+                width: 100%;
+                height: 200px;
+            }
+        }
+
+          /* ===========================
+              Custom order styles
+              =========================== */
+        
+        /* Customization content card */
+        .customization-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+            border: 2px solid #ffb3b3;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #ffcccc;
+        }
+
+        .custom-item:last-child {
+            border-bottom: none;
+        }
+
+        .custom-label {
+            font-weight: 600;
+            color: #c7254e;
+        }
+
+        .custom-value {
+            color: #333;
+        }
+
+        /* Sales operation panel */
+        .sales-actions {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .status-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-approve {
+            background: #27ae60;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-approve:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-reject {
+            background: #e74c3c;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-reject:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-modify {
+            background: #f39c12;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-modify:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Message board */
+        .comments-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .comment-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .comment-item.customer-comment {
+            border-left: 4px solid #667eea;
+        }
+
+        .comment-item.sales-comment {
+            border-left: 4px solid #27ae60;
+            background: #f0f8f5;
+        }
+
+        .comment-item.system-comment {
+            border-left: 4px solid #95a5a6;
+            background: #ecf0f1;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .comment-author .role-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        .role-badge.customer {
+            background: #d4e3fc;
+            color: #1a73e8;
+        }
+
+        .role-badge.sales {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .role-badge.system {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .comment-time {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .comment-content {
+            color: #333;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .comment-unread {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #e74c3c;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Message input area */
+        .comment-input-area {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .comment-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-send-comment {
+            margin-top: 1rem;
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-send-comment:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #95a5a6;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #667eea;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Status history */
+        .status-history {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .status-history-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .status-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-arrow {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                🧸 Smile & Sunshine
+            </a>
+            <ul class="navbar-menu" id="mainNav">
+                <!-- Navigation will be generated dynamically by JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="order-detail-container">
+            <!-- Action bar -->
+            <div class="action-bar">
+                <a href="orders.html" class="btn btn-back">← Back to Order List</a>
+                <button class="btn btn-print" onclick="window.print()">>🖨️ Print Order</button>
+            </div>
+
+            <!-- Order Details card -->
+            <div class="order-detail-card">
+                <!-- Order header -->
+                <div class="order-header">
+                    <h1>📋 Order Details</h1>
+                    <div class="order-header-info">
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600;" id="orderIdDisplay">
+                                Order Number: Loading...
+                            </div>
+                            <div style="opacity: 0.9; margin-top: 0.5rem;" id="orderDateDisplay">
+                                Order Date: Loading...
+                            </div>
+                        </div>
+                        <div id="orderStatusBadge">
+                            <!-- Status badge -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order content -->
+                <div class="order-body">
+                    <!-- Recipient information -->
+                    <div class="section">
+                        <h2 class="section-title">📦 Recipient Information</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Recipient Name</span>
+                                <span class="info-value" id="receiverName">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Contact Phone</span>
+                                <span class="info-value" id="receiverPhone">Loading...</span>
+                            </div>
+                            <div class="info-item" style="grid-column: 1 / -1;">
+                                <span class="info-label">Shipping Address</span>
+                                <span class="info-value" id="shippingAddress">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Payment Method</span>
+                                <span class="info-value" id="paymentMethod">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Shipping Method</span>
+                                <span class="info-value">Standard shipping (3-5 working days)</span>
+                            </div>
+                        </div>
+                        <div class="info-item" style="margin-top: 1rem;" id="remarksSection">
+                            <span class="info-label">Order Note</span>
+                            <span class="info-value" id="remarks">None</span>
+                        </div>
+                    </div>
+
+                    <!-- Order items -->
+                    <div class="section">
+                        <h2 class="section-title">🛒 Order Items</h2>
+                        <div id="orderItemsList">
+                            <!-- Order items will be generated dynamically by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Order summary -->
+                    <div class="section">
+                        <h2 class="section-title">💰 Order Summary</h2>
+                        <table class="summary-table">
+                            <tr>
+                                <td>Items Subtotal</td>
+                                <td>HK$<span id="subtotalAmount">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Shipping</td>
+                                <td>HK$<span id="shippingFee">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Discount</td>
+                                <td style="color: #e74c3c;">-HK$<span id="discountAmount">0.00</span></td>
+                            </tr>
+                            <tr style="border-top: 2px solid #667eea;">
+                                <td style="font-size: 1.2rem; font-weight: 700;">Order Total</td>
+                                <td class="summary-total">HK$<span id="totalAmount">0.00</span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Order tracking -->
+                    <div class="section">
+                        <h2 class="section-title">🚚 Order Tracking</h2>
+                        <div class="tracking-timeline" id="trackingTimeline">
+                            <!-- Tracking records will be generated dynamically by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Custom order information (only for custom orders) -->
+                    <div class="section" id="customizationSection" style="display: none;">
+                        <h2 class="section-title">🎨 Customization Details</h2>
+                        <div id="customizationDetails">
+                            <!-- Customization content will be generated dynamically by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Sales operation panel (visible to sales only) -->
+                    <div class="section" id="salesOperationPanel" style="display: none;">
+                        <h2 class="section-title">⚙️ Sales Operations</h2>
+                        <div class="sales-actions">
+                            <div id="currentStatusInfo" class="status-info">
+                                <!-- Current status info -->
+                            </div>
+                            
+                            <div class="action-buttons" id="statusActionButtons">
+                                <!-- Status action buttons -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message board (two-way communication) -->
+                    <div class="section" id="commentsSection" style="display: none;">
+                        <h2 class="section-title">💬 Order Messages</h2>
+                        
+                        <div class="comments-list" id="commentsList">
+                            <!-- Comments will be generated dynamically by JavaScript -->
+                        </div>
+                        
+                        <div class="comment-input-area">
+                            <textarea 
+                                id="newCommentInput" 
+                                class="comment-textarea" 
+                                placeholder="Enter your message..."
+                                rows="4"
+                            ></textarea>
+                            <button onclick="sendComment()" class="btn-send-comment">
+                                Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status action dialog -->
+    <div id="statusActionModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeStatusModal()">&times;</span>
+            <h2 id="modalTitle">Action Confirmation</h2>
+            <div id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-actions">
+                <button onclick="closeStatusModal()" class="btn btn-cancel">Cancel</button>
+                <button id="confirmActionBtn" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/custom-order-chat.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+    $(document).ready(function() {
+        console.log('📋 Order Details page loaded');
+        
+        // Initialize navigation bar
+        updateNavbar();
+        
+        // 1. Check login status
+        const currentUser = StorageManager.getCurrentUser();
+        if (!currentUser) {
+            alert('⚠️ Please login first!');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // 2. Get order ID from URL (supports both id and orderId)
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id') || urlParams.get('orderId');
+        
+        console.log('🔗 URL parameters:', window.location.search);
+        console.log('🔎 Order ID:', orderId);
+        
+        if (!orderId) {
+            alert('⚠️ Cannot find order information!');
+            console.error('URL parameters:', window.location.search);
+            window.location.href = 'orders.html';
+            return;
+        }
+        
+        // 3. Load order data
+        loadOrderDetails(orderId);
+        
+        console.log('✅ Order Details page initialization completed');
+    });
+    
+    /**
+     * Load Order Details
+     */
+    function loadOrderDetails(orderId) {
+        const currentUser = StorageManager.getCurrentUser();
+        
+        // Get all orders from StorageManager
+        const orders = StorageManager.getAllOrders();
+        const order = orders.find(o => (o.id || o.orderId) === orderId);
+        
+        if (!order) {
+            alert('⚠️ Order not found!');
+            console.error('Cannot find order:', orderId);
+            console.log('All orders:', orders.map(o => o.id || o.orderId));
+            window.location.href = 'orders.html';
+            return;
+        }
+        
+        // Check permissions
+        const isSales = currentUser && currentUser.role === 'sales';
+        const isOrderOwner = order.userId === currentUser?.id;
+        
+        if (!isSales && !isOrderOwner) {
+            alert('⛔ You do not have permission to view this order!');
+            window.location.href = 'orders.html';
+            return;
+        }
+        
+        // Show basic order information
+        $('#orderIdDisplay').text(`Order Number: ${order.id}`);
+        $('#orderDateDisplay').text(`Order date: ${new Date(order.createdAt).toLocaleString('en-US')}`);
+        
+        // Show Order Status
+        const statusClass = `status-${order.status}`;
+        const statusText = getStatusText(order.status);
+        const statusIcon = getStatusIcon(order.status);
+        $('#orderStatusBadge').html(`
+            <div class="order-status ${statusClass}">
+                ${statusIcon} ${statusText}
+            </div>
+        `);
+        
+        // Show recipient information (handle different field names and structures)
+        $('#receiverName').text(
+            order.shippingAddress?.name || 
+            order.receiverName || 
+            order.customerName || 
+            order.userName || 
+            'Not provided'
+        );
+        $('#receiverPhone').text(
+            order.shippingAddress?.phone || 
+            order.receiverPhone || 
+            order.customerPhone || 
+            order.userPhone || 
+            'Not provided'
+        );
+        $('#shippingAddress').text(
+            order.shippingAddress?.address || 
+            order.shippingAddress || 
+            order.deliveryAddress || 
+            'Not provided'
+        );
+        $('#paymentMethod').html(getPaymentMethodText(order.paymentMethod));
+        
+        if (order.remarks || order.specialRequest) {
+            $('#remarks').text(order.remarks || order.specialRequest || 'None');
+        } else {
+            $('#remarksSection').hide();
+        }
+        
+        // Show order items (pass entire order object instead of just items)
+        renderOrderItems(order);
+        
+        // Show order summary (support multiple amount fields)
+        $('#subtotalAmount').text((order.subtotal || 0).toFixed(2));
+        $('#shippingFee').text((order.shippingFee || order.shipping || 0).toFixed(2));
+        $('#discountAmount').text((order.discount || 0).toFixed(2));
+        $('#totalAmount').text((order.total || order.totalPrice || order.totalAmount || 0).toFixed(2));
+        
+        // Show order tracking
+        renderTracking(order);
+        
+        // === Custom order special handling ===
+        if (order.type === 'customize') {
+            // Show customization details
+            renderCustomizationDetails(order);
+            $('#customizationSection').show();
+            
+            // Show message board
+            loadComments(orderId);
+            $('#commentsSection').show();
+            
+            // If user is sales, show sales operation panel
+            if (CustomOrderManager.canManageOrder(currentUser)) {
+                renderSalesOperationPanel(order);
+                $('#salesOperationPanel').show();
+            }
+        }
+    }
+    
+    /**
+      * Render customization details
+     */
+    function renderCustomizationDetails(order) {
+          // Check if there is a customization object (new format)
+        let customization = order.customization;
+        
+          // If not, extract from order itself (old format)
+        if (!customization) {
+            customization = {
+                baseToy: order.toyTypeName || order.toyType,
+                selectedColor: order.colorName || order.color,
+                size: order.sizeName || order.size,
+                text: order.customName,
+                specialRequest: order.specialRequest
+            };
+        }
+        
+        let html = '<div class="customization-card">';
+        
+        // Base toy info
+        if (customization.baseToy) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">🧸 Base Toy</span>
+                    <span class="custom-value">${customization.baseToy}</span>
+                </div>
+            `;
+        }
+        
+        // Color
+        if (customization.selectedColor || customization.color) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">🎨 Main Color</span>
+                    <span class="custom-value">${customization.selectedColor || customization.color}</span>
+                </div>
+            `;
+        }
+        
+        // Material
+        if (customization.material) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">🧵 Material</span>
+                    <span class="custom-value">${customization.material}</span>
+                </div>
+            `;
+        }
+        
+        // Size
+        if (customization.size) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">📏 Size</span>
+                    <span class="custom-value">${customization.size}</span>
+                </div>
+            `;
+        }
+        
+        // Quantity
+        if (order.quantity) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">🔢 Quantity</span>
+                    <span class="custom-value">${order.quantity} pcs</span>
+                </div>
+            `;
+        }
+        
+        // Custom text
+        if (customization.text || order.customName) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">✏️ Custom Text</span>
+                    <span class="custom-value">${customization.text || order.customName}</span>
+                </div>
+            `;
+        }
+        
+        // Extra request
+        if (customization.specialRequest || order.specialRequest) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">📝 Special Request</span>
+                    <span class="custom-value">${customization.specialRequest || order.specialRequest}</span>
+                </div>
+            `;
+        }
+        
+        html += '</div>';
+        
+        // Show price details
+        html += '<div style="margin-top: 1rem;"><h3>💰 Price Details</h3>';
+        html += '<div class="customization-card">';
+        
+        if (order.basePrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Base Price</span>
+                    <span class="custom-value">HK$ ${order.basePrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        if (order.sizePrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Size Fee</span>
+                    <span class="custom-value">HK$ ${order.sizePrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        if (order.customNamePrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Engraving Fee</span>
+                    <span class="custom-value">HK$ ${order.customNamePrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        if (order.colorPrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Color Fee</span>
+                    <span class="custom-value">HK$ ${order.colorPrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        if (order.specialPrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Special Request Fee</span>
+                    <span class="custom-value">HK$ ${order.specialPrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        // If there is price adjustment
+        if (order.adjustedPrice && order.adjustedPrice !== order.totalPrice) {
+            html += `
+                <div class="custom-item">
+                    <span class="custom-label">Original Price</span>
+                    <span class="custom-value" style="text-decoration: line-through;">HK$ ${order.originalPrice.toFixed(2)}</span>
+                </div>
+                <div class="custom-item">
+                    <span class="custom-label">Adjusted Price</span>
+                    <span class="custom-value" style="color: #e74c3c; font-weight: bold;">HK$ ${order.adjustedPrice.toFixed(2)}</span>
+                </div>
+                <div class="custom-item">
+                    <span class="custom-label">Reason for Adjustment</span>
+                    <span class="custom-value">${order.priceAdjustmentReason || 'Adjusted by sales'}</span>
+                </div>
+            `;
+        }
+        
+        html += '</div></div>';
+        
+        $('#customizationDetails').html(html);
+    }
+    
+    /**
+    * Render sales operation panel
+     */
+    function renderSalesOperationPanel(order) {
+        const statusFlow = CustomOrderManager.STATUS_FLOW;
+        const allowedStatuses = statusFlow[order.status] || [];
+        
+        // Current status info
+        const statusText = CustomOrderManager.STATUS_TEXT[order.status] || order.status;
+        let statusInfoHTML = `
+            <div><strong>Current Status: </strong>${statusText}</div>
+        `;
+        
+        if (order.statusHistory && order.statusHistory.length > 0) {
+            statusInfoHTML += '<div style="margin-top: 1rem;"><strong>Status History:</strong></div>';
+            statusInfoHTML += '<div class="status-history">';
+            
+            order.statusHistory.forEach(history => {
+                const fromText = CustomOrderManager.STATUS_TEXT[history.fromStatus] || history.fromStatus;
+                const toText = CustomOrderManager.STATUS_TEXT[history.toStatus] || history.toStatus;
+                const time = formatDateTime(history.timestamp);
+                
+                statusInfoHTML += `
+                    <div class="status-history-item">
+                        <div>${fromText}</div>
+                        <div class="status-arrow">→</div>
+                        <div>${toText}</div>
+                        <div style="margin-left: auto; color: #999; font-size: 0.85rem;">${time}</div>
+                    </div>
+                `;
+                
+                if (history.note) {
+                    statusInfoHTML += `<div style="padding-left: 1rem; color: #666; font-size: 0.9rem; font-style: italic;">Note: ${history.note}</div>`;
+                }
+            });
+            
+            statusInfoHTML += '</div>';
+        }
+        
+        $('#currentStatusInfo').html(statusInfoHTML);
+        
+        // Action buttons
+        let buttonsHTML = '';
+        
+        if (allowedStatuses.includes('approved')) {
+            buttonsHTML += `
+                <button class="btn-approve" onclick="openApproveModal('${order.id}')">
+                    ✅ Approve Order
+                </button>
+            `;
+        }
+        
+        if (allowedStatuses.includes('need-modification')) {
+            buttonsHTML += `
+                <button class="btn-modify" onclick="openModifyModal('${order.id}')">
+                    ✏️ Request Modification
+                </button>
+            `;
+        }
+        
+        if (allowedStatuses.includes('rejected')) {
+            buttonsHTML += `
+                <button class="btn-reject" onclick="openRejectModal('${order.id}')">
+                    ❌ Reject Order
+                </button>
+            `;
+        }
+        
+        if (!buttonsHTML) {
+            buttonsHTML = '<div style="color: #999;">No available actions for the current status</div>';
+        }
+        
+        $('#statusActionButtons').html(buttonsHTML);
+    }
+    
+    /**
+    * Load comments
+     */
+    function loadComments(orderId) {
+        const comments = CommentManager.getComments(orderId);
+        const currentUser = StorageManager.getCurrentUser();
+        
+        if (comments.length === 0) {
+            $('#commentsList').html('<div style="text-align: center; color: #999; padding: 2rem;">No messages yet, start the conversation!</div>');
+            return;
+        }
+        
+        let html = '';
+        comments.forEach(comment => {
+            const isUnread = !comment.isRead && comment.userId !== currentUser.id;
+            const roleClass = comment.role === 'system' ? 'system-comment' : 
+                             comment.role === 'sales' ? 'sales-comment' : 'customer-comment';
+            
+            const roleText = comment.role === 'system' ? 'System' :
+                            comment.role === 'sales' ? 'Sales' : 'Customer';
+            
+            html += `
+                <div class="comment-item ${roleClass}">
+                    ${isUnread ? '<div class="comment-unread">Unread</div>' : ''}
+                    <div class="comment-header">
+                        <div class="comment-author">
+                            ${comment.userName}
+                            <span class="role-badge ${comment.role}">${roleText}</span>
+                        </div>
+                        <div class="comment-time">${formatDateTime(comment.timestamp)}</div>
+                    </div>
+                    <div class="comment-content">${comment.content}</div>
+                </div>
+            `;
+            
+            // Mark as read
+            if (isUnread) {
+                setTimeout(() => {
+                    CommentManager.markAsRead(orderId, comment.id);
+                }, 1000);
+            }
+        });
+        
+        $('#commentsList').html(html);
+        
+        // Scroll to bottom
+        const commentsList = document.getElementById('commentsList');
+        if (commentsList) {
+            commentsList.scrollTop = commentsList.scrollHeight;
+        }
+    }
+    
+    /**
+    * Send comment
+     */
+    function sendComment() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id') || urlParams.get('orderId');
+        
+        console.log('💬 Send comment, order ID:', orderId);
+        
+        if (!orderId) {
+            alert('⚠️ Cannot find order information!');
+            console.error('Cannot get order ID');
+            return;
+        }
+        
+        const content = $('#newCommentInput').val().trim();
+        
+        if (!content) {
+            alert('⚠️ Please enter a message!');
+            return;
+        }
+        
+        const comment = CommentManager.addComment(orderId, content);
+        
+        if (comment) {
+            $('#newCommentInput').val('');
+            loadComments(orderId);
+            console.log('✅ Comment sent');
+        } else {
+            alert('❌ Failed to send comment!');
+        }
+    }
+    
+    // === Sales Operation Dialog Box ===
+    
+    /**
+    * Open approve dialog
+     */
+    function openApproveModal(orderId) {
+        $('#modalTitle').text('✅ Approve Order');
+        $('#modalBody').html(`
+            <div class="form-group">
+                <label>Approval note (optional)</label>
+                <textarea id="approveNote" rows="4" placeholder="For example: Order confirmed, estimated completion within 5 working days..."></textarea>
+            </div>
+        `);
+        
+        $('#confirmActionBtn').text('Confirm Approval').off('click').on('click', function() {
+            const note = $('#approveNote').val().trim();
+            
+            if (CustomOrderManager.approve(orderId, note)) {
+                alert('✅ Order approved!');
+                closeStatusModal();
+                location.reload();
+            } else {
+                alert('❌ Operation failed!');
+            }
+        });
+        
+        $('#statusActionModal').show();
+    }
+    
+    /**
+    * Open reject dialog
+     */
+    function openRejectModal(orderId) {
+        $('#modalTitle').text('❌ Reject Order');
+        $('#modalBody').html(`
+            <div class="form-group">
+                <label>Reason for rejection <span style="color: red;">*</span></label>
+                <textarea id="rejectReason" rows="4" placeholder="Please explain the reason for rejecting this order..." required></textarea>
+            </div>
+        `);
+        
+        $('#confirmActionBtn').text('Confirm Rejection').off('click').on('click', function() {
+            const reason = $('#rejectReason').val().trim();
+            
+            if (!reason) {
+                alert('⚠️ Please enter a reason for rejection!');
+                return;
+            }
+            
+            if (CustomOrderManager.reject(orderId, reason)) {
+                alert('❌ Order has been rejected!');
+                closeStatusModal();
+                location.reload();
+            } else {
+                alert('❌ Operation failed!');
+            }
+        });
+        
+        $('#statusActionModal').show();
+    }
+    
+    /**
+    * Open modification request dialog
+     */
+    function openModifyModal(orderId) {
+        const order = CustomOrderManager.getOrder(orderId);
+        
+        $('#modalTitle').text('✏️ Request Modification');
+        $('#modalBody').html(`
+            <div class="form-group">
+                <label>Modification suggestions <span style="color: red;">*</span></label>
+                <textarea id="modifySuggestion" rows="4" placeholder="Please describe what needs to be modified..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Adjusted price (optional)</label>
+                <input type="number" id="adjustedPrice" step="0.01" min="0" 
+                       placeholder="Current price: HK$ ${order.totalPrice.toFixed(2)}" />
+            </div>
+            <div class="form-group">
+                <label>Reason for price adjustment (if adjusted)</label>
+                <input type="text" id="priceReason" placeholder="For example: customization is more complex than expected..." />
+            </div>
+        `);
+        
+        $('#confirmActionBtn').text('Confirm Modification Request').off('click').on('click', function() {
+            const suggestion = $('#modifySuggestion').val().trim();
+            const adjustedPrice = parseFloat($('#adjustedPrice').val());
+            const priceReason = $('#priceReason').val().trim();
+            
+            if (!suggestion) {
+                alert('⚠️ Please enter your modification suggestion!');
+                return;
+            }
+            
+            if (adjustedPrice && adjustedPrice !== order.totalPrice && !priceReason) {
+                alert('⚠️ Please provide a reason when adjusting the price!');
+                return;
+            }
+            
+            if (CustomOrderManager.requestModification(orderId, suggestion, adjustedPrice || null, priceReason)) {
+                alert('✅ Modification request has been sent to the customer!');
+                closeStatusModal();
+                location.reload();
+            } else {
+                alert('❌ Operation failed!');
+            }
+        });
+        
+        $('#statusActionModal').show();
+    }
+    
+    /**
+    * Close modal
+     */
+    function closeStatusModal() {
+        $('#statusActionModal').hide();
+    }
+    
+    /**
+    * Render order items
+     */
+    function renderOrderItems(order) {
+        let html = '';
+        
+        // Check if this is a custom order
+        if (order.type === 'customize') {
+            // Custom order special handling (no image yet, because AI has not generated it)
+            html = `
+                <div class="order-item">
+                    <div class="order-item-info" style="flex: 1; max-width: 100%;">
+                        <div class="order-item-name">🧸 ${order.toyTypeName || 'Custom Toy'} - In production</div>
+                            <div class="order-item-details">
+                            <div>📏 Size: ${order.sizeName || order.size || 'Not specified'}</div>
+                            <div>🎨 Color: ${order.colorName || order.color || 'Default color'}</div>
+                            ${order.customName ? `<div>✏️ Engraving: ${order.customName}</div>` : ''}
+                            <div>🔢 Quantity: ${order.quantity || 1} pcs</div>
+                            <div style="margin-top: 0.5rem; padding: 0.5rem; background: #fff3cd; border-radius: 5px; color: #856404;">
+                                ℹ️ Custom product is being made. Actual photo will be provided after completion.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-item-price">
+                        <div class="item-unit-price">Base Price: HK$${(order.basePrice || 0).toFixed(2)}</div>
+                        <div class="item-subtotal">HK$${(order.totalPrice || order.total || 0).toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+        } else {
+            // Standard order handling
+            const items = order.items || [];
+            items.forEach(item => {
+                const toy = getToyById(item.toyId);
+                if (toy) {
+                    // 🔧 使用 getToyImage 處理圖片路徑
+                    const imagePath = getToyImage ? getToyImage(toy) : (toy.image || 'image/toys/toy_001.jpg');
+                    
+                    html += `
+                        <div class="order-item">
+                            <img src="${imagePath}" alt="${toy.name}" class="order-item-image"
+                                 onerror="this.onerror=null; this.src='image/toys/toy_001.jpg';">
+                            <div class="order-item-info">
+                                <div class="order-item-name">${toy.name}</div>
+                                <div class="order-item-details">
+                                    <div>Category: ${toy.category}</div>
+                                    <div>Quantity: ${item.quantity} pcs</div>
+                                </div>
+                            </div>
+                            <div class="order-item-price">
+                                <div class="item-unit-price">Unit Price: HK$${item.price.toFixed(2)}</div>
+                                <div class="item-subtotal">HK$${(item.price * item.quantity).toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+        
+        $('#orderItemsList').html(html || '<p>No item data</p>');
+    }
+    
+    /**
+    * Get image based on toy type
+     */
+    function getCustomToyImage(toyType) {
+        // Get all toys, find matching type
+        const toys = StorageManager.getToys();
+        
+        // Search by toy type name
+        const typeNameMap = {
+            'teddy bear': 'teddy',
+            'doll': 'doll',
+            'car': 'car',
+            'puzzle': 'puzzle',
+            'block': 'block'
+        };
+        
+        // If toyType is Chinese name, convert to English alias
+        const englishType = typeNameMap[toyType] || toyType;
+        
+        // Find first toy in toy list with matching type
+        const matchedToy = toys.find(t => {
+            const toyCategory = t.category?.toLowerCase() || '';
+            const toyName = t.name?.toLowerCase() || '';
+            return toyCategory.includes(englishType) || toyName.includes(englishType);
+        });
+        
+        if (matchedToy && matchedToy.image) {
+            return matchedToy.image;
+        }
+        
+        // Fallback image map (using existing images)
+        const imageMap = {
+            'teddy': 'image/toys/toy_001.jpg',
+            'doll': 'image/toys/toy_002.jpg',
+            'car': 'image/toys/toy_003.jpg',
+            'puzzle': 'image/toys/toy_004.jpg',
+            'block': 'image/toys/toy_005.jpg'
+        };
+        
+        return imageMap[toyType] || imageMap[englishType] || 'image/toys/toy_001.jpg';
+    }
+    
+    /**
+    * Render order tracking
+     */
+    function renderTracking(order) {
+        const orderDateStr = order.orderDate || order.createdAt;
+        const trackingSteps = [
+            { status: 'pending', title: 'Order Submitted', time: orderDateStr },
+            { status: 'processing', title: 'Order Processing', time: order.processingDate },
+            { status: 'shipped', title: 'Order Shipped', time: order.shippedDate },
+            { status: 'delivered', title: 'Order Delivered', time: order.deliveredDate }
+        ];
+        
+        const currentStepIndex = trackingSteps.findIndex(step => step.status === order.status);
+        
+        let html = '';
+        trackingSteps.forEach((step, index) => {
+            const isCompleted = index <= currentStepIndex;
+            const completedClass = isCompleted ? 'completed' : '';
+            const time = step.time ? new Date(step.time).toLocaleString('en-US') : 'To be updated';
+            
+            html += `
+                <div class="tracking-step ${completedClass}">
+                    <div class="tracking-title">${step.title}</div>
+                    <div class="tracking-time">${isCompleted ? time : '—'}</div>
+                </div>
+            `;
+        });
+        
+        if (order.status === 'cancelled') {
+            html += `
+                <div class="tracking-step completed">
+                    <div class="tracking-title" style="color: #e74c3c;">Order Cancelled</div>
+                    <div class="tracking-time">${order.cancelledDate ? new Date(order.cancelledDate).toLocaleString('en-US') : '—'}</div>
+                </div>
+            `;
+        }
+        
+        $('#trackingTimeline').html(html);
+    }
+    
+    /**
+    * Get Order Status text
+     */
+    function getStatusText(status) {
+        // Prefer CustomOrderManager status text
+        if (CustomOrderManager.STATUS_TEXT[status]) {
+            return CustomOrderManager.STATUS_TEXT[status].replace(/^[^\s]+\s/, ''); // Remove emoji
+        }
+        
+        // Standard Order Status
+        const statusMap = {
+            'pending': 'Pending',
+            'processing': 'Processing',
+            'shipped': 'Shipped',
+            'delivered': 'Delivered',
+            'cancelled': 'Cancelled'
+        };
+        return statusMap[status] || 'Unknown';
+    }
+    
+    /**
+    * Get Order Status icon
+     */
+    function getStatusIcon(status) {
+        // Custom order status icons
+        const customIconMap = {
+            'pending-review': '⏳',
+            'need-modification': '✏️',
+            'approved': '✅',
+            'rejected': '❌'
+        };
+        
+        if (customIconMap[status]) {
+            return customIconMap[status];
+        }
+        
+        // Standard Order Status icons
+        const iconMap = {
+            'pending': '⏳',
+            'processing': '⚙️',
+            'shipped': '🚚',
+            'delivered': '✅',
+            'cancelled': '❌'
+        };
+        return iconMap[status] || '•';
+    }
+    
+    /**
+    * Get payment method text
+     */
+    function getPaymentMethodText(method) {
+    if (!method) {
+        return '<span style="color: red;">⚠️ Data error: payment method not selected</span>';
+    }
+    const m = String(method).toLowerCase();
+    if (m === 'credit_card' || m === 'credit') return 'Credit Card';
+    if (m === 'paypal') return 'PayPal';
+    if (m === 'cash' || m === 'cod') return 'Cash on Delivery';
+    if (m === 'bank_transfer' || m === 'transfer') return 'Bank Transfer';
+    return method;
+    // fallback: show raw value
+}
+    </script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

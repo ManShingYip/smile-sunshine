@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customer wishlist for the Smile & Sunshine toy store.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="My Wishlist - Smile & Sunshine">
+    <meta property="og:description" content="Customer wishlist for the Smile & Sunshine toy store.">
+    <meta property="og:image" content="../image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../image/logo/logo.png">
+    <title>My Wishlist - Smile & Sunshine</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Navbar - customer version -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <img src="../image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo" style="height: 40px; margin-right: 10px;">
+                <span>Smile & Sunshine</span>
+            </div>
+            
+            <!-- Hamburger button (mobile) -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../toys.html">Browse Toys</a></li>
+                <li><a href="../cart.html" class="cart-icon">
+                    🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+                </a></li>
+                <li><a href="customer-home.html">Member Center</a></li>
+                <li><a href="customer-orders.html">My Orders</a></li>
+                <li><a href="customer-wishlist.html" class="active">Wishlist</a></li>
+                
+                <!-- User info (shown after login) -->
+                <li class="user-only">
+                    <a href="customer-profile.html" id="userGreeting">👤 Member</a>
+                </li>
+                <li class="user-only">
+                    <a href="#" id="logoutBtn" class="logout-btn">🚪 Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="page-title">💖 My Wishlist</h1>
+
+        <div class="alert alert-info">
+            Here you can see the toys you saved and add them to cart anytime.
+        </div>
+
+        <!-- Wishlist grid -->
+        <div class="grid grid-4" id="wishlistGrid">
+            <!-- JavaScript will read wishlist from localStorage and render items -->
+        </div>
+
+        <!-- Empty state message -->
+        <div id="emptyWishlist" style="display: none;">
+            <div class="card">
+                <p style="text-align: center; padding: 3rem; color: #999;">
+                    Your wishlist is empty<br>
+                    <a href="../toys.html" class="btn btn-primary" style="margin-top: 1rem;">Start browsing toys</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/toys-data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/demo-seed.js"></script>
+</body>
+</html>

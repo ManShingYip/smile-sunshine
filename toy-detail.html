@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toy details, stock level, customer reviews and related products from the Smile & Sunshine catalogue.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Toy Detail - Smile & Sunshine">
+    <meta property="og:description" content="Toy details, stock level, customer reviews and related products from the Smile & Sunshine catalogue.">
+    <meta property="og:image" content="image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="image/logo/logo.png">
+    <title>Toy Detail - Smile & Sunshine</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                Smile & Sunshine
+            </a>
+            <ul class="navbar-menu" id="mainNav">
+                <!-- Navigation will be generated dynamically by JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; 
+            <a href="toys.html">Toy List</a> &gt; 
+            <span id="toyNameBreadcrumb">Toy Detail</span>
+        </div>
+
+        <div class="grid grid-2">
+            <!-- Left: Toy image -->
+            <div class="card">
+                <img id="toyImage" src="image/toys/toy_001.jpg" alt="Toy image" style="width: 100%; border-radius: 8px;" onerror="this.onerror=null; this.src='image/toys/toy_001.jpg';">
+                
+                <!-- Thumbnail area - hidden (no multiple images yet) -->
+                <div class="thumbnail-gallery" style="display: none; gap: 0.5rem; margin-top: 1rem;">
+                    <!-- Future multiple images can be shown here -->
+                </div>
+            </div>
+
+            <!-- Right: Toy information -->
+            <div>
+                <div class="card">
+                    <h1 id="toyName" style="margin-bottom: 1rem;">Loading...</h1>
+                    
+                    <!-- Rating - dynamic display -->
+                    <div id="toyRatingSection" style="margin-bottom: 1rem; display: none;">
+                        <span id="toyRatingStars" style="color: #f39c12; font-size: 1.5rem;"></span>
+                        <span id="toyRating">0.0</span>
+                        <span style="color: #999;">(<span id="reviewCount">0</span> reviews)</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div style="font-size: 2rem; color: #667eea; font-weight: bold; margin-bottom: 1rem;">
+                        $<span id="toyPrice">0</span>
+                    </div>
+
+                    <!-- Category -->
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Category:</strong>
+                        <span id="toyCategory" class="badge">-</span>
+                    </div>
+
+                    <!-- Stock status -->
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Stock:</strong>
+                        <span id="toyStock" style="color: #27ae60;">In stock</span>
+                    </div>
+
+                    <!-- Description -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3>Product Description</h3>
+                        <p id="toyDescription">Loading...</p>
+                    </div>
+
+                    <!-- Quantity selection -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="quantity"><strong>Quantity:</strong></label>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <button class="btn btn-secondary" id="decreaseQty" aria-label="Decrease quantity">-</button>
+                            <input type="number" id="quantity" value="1" min="1" style="width: 60px; text-align: center;" aria-label="Product quantity">
+                            <button class="btn btn-secondary" id="increaseQty" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons - generated dynamically by JavaScript -->
+                    <div id="actionButtons">
+                        <!-- JavaScript will generate different buttons based on user role -->
+                    </div>
+                </div>
+
+                <!-- Product features -->
+                <div class="card">
+                    <h3 class="card-header">✨ Product Features</h3>
+                    <ul id="toyFeatures">
+                        <li>Made with high-quality materials</li>
+                        <li>Safety-certified</li>
+                        <li>Suitable for children aged 3 and above</li>
+                        <li>Easy to clean and maintain</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed specifications -->
+        <div class="card">
+            <h2 class="card-header">📋 Detailed Specifications</h2>
+            <table class="table">
+                <tbody id="toySpecs">
+                    <tr>
+                        <td><strong>Material:</strong></td>
+                        <td>Premium plush fabric</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Size:</strong></td>
+                        <td>30cm × 25cm × 20cm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Weight:</strong></td>
+                        <td>500g</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Origin:</strong></td>
+                        <td>China</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Safety standards:</strong></td>
+                        <td>Complies with EN71 and ASTM F963 standards</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Review system -->
+        <section class="reviews-section" id="reviewsSection">
+            <!-- Rating summary -->
+            <div id="ratingSummary">
+                <!-- JavaScript will dynamically generate the rating summary -->
+            </div>
+            
+            <!-- Review form container -->
+            <div id="reviewFormContainer">
+                <!-- JavaScript will dynamically generate the form based on user status -->
+            </div>
+            
+            <!-- Review list -->
+            <div id="reviewsList">
+                <!-- JavaScript will dynamically generate the review list -->
+            </div>
+        </section>
+
+        <!-- Related products - only shown after login -->
+        <div class="card" id="recommendedSection" style="display: none;">
+            <h2 class="card-header">💡 Recommended based on your browsing history</h2>
+            <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">
+                ℹ️ This feature requires you to be logged in and have purchase history
+            </p>
+            <div class="grid grid-4" id="relatedToys">
+                <!-- JavaScript will dynamically generate related products (after login only) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Review Modal -->
+    <div id="editReviewModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditReviewModal()">&times;</span>
+            <h2>✏️ Edit Review</h2>
+            <form id="editReviewForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Rating <span style="color: red;">*</span></label>
+                    <div class="rating-input" id="editRatingInput">
+                        <span class="star" data-rating="1">☆</span>
+                        <span class="star" data-rating="2">☆</span>
+                        <span class="star" data-rating="3">☆</span>
+                        <span class="star" data-rating="4">☆</span>
+                        <span class="star" data-rating="5">☆</span>
+                    </div>
+                    <input type="hidden" id="editRating" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editComment">Review content <span style="color: red;">*</span></label>
+                    <textarea id="editComment" rows="5" required placeholder="Please share your experience..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeEditReviewModal()">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitEditReview()">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toys-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/review.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Dynamic rating display function
+        function loadToyRating(toyId) {
+            const reviews = getReviews(toyId);
+            
+            if (reviews && reviews.length > 0) {
+            // Calculate average rating
+                const avgRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+                
+            // Generate star display
+                const fullStars = Math.floor(avgRating);
+                const hasHalfStar = avgRating % 1 >= 0.5;
+                let starsHtml = '';
+                
+                for (let i = 0; i < fullStars; i++) {
+                    starsHtml += '⭐';
+                }
+                if (hasHalfStar) {
+                    starsHtml += '⭐';
+                }
+                for (let i = starsHtml.length; i < 5; i++) {
+                    starsHtml += '☆';
+                }
+                
+                // Update display
+                $('#toyRatingStars').html('<span style="color: #f39c12; font-size: 1.5rem;">' + starsHtml + '</span>');
+                $('#toyRating').text(avgRating.toFixed(1));
+                $('#reviewCount').text(reviews.length);
+                $('#toyRatingSection').show();
+            } else {
+                // Hide rating section when there are no reviews
+                $('#toyRatingSection').hide();
+            }
+        }
+        
+        // Review system initialization
+        $(document).ready(function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const toyId = urlParams.get('id');
+            
+            if (toyId && typeof renderRatingSummary === 'function') {
+                // Load dynamic rating
+                loadToyRating(toyId);
+                
+                // Render rating summary
+                renderRatingSummary(toyId, 'ratingSummary');
+                
+                // Render review list
+                renderReviews(toyId, 'reviewsList');
+                
+                // Render review form
+                const currentUser = StorageManager.getCurrentUser();
+                const $formContainer = $('#reviewFormContainer');
+                
+                if (!currentUser) {
+                    // Not logged in
+                    $formContainer.html(`
+                        <div class="review-notice">
+                            <p>Please <a href="login.html">log in</a> before leaving a review</p>
+                        </div>
+                    `);
+                } else if (currentUser.role !== 'customer') {
+                    // Not a customer
+                    $formContainer.html(`
+                        <div class="review-notice">
+                            <p>Only customers can leave reviews</p>
+                        </div>
+                    `);
+                } else {
+                    const canReview = canUserReview(currentUser.id, toyId);
+                    
+                    if (!canReview.canReview) {
+                        // Does not meet review conditions
+                        $formContainer.html(`
+                            <div class="review-notice">
+                                <p>${canReview.reason}</p>
+                            </div>
+                        `);
+                    } else {
+                        // Can review, show form
+                        $formContainer.html(`
+                            <div class="review-form">
+                                <h3>Leave Your Review</h3>
+                                <form id="reviewForm">
+                                    <div class="form-group">
+                                        <label>Rating <span class="required">*</span></label>
+                                        <div class="star-rating-input" id="starRating">
+                                            <span class="star" data-rating="1">☆</span>
+                                            <span class="star" data-rating="2">☆</span>
+                                            <span class="star" data-rating="3">☆</span>
+                                            <span class="star" data-rating="4">☆</span>
+                                            <span class="star" data-rating="5">☆</span>
+                                        </div>
+                                        <input type="hidden" id="ratingValue" name="rating" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Review content <span class="required">*</span></label>
+                                        <textarea id="reviewComment" name="comment" 
+                                                  placeholder="Share your experience..." 
+                                                  rows="5" 
+                                                  maxlength="500" required></textarea>
+                                        <div class="char-count">
+                                            <span id="charCount">0</span>/500
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="button" class="btn-cancel" onclick="$('#reviewForm')[0].reset(); $('.star').removeClass('selected').text('☆'); $('#charCount').text('0');">Cancel</button>
+                                        <button type="submit" class="btn-submit-review">Submit Review</button>
+                                    </div>
+                                </form>
+                            </div>
+                        `);
+                        
+                        // Star selection events
+                        $('.star').on('click', function() {
+                            const rating = $(this).data('rating');
+                            $('#ratingValue').val(rating);
+                            
+                            $('.star').each(function() {
+                                if ($(this).data('rating') <= rating) {
+                                    $(this).addClass('selected').text('⭐');
+                                } else {
+                                    $(this).removeClass('selected').text('☆');
+                                }
+                            });
+                        });
+                        
+                        // Character count
+                        $('#reviewComment').on('input', function() {
+                            const len = $(this).val().length;
+                            $('#charCount').text(len);
+                            
+                            const $charCount = $('#charCount');
+                            $charCount.removeClass('warning error');
+                            
+                            if (len > 450) {
+                                $charCount.addClass('warning');
+                            }
+                            if (len === 500) {
+                                $charCount.addClass('error');
+                            }
+                        });
+                        
+                        // Submit review
+                        $('#reviewForm').on('submit', function(e) {
+                            e.preventDefault();
+                            
+                            const rating = $('#ratingValue').val();
+                            const comment = $('#reviewComment').val().trim();
+                            
+                            if (!rating) {
+                                alert('⚠️ Please select a rating');
+                                return;
+                            }
+                            
+                            if (!comment) {
+                                alert('⚠️ Please enter your review');
+                                return;
+                            }
+                            
+                            const reviewData = {
+                                rating: rating,
+                                comment: comment
+                            };
+                            
+                            const review = addReview(toyId, reviewData);
+                            
+                            if (review) {
+                                alert('✅ Review submitted successfully! Thank you for your feedback');
+                                // Reset form
+                                $('#reviewForm')[0].reset();
+                                $('.star').removeClass('selected').text('☆');
+                                $('#charCount').text('0');
+                                // Re-render reviews
+                                renderReviews(toyId, 'reviewsList');
+                                renderRatingSummary(toyId, 'ratingSummary');
+                            } else {
+                                alert('❌ Failed to submit review. You may have already reviewed this product');
+                            }
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+    <script src="js/demo-seed.js"></script>
+</body>
+</html>

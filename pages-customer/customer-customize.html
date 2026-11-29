@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design your own personalised plush toy at Smile & Sunshine.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smile & Sunshine">
+    <meta property="og:title" content="Toy Customization - Smile & Sunshine">
+    <meta property="og:description" content="Design your own personalised plush toy at Smile & Sunshine.">
+    <meta property="og:image" content="../image/logo/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../image/logo/logo.png">
+    <title>Toy Customization - Smile & Sunshine</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .customize-hero {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .customize-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .customize-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .customize-grid {
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .customize-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-section h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+        
+        .color-option {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .color-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .color-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .color-option input[type="radio"]:checked + label {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+        
+        .preview-area {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+        }
+        
+        .preview-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .preview-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .price-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-row.total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .info-alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <img src="../image/logo/logo.png" alt="Smile & Sunshine Logo" class="navbar-logo" style="height: 40px; margin-right: 10px;">
+                <span>Smile & Sunshine</span>
+            </div>
+            
+            <button class="hamburger-menu" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <!-- JavaScript will dynamically generate the menu -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section class="customize-hero">
+        <h1>✨ Toy Customization Service</h1>
+        <p style="font-size: 1.2rem; opacity: 0.95;">Create a one-of-a-kind toy and bring your ideas to life!</p>
+    </section>
+
+    <!-- Main content -->
+    <div class="customize-container">
+        <div class="info-alert">
+            <p style="margin: 0.25rem 0;"><strong>⏰ Production time:</strong> Customized toys take 7–14 working days to make</p>
+            <p style="margin: 0.25rem 0;"><strong>💰 Pricing:</strong> Base price + customization fees (engraving $50, color options $30, special design $100)</p>
+            <p style="margin: 0.25rem 0;"><strong>📦 Delivery:</strong> Shipped by courier after completion, shipping fee not included</p>
+        </div>
+
+        <div class="customize-grid">
+            <!-- Form area -->
+            <div>
+                <form id="customizeForm">
+                    <!-- Step 1: Choose base toy -->
+                    <div class="form-section">
+                        <h3>🧸 Step 1: Choose a base toy</h3>
+                        
+                        <div class="form-group">
+                            <label for="toyType">Toy type <span style="color: red;">*</span></label>
+                            <select id="toyType" name="toyType" class="form-control" required>
+                                <option value="">Please select a toy type</option>
+                                <option value="bear" data-price="200">Teddy Bear - $200</option>
+                                <option value="rabbit" data-price="180">Rabbit Plush - $180</option>
+                                <option value="dog" data-price="220">Puppy Plush - $220</option>
+                                <option value="cat" data-price="210">Kitten Plush - $210</option>
+                                <option value="dinosaur" data-price="250">Dinosaur Plush - $250</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="size">Size</label>
+                            <select id="size" name="size" class="form-control">
+                                <option value="small" data-price="0">Small (20cm)</option>
+                                <option value="medium" data-price="50" selected>Medium (35cm) + $50</option>
+                                <option value="large" data-price="100">Large (50cm) + $100</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" class="form-control" 
+                                   min="1" max="10" value="1">
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Personalization -->
+                    <div class="form-section">
+                        <h3>🎨 Step 2: Personalization</h3>
+                        
+                        <div class="form-group">
+                            <label for="customName">
+                                <input type="checkbox" id="enableCustomName" style="margin-right: 0.5rem;">
+                                Engraving text (+ $50)
+                            </label>
+                            <input type="text" id="customName" name="customName" class="form-control" 
+                                placeholder="e.g. your child's name" maxlength="20" disabled>
+                            <small style="color: #666;">Maximum 20 characters</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enableCustomColor" style="margin-right: 0.5rem;">
+                                Choose colors (+ $30)
+                            </label>
+                            <div class="color-options" id="colorOptions" style="opacity: 0.5; pointer-events: none;">
+                                <div class="color-option">
+                                    <input type="radio" id="color-default" name="color" value="default" checked>
+                                    <label for="color-default">
+                                        <div class="color-swatch" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e);"></div>
+                                        <span>Original</span>
+                                    </label>
+                                </div>
+                                <div class="color-option">
+                                    <input type="radio" id="color-pink" name="color" value="pink">
+                                    <label for="color-pink">
+                                        <div class="color-swatch" style="background: #ff7675;"></div>
+                                        <span>Pink</span>
+                                    </label>
+                                </div>
+                                <div class="color-option">
+                                    <input type="radio" id="color-blue" name="color" value="blue">
+                                    <label for="color-blue">
+                                        <div class="color-swatch" style="background: #74b9ff;"></div>
+                                        <span>Sky Blue</span>
+                                    </label>
+                                </div>
+                                <div class="color-option">
+                                    <input type="radio" id="color-purple" name="color" value="purple">
+                                    <label for="color-purple">
+                                        <div class="color-swatch" style="background: #a29bfe;"></div>
+                                        <span>Purple</span>
+                                    </label>
+                                </div>
+                                <div class="color-option">
+                                    <input type="radio" id="color-green" name="color" value="green">
+                                    <label for="color-green">
+                                        <div class="color-swatch" style="background: #55efc4;"></div>
+                                        <span>Mint Green</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequest">
+                                <input type="checkbox" id="enableSpecialRequest" style="margin-right: 0.5rem;">
+                                Special request (+ $100)
+                            </label>
+                            <textarea id="specialRequest" name="specialRequest" class="form-control" 
+                                      placeholder="Please describe your special design request..." rows="4" disabled></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Contact information -->
+                    <div class="form-section">
+                        <h3>📝 Step 3: Contact Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="contactName">Name <span style="color: red;">*</span></label>
+                            <input type="text" id="contactName" name="contactName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactPhone">Phone <span style="color: red;">*</span></label>
+                            <input type="tel" id="contactPhone" name="contactPhone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email <span style="color: red;">*</span></label>
+                            <input type="email" id="contactEmail" name="contactEmail" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryAddress">Delivery Address <span style="color: red;">*</span></label>
+                            <textarea id="deliveryAddress" name="deliveryAddress" class="form-control" 
+                                      rows="3" required></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preview area -->
+            <div class="preview-area">
+                <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">Order Preview</h2>
+                
+                <div class="preview-details">
+                    <div class="preview-row">
+                        <span style="color: #666;">Toy type:</span>
+                        <span id="preview-toy">Not selected</span>
+                    </div>
+                    <div class="preview-row">
+                        <span style="color: #666;">Size:</span>
+                        <span id="preview-size">Medium</span>
+                    </div>
+                    <div class="preview-row">
+                        <span style="color: #666;">Quantity:</span>
+                        <span id="preview-quantity">1</span>
+                    </div>
+                    <div class="preview-row" id="preview-name-row" style="display: none;">
+                        <span style="color: #666;">Engraving:</span>
+                        <span id="preview-name"></span>
+                    </div>
+                    <div class="preview-row" id="preview-color-row" style="display: none;">
+                        <span style="color: #666;">Color:</span>
+                        <span id="preview-color"></span>
+                    </div>
+                    <div class="preview-row" id="preview-special-row" style="display: none;">
+                        <span style="color: #666;">Special request:</span>
+                        <span id="preview-special"></span>
+                    </div>
+                </div>
+                
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span>Base price:</span>
+                        <span id="price-base">$0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Size surcharge:</span>
+                        <span id="price-size">$0</span>
+                    </div>
+                    <div class="price-row" id="price-name-row" style="display: none;">
+                        <span>Engraving:</span>
+                        <span>$50</span>
+                    </div>
+                    <div class="price-row" id="price-color-row" style="display: none;">
+                        <span>Color options:</span>
+                        <span>$30</span>
+                    </div>
+                    <div class="price-row" id="price-special-row" style="display: none;">
+                        <span>Special design:</span>
+                        <span>$100</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total:</span>
+                        <span id="price-total">$0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" form="customizeForm" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    🛒 Submit Customization Order
+                </button>
+                
+                <p style="text-align: center; color: #666; font-size: 0.9rem; margin-top: 1rem;">
+                    After submission, our sales staff will contact you to confirm the details.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smile & Sunshine Toy Store. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/customize.js"></script>
+    <script src="../js/demo-seed.js"></script>
+</body>
+</html>
