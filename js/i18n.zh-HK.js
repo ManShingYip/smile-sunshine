@@ -16,6 +16,7 @@
     }
 
     global.SS_I18N.register('zh-HK', 'common', {
+        "About Us": "關於我們",
         "Action": "操作",
         "Activate": "上架",
         "Add to cart": "加入購物車",
@@ -32,11 +33,13 @@
         "Back to product list": "返回產品列表",
         "Base Price:": "基本價格：",
         "Base price:": "基本價格：",
+        "Browse Toys": "瀏覽玩具",
         "Browse toys": "瀏覽玩具",
         "Buy Again": "再次購買",
         "Cancel order": "取消訂單",
         "Cancellation failed": "取消失敗",
         "Cancelled": "已取消",
+        "Cart": "購物車",
         "Cart has been cleared": "購物車已清空",
         "Clear failed": "清除失敗",
         "Color fee:": "顏色費用：",
@@ -70,6 +73,7 @@
         "Failed to remove": "移除失敗",
         "Free shipping": "免運費",
         "Go pick your favorite toys now!": "現在去挑選你喜歡的玩具吧！",
+        "Home": "首頁",
         "ID:": "編號：",
         "Invalid order status": "訂單狀態無效",
         "Inventory": "庫存",
@@ -78,9 +82,14 @@
         "Item is already in your wishlist": "商品已在你的願望清單中",
         "Item is not in the wishlist": "商品不在願望清單中",
         "Item removed": "已移除商品",
+        "Login": "登入",
+        "Logout": "登出",
         "Low stock": "庫存偏低",
         "Low stock warning": "庫存偏低警告",
         "Manage products": "管理產品",
+        "Member": "會員",
+        "Menu": "選單",
+        "My Orders": "我的訂單",
         "No matching products found": "找不到符合的產品",
         "No order data yet": "暫無訂單資料",
         "No orders": "沒有訂單",
@@ -135,6 +144,7 @@
         "Receiver:": "收件人：",
         "Recent orders": "最近訂單",
         "Recipient:": "收件人：",
+        "Register": "註冊",
         "Reject order": "拒絕訂單",
         "Rejection failed": "拒絕失敗",
         "Remove": "移除",
@@ -176,6 +186,7 @@
         "View Details": "查看詳情",
         "View all orders": "查看所有訂單",
         "View details": "查看詳情",
+        "Wishlist": "願望清單",
         "Wishlist has been cleared": "願望清單已清空",
         "You do not have permission to approve orders": "你沒有批准訂單的權限",
         "You do not have permission to cancel this order": "你沒有取消此訂單的權限",
@@ -191,6 +202,7 @@
         "available": "件",
         "left": "件",
         "more to get free shipping!": "即可享免運費！",
+        "© 2026 Smile & Sunshine Toy Store. All rights reserved.": "© 2026 Smile & Sunshine 玩具店。版權所有。",
     });
 
     global.SS_I18N.register('zh-HK', 'about', {

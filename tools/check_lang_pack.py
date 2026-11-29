@@ -110,6 +110,18 @@ def main() -> int:
     global shared_keys
     shared_keys = collect_shared_keys()
     pages = sorted(p for p in ROOT.rglob("*.html") if "docs" not in p.parts)
+
+    # The extractor strips every COMMON key out of the per-page tables, so each
+    # one MUST live in a shared table or it silently disappears from the pack.
+    # This happened once: the navbar lost 首頁/瀏覽玩具/購物車 in production.
+    table_keys = set()
+    for table in SRC.glob(f"_*.{LANG}.json"):
+        table_keys.update(json.loads(table.read_text(encoding="utf-8")))
+    try:
+        from build_lang_pack import COMMON
+        orphaned_common = [key for key in COMMON if key not in table_keys]
+    except ImportError:
+        orphaned_common = []
     problems = []
     total = 0
     filled = 0
@@ -182,6 +194,9 @@ def main() -> int:
                 seen.setdefault(key, {}).setdefault(value, []).append(page.stem)
 
     conflicts = {key: values for key, values in seen.items() if len(values) > 1}
+
+    for key in orphaned_common:
+        problems.append(("_common", key[:60], "COMMON key missing from every shared table"))
 
     print(f"pages: {len(pages)}   keys: {total}   translated: {filled}")
     if conflicts:
